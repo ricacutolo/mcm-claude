@@ -25,7 +25,8 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 6. `departments/content/brand-style.md` — color and font roles, logo files; `about-me/brand.md` when it exists, for the logo files.
 7. `departments/content/ghl.md` — location, user and account IDs, token expiry dates; § Comment words when the slot ends with `comment: <WORD>`.
 8. The post's own `departments/content/posts/<folder>/post.md`, if it exists — to resume.
-9. `kit/README.md` — where each step runs, the cloud setup, the rules learned so far. The kit's other files (`template.html`, `build.py`, `pack.py`, `plan_segments.py`, `encode.sh`, `diagrams/`) are run, not read.
+9. `../content-static/kit/README.md` — the slide kit, for the reel's cover (Step 6).
+9b. `kit/README.md` — where each step runs, the cloud setup, the rules learned so far. The kit's other files (`template.html`, `build.py`, `pack.py`, `plan_segments.py`, `encode.sh`, `diagrams/`) are run, not read.
 10. `about-me/about-me.md` — only her time zone.
 11. Only when drafting the script or caption (Step 2, Step 7):
     - the business file of the area in play (`about-me/business-brain.md`, or `business-brain-<area>.md` per /system's **Areas**) — the offer, who it's for, the wedge.
@@ -81,7 +82,7 @@ Skip this step when `_system/log.md` already has a `content-video | video-check 
 - The hook goes on screen from frame 0. The ending is the slot's `ends` (playbook § 7): the ask for the layer ("Book a call. Link in bio." while credibility is on), the named light ending, `comment: <WORD>` (only while the word is `live` in `ghl.md`; said once, the word on the end card in caps, with what they get), or none, when the fix is the last line.
 - Three hooks from different patterns, each with its reason, one recommended (playbook § 3); the script uses the recommended one, and she can swap it before recording.
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
-- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine.
+- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "It becomes the reel's cover."
 - **Gate:** "Does the script work? Say **yes**, or tell me what to change." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
 - Then tell her where to put the clips: "Record when you're ready, then upload the clips from your phone to Google Drive, in the folder **Content videos/post-NN-<slug>**." Ask once: "Want me to make the folder in your Drive?" Make it only on her yes, if Claude can reach her Drive; otherwise the name above is enough.
 
@@ -127,6 +128,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - If a file won't come through (too big, or Drive times out), say which one and switch to the synced folder: Google Drive for desktop on her computer, read from there (ask for access to that folder once).
 - Last resort: AirDrop or copy the clips straight into `raw/`.
 - Check each clip with `ffprobe`: vertical, length, HDR or not. Say in one line: "<N> clips, <total> min of takes, <HDR/SDR>."
+- The cover photo: an image in the folder goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
 
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departments/content/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../content-install/scripts/` into `departments/content/scripts/` first if it's missing. Every clip should print 200.
@@ -146,6 +148,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 
 ### Step 6 — Review (gate 3)
 - Make a review copy (`ffmpeg -crf 23 -movflags +faststart`, about 25 MB). Send it in chat; full-quality files don't preview. Save both to `posts/<folder>/edit/` on her computer.
+- The cover, with the slide kit: `reel_cover_photo` (her photo, the script's hook as the title) for a talking-head reel, `reel_cover` when she isn't on camera. Run its check, save it to `posts/<folder>/cover/cover.png` and send it with the review copy. Her yes at this gate covers the cover too; a change to it is its own round.
 - Say what's in it in 3-4 lines and any call made without asking.
 - **Gate:** "Does the reel work? Say **yes**, or tell me what to change (a time and the change helps: '0:06, hold the graphic longer')."
 - Each edit round changes only what was asked: `reel.json`, the take plan, or a kit setting for this reel. Then re-render as the next version (v2, v3), with a new review copy. Never overwrite a version.
@@ -158,8 +161,8 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - A comment word: read `ghl.md` § Comment words again. No longer `live`: the reel already says it, so ask: "<WORD> isn't live right now, so nobody would get the DM. Hold this reel until it's back, or post it now with the caption ending in 'save it for later'?" **1** Hold it · **2** Post it now. Hold → leave the slot for content-post's missed-slot rule.
 - **Gate:** show date and time (her time zone), platforms, caption, length. "Ready to schedule? Say **yes** and I'll schedule it." Wait for an explicit yes.
 - On yes:
-  1. On her computer, from `departments/content/`: `bash scripts/media-to-ghl.sh posts/<folder>/edit/reel-vN.mp4 post-NN-<slug>.mp4` (copy it from `../content-install/scripts/` first if missing). Use the full-quality file; if MCM rejects the size, use the review copy and say so. It prints the permanent URL.
-  2. MCM `create-post`: `accountIds` and `userId` from `ghl.md`, `type: reel`, `status: scheduled`, `scheduleDate` in UTC (at least 10 minutes from now), `instagramPostDetails: {type: reel, showOnFeed: true}`, `facebookPostDetails: {type: reel}` when Facebook is in, `summary` = approved caption, `media` = one `video/mp4` with the URL. Idempotency key: `<location ID>-post-NN-<slug>-reel`.
+  1. On her computer, from `departments/content/`: `bash scripts/media-to-ghl.sh posts/<folder>/edit/reel-vN.mp4 post-NN-<slug>.mp4` (copy it from `../content-install/scripts/` first if missing). Use the full-quality file; if MCM rejects the size, use the review copy and say so. It prints the permanent URL. Then the cover the same way: `bash scripts/media-to-ghl.sh posts/<folder>/cover/cover.png post-NN-<slug>-cover.png`.
+  2. MCM `create-post`: `accountIds` and `userId` from `ghl.md`, `type: reel`, `status: scheduled`, `scheduleDate` in UTC (at least 10 minutes from now), `instagramPostDetails: {type: reel, showOnFeed: true}`, `facebookPostDetails: {type: reel}` when Facebook is in, `summary` = approved caption, `media` = one `video/mp4` with the URL and `thumbnail` = the cover's URL. Idempotency key: `<location ID>-post-NN-<slug>-reel`.
   3. Verify with `get-posts` that the post is scheduled.
 
 ### Step 8 — Close
