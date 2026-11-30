@@ -2,6 +2,13 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.28.0 — 2026-11-30 [both]
+- **The slide kit** (Rica approved the layouts on 2026-11-30, after seven rounds). Slides Claude designed itself were freeform, so they kept coming out with tiny text, cramped covers and AI-looking lists. Now content-static designs from approved layouts only: `content-static/kit/` (PT `conteudo-estatico/kit/`) ships `slides.py` (layouts: cover, text, list, quote, closing, reel cover, reel cover with her photo), `check.js` (renders each slide and checks sizes, margins, overflow, words per slide and the reel grid crop) and `README.md` (the rules). Her colors, fonts and logo come from `look.md`, else `about-me/brand.md`; the layouts have none of their own.
+- **The rules,** in the kit's README: titles 64px or more, body 36px or more, 72px side margins, 55 words per slide at most and no block over 30 words (loosened from 40 after a long-text test); text centered vertically; every title sentence its own block (doubled on the cover); body statements on their own lines; a bold punch line with only its key word in the accent; the cover title the biggest; bold italic quotes, bigger when short; list numbers the size of their text, on its first line; reel covers inside the grid's 3:4 crop.
+- **content-video** asks for one photo with the clips and makes the reel's cover with the kit (her face, the hook under it), shown at the reel's review gate and set as the post's `thumbnail` in MCM. No photo: the sharpest frame where she looks at the lens.
+- **content-template** renders her look's sample slides with the kit.
+- **Untested:** the kit in a client's Claude workspace (fonts from npm, Playwright's Chromium); MCM's `thumbnail` on a scheduled reel.
+
 ## 0.27.1 — 2026-11-25 [both]
 - **READMEs catch up** (Rica, 2026-11-25): the everyday list in all three READMEs (root, MCM OS, MCM) now has the assistant: "good morning" is the assistant's morning brief, "set up my assistant", the to-do list phrases, and "save this" placed by the assistant. The root README said "GoHighLevel" in the content line; it says MCM now, like the plugin's own README.
 

@@ -1,0 +1,12 @@
+{
+ "look": {"bg": "#1F3A34", "heading": "#FFFFFF", "accent": "#E8B86D", "body": "#FFFFFF", "muted": "#B9D3C9",
+          "font_heading": "Lora", "font_body": "Poppins", "name": "Maria Silva"},
+ "slides": [
+  {"layout": "cover", "kicker": "Planning", "title": "You don't need more time. You need *a plan*.", "sub": "3 signs you're running without one"},
+  {"layout": "text", "title": "Busy isn't the same as *moving forward*.", "body": "You can fill every hour and still end the week where you started.\nThe problem is rarely effort.\n!It's *direction*."},
+  {"layout": "list", "title": "3 signs you need *a plan*", "items": ["You say yes to everything, then regret it.", "Every Monday feels like the last one.", "You know what you don't want, but not what you *do*."]},
+  {"layout": "quote", "quote": "A goal without a plan is just a wish.", "author": "Example only"},
+  {"layout": "closing", "question": "Which part of your week needs *a plan* first?", "cta": "Tell me!", "save": "Save this for your next Monday."}
+ ],
+ "reel_cover": {"kicker": "Planning", "title": "3 signs you need *a plan*"}
+}

@@ -25,7 +25,8 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 6. `departamentos/conteudo/estilo-da-marca.md` — color and font roles, logo files; `sobre-mim/marca.md` when it exists, for the logo files.
 7. `departamentos/conteudo/ghl.md` — location, user and account IDs, token expiry dates; § Palavras de comentário when the slot ends with `comentar: <PALAVRA>`.
 8. The post's own `departamentos/conteudo/posts/<folder>/post.md`, if it exists — to resume.
-9. `kit/README.md` — where each step runs, the cloud setup, the rules learned so far. The kit's other files (`template.html`, `build.py`, `pack.py`, `plan_segments.py`, `encode.sh`, `diagrams/`) are run, not read.
+9. `../conteudo-estatico/kit/README.md` — the slide kit, for the reel's cover (Step 6).
+9b. `kit/README.md` — where each step runs, the cloud setup, the rules learned so far. The kit's other files (`template.html`, `build.py`, `pack.py`, `plan_segments.py`, `encode.sh`, `diagrams/`) are run, not read.
 10. `sobre-mim/sobre-mim.md` — only her time zone.
 11. Only when drafting the script or caption (Step 2, Step 7):
     - the business file of the area in play (`sobre-mim/cerebro-do-negocio.md`, or `cerebro-do-negocio-<area>.md` per /sistema's **Areas**) — the offer, who it's for, the wedge.
@@ -81,7 +82,7 @@ Skip this step when `_sistema/log.md` already has a `conteudo-video | video-chec
 - The hook goes on screen from frame 0. The ending is the slot's `final` (playbook § 7): the ask for the layer ("Agende uma conversa. Link na bio." while credibility is on), the named light ending, `comentar: <PALAVRA>` (only while the word is `no ar` in `ghl.md`; said once, the word on the end card in caps, with what they get), or none, when the fix is the last line.
 - Three hooks from different patterns, each with its reason, one recommended (playbook § 3); the script uses the recommended one, and she can swap it before recording.
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
-- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine.
+- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
 - **Gate:** "O roteiro está bom? Diga **sim**, ou me diz o que mudar." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
 - Then tell her where to put the clips: "Grava quando estiver pronta, depois sobe os vídeos do celular pro Google Drive, na pasta **Vídeos de conteúdo/post-NN-<slug>**." Ask once: "Quer que eu crie a pasta no seu Drive?" Make it only on her sim, if Claude can reach her Drive; otherwise the name above is enough.
 
@@ -127,6 +128,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - If a file won't come through (too big, or Drive times out), say which one and switch to the synced folder: Google Drive for desktop on her computer, read from there (ask for access to that folder once).
 - Last resort: AirDrop or copy the clips straight into `raw/`.
 - Check each clip with `ffprobe`: vertical, length, HDR or not. Say in one line: "<N> vídeos, <total> min de takes, <HDR/SDR>."
+- The cover photo: an image in the folder goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
 
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departamentos/conteudo/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../conteudo-instalar/scripts/` into `departamentos/conteudo/scripts/` first if it's missing. Every clip should print 200.
@@ -146,6 +148,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 
 ### Step 6 — Review (gate 3)
 - Make a review copy (`ffmpeg -crf 23 -movflags +faststart`, about 25 MB). Send it in chat; full-quality files don't preview. Save both to `posts/<folder>/edit/` on her computer.
+- The cover, with the slide kit: `reel_cover_photo` (her photo, the script's hook as the title) for a talking-head reel, `reel_cover` when she isn't on camera. Run its check, save it to `posts/<folder>/cover/cover.png` and send it with the review copy. Her yes at this gate covers the cover too; a change to it is its own round.
 - Say what's in it in 3-4 lines and any call made without asking.
 - **Gate:** "O reel está bom? Diga **sim**, ou me diz o que mudar (o tempo e a mudança ajudam: '0:06, segura o gráfico mais tempo')."
 - Each edit round changes only what was asked: `reel.json`, the take plan, or a kit setting for this reel. Then re-render as the next version (v2, v3), with a new review copy. Never overwrite a version.
@@ -158,8 +161,8 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - A comment word: read `ghl.md` § Palavras de comentário again. No longer `no ar`: the reel already says it, so ask: "A palavra <PALAVRA> não está no ar agora, então ninguém receberia a mensagem. Seguro este reel até ela voltar, ou posto agora com a legenda terminando em 'salve para depois'?" **1** Segurar · **2** Postar agora. Hold → leave the slot for conteudo-post's missed-slot rule.
 - **Gate:** show date and time (her time zone), platforms, caption, length. "Pronto pra agendar? Diga **sim** que eu agendo." Wait for an explicit sim.
 - On sim:
-  1. On her computer, from `departamentos/conteudo/`: `bash scripts/media-to-ghl.sh posts/<folder>/edit/reel-vN.mp4 post-NN-<slug>.mp4` (copy it from `../conteudo-instalar/scripts/` first if missing). Use the full-quality file; if MCM rejects the size, use the review copy and say so. It prints the permanent URL.
-  2. MCM `create-post`: `accountIds` and `userId` from `ghl.md`, `type: reel`, `status: scheduled`, `scheduleDate` in UTC (at least 10 minutes from now), `instagramPostDetails: {type: reel, showOnFeed: true}`, `facebookPostDetails: {type: reel}` when Facebook is in, `summary` = approved caption, `media` = one `video/mp4` with the URL. Idempotency key: `<location ID>-post-NN-<slug>-reel`.
+  1. On her computer, from `departamentos/conteudo/`: `bash scripts/media-to-ghl.sh posts/<folder>/edit/reel-vN.mp4 post-NN-<slug>.mp4` (copy it from `../conteudo-instalar/scripts/` first if missing). Use the full-quality file; if MCM rejects the size, use the review copy and say so. It prints the permanent URL. Then the cover the same way: `bash scripts/media-to-ghl.sh posts/<folder>/cover/cover.png post-NN-<slug>-cover.png`.
+  2. MCM `create-post`: `accountIds` and `userId` from `ghl.md`, `type: reel`, `status: scheduled`, `scheduleDate` in UTC (at least 10 minutes from now), `instagramPostDetails: {type: reel, showOnFeed: true}`, `facebookPostDetails: {type: reel}` when Facebook is in, `summary` = approved caption, `media` = one `video/mp4` with the URL and `thumbnail` = the cover's URL. Idempotency key: `<location ID>-post-NN-<slug>-reel`.
   3. Verify with `get-posts` that the post is scheduled.
 
 ### Step 8 — Close
