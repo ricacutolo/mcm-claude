@@ -14,7 +14,7 @@ The layouts carry no colors, fonts or logo of their own. Each client's come from
 ## The rules (hard, checked)
 - **Sizes on a 1080×1350 slide:** titles at least 64px, body at least 36px, labels and kickers at least 28px. The layouts start well above this: cover title 116, slide titles 88-96, body 46, list 42.
 - **Margins:** 72px on the sides, never closer, because the profile grid crops about 34px off each side of slide 1. The footer has its own band; text never runs into it.
-- **Words:** about 40 per slide at most. More than that is two slides.
+- **Words:** 55 per slide at most (Rica, 2026-11-30, after a long-text test), and no block longer than 30 words: a longer explanation is broken into statements, never a solid paragraph. More than that is two slides.
 - **Reel covers:** 1080×1920, all text inside y 300-1620, since the profile grid shows only the middle 3:4 (y 240-1680).
 
 ## The rules (design, approved)

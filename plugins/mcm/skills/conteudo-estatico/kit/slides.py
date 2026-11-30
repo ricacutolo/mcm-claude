@@ -64,7 +64,7 @@ def bl(t):
         punch = x.startswith("!") or (x.startswith("*") and x.endswith(("*", "*.", "*!", "*?")) and x.count("*") == 2)
         x = x.lstrip("! ")
         style = "font-weight:700;font-size:54px;line-height:1.2" if punch else ""
-        out.append(f'<div style="margin-top:{0 if k == 0 else (52 if punch else 28)}px;{style}">{acc(x)}</div>')
+        out.append(f'<div data-statement style="margin-top:{0 if k == 0 else (52 if punch else 28)}px;{style}">{acc(x)}</div>')
     return "".join(out)
 
 CSS = f"""

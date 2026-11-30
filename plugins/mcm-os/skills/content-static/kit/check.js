@@ -30,8 +30,15 @@ const MIN = { kicker: 28, title: 64, body: 36, quote: 56, label: 28 };
           if (r.top < 240 || r.bottom > 1680) out.push(`${el.dataset.role} outside the 3:4 grid crop`);
         });
       }
-      const words = document.querySelector('.slide').innerText.trim().split(/\s+/).length;
-      if (!document.querySelector('.reel') && words > 45) out.push(`${words} words (max ~40 incl. footer)`);
+      const content = document.querySelector('.content');
+      if (content) {
+        const words = content.innerText.trim().split(/\s+/).length;
+        if (words > 55) out.push(`${words} words (max 55): split the slide`);
+        content.querySelectorAll('[data-statement]').forEach(el => {
+          const w = el.innerText.trim().split(/\s+/).length;
+          if (w > 30) out.push(`a ${w}-word block (max 30): break it into statements`);
+        });
+      }
       return out;
     }, MIN);
     const png = f.replace(/\.html$/, '.png');
