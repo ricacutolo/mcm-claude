@@ -25,7 +25,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 8. `departamentos/conteudo/ghl.md` — location, user and account IDs (not secret); § Palavras de comentário when the slot ends with `comentar: <PALAVRA>`.
 9. The post's own `departamentos/conteudo/posts/<folder>/post.md`, if it exists — to resume.
 10. `sobre-mim/sobre-mim.md` — only her time zone.
-    Photo formats (photo post, photo carousel, headline photo) also: `departamentos/conteudo/fotos.md` (her photo library index, below) and her Google Drive folder **Fotos de conteúdo**; for a generated image, `../conteudo-estrategia/image-prompts.md` and `departamentos/conteudo/estilo-de-foto.md` (below).
+    Photo formats (photo post, photo carousel, headline photo) also: `departamentos/conteudo/fotos.md` (her photo library index, below) and her Google Drive folder **Fotos de conteúdo**.
 11. Only when recommending ideas or drafting copy (Steps 2-3):
     - the business file of the area in play (`sobre-mim/cerebro-do-negocio.md`, or `cerebro-do-negocio-<area>.md` per /sistema's **Areas**) — the offer, who it's for, the wedge, current positioning. It evolves; always read the current one, never a remembered copy.
     - `../conteudo-estrategia/playbook.md` — rules, awareness levels, hooks, frameworks, structure per post type, caption formula, CTA by layer, the 5-point check.
@@ -47,7 +47,7 @@ Never read or print `departamentos/conteudo/.env`. The script reads it; this ski
 
 > "Never edit a TEMPLATE design. Always work on a copy."
 
-> "A generated image never stands in for her work, her customers, her results or her. It shows the reader's world, an object or an idea, and the post's notes say it was generated."
+> "Real photos only. Claude never makes AI-generated images (Rica, 2026-11-30). An AI image she made herself and dropped in her library is posted only when she picks it, never for her work, her customers, her results or her."
 
 > "A missed slot moves; it is never skipped silently or doubled up. Never two posts on the same day."
 
@@ -94,7 +94,7 @@ Horário: <day date time> · <topic> × <post type> · <format> · modelo: <name
 ### Step 2 — Idea
 - **Her material and a suggestion, in one message.** The slot gives the topic and post type. Ask what she has for it and recommend at the same time: "Tem alguma coisa sobre <topic> pra esse post — uma ideia, uma história, algo que um cliente perguntou? Se não, eu faria assim: <the angle tagged `para o post N` in `ideias.md` when an anchor (the newsletter or an episode) leads this cycle, else the slot's idea from `ideias.md`, or the plan's suggestion>. Ou: <angle 2> · <angle 3>." Her material wins: shape it into the slot's post type. A suggestion she takes still gets one question for her own angle ("Me conta uma vez em que você viu isso acontecer?").
 - Ideas follow the idea rules in `estrategia.md` and the rules in the playbook: what the reader gets, never technical, real things only. Read `cerebro-do-negocio.md` for the offer, the audience and the wedge.
-- Photo formats: the idea starts from a photo she has. Sync the photo library first (below), then recommend the photo (photo post) or 2-10 in order (photo carousel) that fit the slot's topic × post type, unused ones first, with one line each on why; she picks, or brings others. A `gerada` one only for a post about the reader's world, an object or an idea, never one about her work, her clients, her results or her. People in a photo: customers only if the strategy says customer photos are OK and the library says they agreed.
+- Photo formats: the idea starts from a photo she has. Sync the photo library first (below), then recommend the photo (photo post) or 2-10 in order (photo carousel) that fit the slot's topic × post type, unused ones first, with one line each on why; she picks, or brings others. Never recommend a `gerada` one (an AI image she made); she can pick it herself. People in a photo: customers only if the strategy says customer photos are OK and the library says they agreed.
 - She picks. If she changes the topic or post type, say the plan will show it changed and note it in `post.md`. Record topic, post type, idea and who chose it in `post.md`.
 
 ### Step 3 — Copy (gate 1)
@@ -107,8 +107,8 @@ Horário: <day date time> · <topic> × <post type> · <format> · modelo: <name
 - **Gate:** "O texto está bom? Diga **sim**, ou me diz o que mudar." Apply edits exactly; re-show; wait for sim. Record the approved copy, captions (one per platform that has its own, labeled) and hook pattern in `post.md`.
 
 ### Step 4 — Design (gate 2)
-- **Photo post and photo carousel skip the Canva steps in this section.** Get the picked photos from her library (download from Drive), or from this chat if she just dropped them. **No photo that fits?** Offer two ways, recommending one: take it (the plan's Fotos para tirar says what; she adds it to the library and we pick up here), or generate it. Generated (needs Canva; without it, offer her own photo or another format): follow `../conteudo-estrategia/image-prompts.md` and her `estilo-de-foto.md`, with a calibration round first if her style isn't settled; make 2 options per photo, she picks. Canva hands back an image stored in her Canva, not a file: copy her `TEMPLATE - Photo - full frame`, put the picked image in its one image element, export JPG 1080x1440, and download it into `photos/`. Note "gerada" in the run notes. Never for a post about her work, her clients, her results or her. Check each: sharp, at least 1080 px wide, not a screenshot; say plainly which one fails and ask for another, never upscale. Crop to 1080x1440 (3:4) keeping the subject, convert to JPEG, remove all metadata (location, camera, and the AI content credentials an image generator writes), and save them in `posts/<folder>/photos/` as `01.jpg`, `02.jpg`…; never change her originals. Use whatever image tool her computer has (Python Pillow, `sips` on a Mac, or ffmpeg). Send the previews in order. **Gate:** "As fotos estão boas? Diga **sim**, ou me diz o que mudar." Then go to Step 5.
-- **Headline photo:** get and prepare the photo the same way (no photo gate; the design gate covers it). Then put it in her Canva: from `departamentos/conteudo/`, `bash scripts/media-to-ghl.sh posts/<folder>/photos/01.jpg post-NN-<slug>-photo` prints a permanent link; `upload-asset-from-url` with that link gives the Canva media ID. A generated image made in Canva already has one: use it. Then `copy-design` her `TEMPLATE - Photo - headline`, title the copy `Post N - <headline>`, record its ID in `post.md`, `update_fill` its image element with the media ID, fill `[HEADLINE]` with `find_and_replace_text`, and go on with the checks, previews and gate below. Check the headline sits on a calm part of the photo; if it covers the subject, move the photo inside its frame (`crop_media`), never the headline.
+- **Photo post and photo carousel skip the Canva steps in this section.** Get the picked photos from her library (download from Drive), or from this chat if she just dropped them. **No photo that fits?** Offer two ways, recommending one: take it (the plan's Fotos para tirar says what; she adds it to the library and we pick up here), or use another format for this slot (a text carousel). Real photos only, in this order: hers (her library, then this chat); later, once they're set up, stock on demand through her own connection and MCM's shared photo library. Never an AI-generated image. Check each: sharp, at least 1080 px wide, not a screenshot; say plainly which one fails and ask for another, never upscale. Crop to 1080x1440 (3:4) keeping the subject, convert to JPEG, remove all metadata (location, camera, and the AI content credentials an image generator writes), and save them in `posts/<folder>/photos/` as `01.jpg`, `02.jpg`…; never change her originals. Use whatever image tool her computer has (Python Pillow, `sips` on a Mac, or ffmpeg). Send the previews in order. **Gate:** "As fotos estão boas? Diga **sim**, ou me diz o que mudar." Then go to Step 5.
+- **Headline photo:** get and prepare the photo the same way (no photo gate; the design gate covers it). Then put it in her Canva: from `departamentos/conteudo/`, `bash scripts/media-to-ghl.sh posts/<folder>/photos/01.jpg post-NN-<slug>-photo` prints a permanent link; `upload-asset-from-url` with that link gives the Canva media ID. Then `copy-design` her `TEMPLATE - Photo - headline`, title the copy `Post N - <headline>`, record its ID in `post.md`, `update_fill` its image element with the media ID, fill `[HEADLINE]` with `find_and_replace_text`, and go on with the checks, previews and gate below. Check the headline sits on a calm part of the photo; if it covers the subject, move the photo inside its frame (`crop_media`), never the headline.
 - **The slot's template is `visual`** (she designs without Canva): Claude designs the slides itself with the slide kit (`kit/`), skipping the Canva steps below. The kit's approved layouts only, never a layout invented for one post: pick one per slide (`cover` for slide 1, then `text`, `list`, `quote`, and `closing` for the last), write `spec.json` in the post's folder with her look (colors, fonts and light logo from `visual.md`, else `sobre-mim/marca.md`) and the approved copy in the kit's notation (`*accent*`, one statement per line, `!` for the punch line), then run `slides.py` and `check.js` as `kit/README.md` says. A `FAIL` means shorten the copy or split the slide, never smaller type. Look at every PNG, then put them into `posts/<folder>/slides/` as `01.png`, `02.png`…. Send the previews; she changes things by telling you here ("make the title bigger", "swap slides 3 and 4"), and you re-render only what she asked. Same gate as below. Nothing to edit by hand: if she wants that, offer to connect Canva ("conectar o Canva") for the next posts.
 - Use the slot's template from `modelos.md`. Where a post type has a dark and a light version, alternate against the last published post.
 - `copy-design` the template; title the copy `Post N - <hook>`. Record the new design ID in `post.md`.
@@ -132,7 +132,7 @@ Horário: <day date time> · <topic> × <post type> · <format> · modelo: <name
 
 ### Step 6 — Close
 - `post.md`: Design and Agendamento rows, design ID, permanent URLs, MCM post IDs (one per `create-post`), slot.
-- Photo formats (headline photo too): `fotos.md`, the photos' `usada em`. A generated image she picked: upload it to the Drive folder and add it to `fotos.md` as `gerada`, with this post in `usada em`. `estilo-de-foto.md` only if she approved a style change.
+- Photo formats (headline photo too): `fotos.md`, the photos' `usada em`.
 - `calendario.md`: the post's row (date, `<topic> × <post type>`, format, idea, `Agendado <time>`); add the row if missing (create the file with `# Calendário de conteúdo` and the columns `# · data · post · formato · ideia · status` if needed). For a missed slot, the actual date and time, plus "(movido de <slot>, perdido)".
 - `plano.md`: set this slot's Status to `agendado` — the Status cell only; the plan's other cells belong to conteudo-plano. For a missed slot: `agendado (movido para <day time>)`.
 - `ideias.md`: mark the idea `usada: post N` if it came from there; add any new ideas she mentioned during the run as `não usada`.
@@ -159,44 +159,13 @@ Her photos accumulate in one place, whenever she has them, with no post in mind:
 
 - **Sync** at a photo slot's idea step, or when she says she added photos: list the Drive folder, add each new file to the index with a short plain description of what's in it (look at it), and ask once, in one message, about any new photo with people she hasn't described ("Alguém nessas fotos é cliente? A pessoa concordou em aparecer?"). No folder yet: offer to create **Fotos de conteúdo** in her Drive and tell her to drop photos there from her phone.
 - **Dropped in chat:** a photo she sends here for a post is also uploaded to the Drive folder and indexed, so it isn't lost.
-- **Generated images** live here too, as `gerada`: ones she picked for a post, and ones she made herself and dropped in the folder (she says so, or the file says an AI tool made it). They're recommended only for posts about the reader's world, an object or an idea.
+- **AI images she made herself** and dropped in the folder (she says so, or the file says an AI tool made it) are indexed as `gerada` and posted only when she picks one; Claude never recommends or makes them.
 - **Used:** after scheduling, write the post number in `usada em`. A used photo can be posted again only when she asks.
 - Never delete or move her photos; the index is the only thing Claude writes.
 
 ## Photo style
 
-Her look for generated images, calibrated with her over a few rounds (method in `../conteudo-estrategia/image-prompts.md`), kept in `departamentos/conteudo/estilo-de-foto.md`:
-
-```markdown
-# Estilo de foto: <business>
-
-Status: calibrando (rodada N) | definido YYYY-MM-DD
-
-## O visual
-<one paragraph in plain words: what her generated images feel like>
-
-## Prompt base
-- Câmera: <e.g. phone photo, eye level, 35mm, shallow depth of field>
-- Luz: <e.g. soft natural window light>
-- Cor: <her palette as color words, from estilo-da-marca.md>
-- Clima: <one or two words>
-- Composição: vertical 3:4, <placement>
-
-## Assuntos que funcionam
-- <subject> — <why it fits her audience>
-
-## Nunca
-- <what she rejected, as a rule>
-
-## Ferramenta
-Canva generate-image, PORTRAIT_3_4
-
-## Rodadas
-| Data | O que testamos | O que ela disse | O que mudou |
-|---|---|---|---|
-```
-
-Every change to this file is shown to her and written on her sim: it's her look.
+Retired on 2026-11-30: Claude no longer generates photos. A `estilo-de-foto.md` already in her folder stays there, unused.
 
 ## What this skill never does
 
