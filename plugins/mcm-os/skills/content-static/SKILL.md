@@ -1,6 +1,6 @@
 ---
 name: content-static
-description: "Makes one image post — a carousel, illustrated carousel, text post, photo post, photo carousel or headline photo — from idea to scheduled: the idea, the copy, the design in Canva, or designed by Claude from her look when she skips Canva (or her own photos, prepared), and the schedule in MCM, with her yes at each step. Usually started from the next post in the plan; also when she says \"/content-static\", \"make this carousel\", \"make the carousel for post 5\", \"design the next carousel\", \"let's make a text post\", \"post this photo\", \"make a post with these photos\"."
+description: "Makes one image post — a carousel, illustrated carousel, text post, photo post, photo carousel or headline photo — from idea to scheduled: the idea, the copy, the design in Canva, or designed by Claude from her look when she skips Canva (or her own photos, prepared), and the schedule in MCM, with her yes at each step. Usually started from the next post in the plan; also when she says \"/content-static\", \"make this carousel\", \"make the carousel for post 5\", \"design the next carousel\", \"let's make a text post\", \"post this photo\", \"make a post with these photos\", \"set up stock photos\", \"find a stock photo\"."
 ---
 
 # content-static — one image post, idea to scheduled
@@ -25,7 +25,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 8. `departments/content/ghl.md` — location, user and account IDs (not secret); § Comment words when the slot ends with `comment: <WORD>`.
 9. The post's own `departments/content/posts/<folder>/post.md`, if it exists — to resume.
 10. `about-me/about-me.md` — only her time zone.
-    Photo formats (photo post, photo carousel, headline photo) also: `departments/content/photos.md` (her photo library index, below) and her Google Drive folder **Content photos**.
+    Photo formats (photo post, photo carousel, headline photo) also: `departments/content/photos.md` (her photo library index, below) and her Google Drive folder **Content photos**. When none of her photos fit: § Stock photos, below.
 11. Only when recommending ideas or drafting copy (Steps 2-3):
     - the business file of the area in play (`about-me/business-brain.md`, or `business-brain-<area>.md` per /system's **Areas**) — the offer, who it's for, the wedge, current positioning. It evolves; always read the current one, never a remembered copy.
     - `../content-strategy/playbook.md` — rules, awareness levels, hooks, frameworks, structure per post type, caption formula, CTA by layer, the 5-point check.
@@ -49,6 +49,8 @@ Never read or print `departments/content/.env`. The script reads it; this skill 
 
 > "Real photos only. Claude never makes AI-generated images (Rica, 2026-11-30). An AI image she made herself and dropped in her library is posted only when she picks it, never for her work, her customers, her results or her."
 
+> "Stock photos come only through her own Adobe connection: free ones only, real photos only (never one Adobe marks as made with AI), licensed only after she picks it. Claude never accepts a price; a photo that asks for payment is skipped. A stock photo is never presented as her, her team, her customers, her place or her results."
+
 > "A missed slot moves; it is never skipped silently or doubled up. Never two posts on the same day."
 
 > "The department's Next step and Current state are kept current without asking. Nothing else in the brief is touched; anything else goes to `_system/pending.md`."
@@ -59,7 +61,7 @@ Never read or print `departments/content/.env`. The script reads it; this skill 
 - Use the slot content-post passed. If the slot's format is a reel or video: "Post N is a reel; that's made in the video steps. Want me to start those?" and hand back to content-post on yes.
 - If `posts/<folder>/post.md` exists, read its Step/Status table and resume at the first step not done.
 - New post: create `departments/content/posts/post-NN-<slug>/post.md` in the shape below, with the slot's topic, post type, format and template — the slug once the idea is picked.
-- Photo post and photo carousel need no template (the plan says "photo"); `## Slides` in `post.md` lists the photos in order instead. A headline photo uses `TEMPLATE - Photo - headline`, one template for every post type; `## Slides` lists the photo and the headline.
+- Photo post and photo carousel need no template (the plan says "photo"); `## Slides` in `post.md` lists the photos in order instead, each with where it came from (`library #N`, `chat`, or `Adobe Stock <ID>`). A headline photo uses `TEMPLATE - Photo - headline`, one template for every post type; `## Slides` lists the photo and the headline.
 - If the slot's template is "to build": stop. "Post N needs the <post type> template, which isn't built yet. Want to build it first, or swap this slot's post type?" Building it is content-template, run on yes. Never improvise a template.
 
 **`post.md` shape:**
@@ -107,7 +109,7 @@ Slot: <day date time> · <topic> × <post type> · <format> · template: <name>
 - **Gate:** "Does the copy work? Say **yes**, or tell me what to change." Apply edits exactly; re-show; wait for yes. Record the approved copy, captions (one per platform that has its own, labeled) and hook pattern in `post.md`.
 
 ### Step 4 — Design (gate 2)
-- **Photo post and photo carousel skip the Canva steps in this section.** Get the picked photos from her library (download from Drive), or from this chat if she just dropped them. **No photo that fits?** Offer two ways, recommending one: take it (the plan's Photos to take says what; she adds it to the library and we pick up here), or use another format for this slot (a text carousel). Real photos only, in this order: hers (her library, then this chat); later, once they're set up, stock on demand through her own connection and MCM's shared photo library. Never an AI-generated image. Check each: sharp, at least 1080 px wide, not a screenshot; say plainly which one fails and ask for another, never upscale. Crop to 1080x1440 (3:4) keeping the subject, convert to JPEG, remove all metadata (location, camera, and the AI content credentials an image generator writes), and save them in `posts/<folder>/photos/` as `01.jpg`, `02.jpg`…; never change her originals. Use whatever image tool her computer has (Python Pillow, `sips` on a Mac, or ffmpeg). Send the previews in order. **Gate:** "Do the photos work? Say **yes**, or tell me what to change." Then go to Step 5.
+- **Photo post and photo carousel skip the Canva steps in this section.** Get the picked photos from her library (download from Drive), or from this chat if she just dropped them. **No photo that fits?** Offer three ways, recommending one: take it (the plan's Photos to take says what; she adds it to the library and we pick up here), a stock photo (§ Stock photos; recommended when the post doesn't need her, her work or her place), or use another format for this slot (a text carousel). Real photos only, in this order: hers (her library, then this chat), then stock on demand through her own Adobe connection (§ Stock photos); MCM's shared photo library comes later. Never an AI-generated image. Check each: sharp, at least 1080 px wide, not a screenshot; say plainly which one fails and ask for another, never upscale. Crop to 1080x1440 (3:4) keeping the subject, convert to JPEG, remove all metadata (location, camera, and the AI content credentials an image generator writes), and save them in `posts/<folder>/photos/` as `01.jpg`, `02.jpg`…; never change her originals. Use whatever image tool her computer has (Python Pillow, `sips` on a Mac, or ffmpeg). Send the previews in order. **Gate:** "Do the photos work? Say **yes**, or tell me what to change." Then go to Step 5.
 - **Headline photo:** get and prepare the photo the same way (no photo gate; the design gate covers it). Then put it in her Canva: from `departments/content/`, `bash scripts/media-to-ghl.sh posts/<folder>/photos/01.jpg post-NN-<slug>-photo` prints a permanent link; `upload-asset-from-url` with that link gives the Canva media ID. Then `copy-design` her `TEMPLATE - Photo - headline`, title the copy `Post N - <headline>`, record its ID in `post.md`, `update_fill` its image element with the media ID, fill `[HEADLINE]` with `find_and_replace_text`, and go on with the checks, previews and gate below. Check the headline sits on a calm part of the photo; if it covers the subject, move the photo inside its frame (`crop_media`), never the headline.
 - **The slot's template is `look`** (she designs without Canva): Claude designs the slides itself with the slide kit (`kit/`), skipping the Canva steps below. The kit's approved layouts only, never a layout invented for one post: pick one per slide (`cover` for slide 1, then `text`, `list`, `quote`, and `closing` for the last), write `spec.json` in the post's folder with her look (colors, fonts and light logo from `look.md`, else `about-me/brand.md`) and the approved copy in the kit's notation (`*accent*`, one statement per line, `!` for the punch line), then run `slides.py` and `check.js` as `kit/README.md` says. A `FAIL` means shorten the copy or split the slide, never smaller type. Look at every PNG, then put them into `posts/<folder>/slides/` as `01.png`, `02.png`…. Send the previews; she changes things by telling you here ("make the title bigger", "swap slides 3 and 4"), and you re-render only what she asked. Same gate as below. Nothing to edit by hand: if she wants that, offer to connect Canva ("connect Canva") for the next posts.
 - Use the slot's template from `templates.md`. Where a post type has a dark and a light version, alternate against the last published post.
@@ -163,6 +165,23 @@ Her photos accumulate in one place, whenever she has them, with no post in mind:
 - **Used:** after scheduling, write the post number in `used in`. A used photo can be posted again only when she asks.
 - Never delete or move her photos; the index is the only thing Claude writes.
 
+## Stock photos
+
+When none of her photos fit, Claude finds a real one in Adobe Stock's free collection, through her own Adobe connection. Built on Rica's test of 2026-12-01 (search, free license and download all work once the download site is allowed). MCM's shared photo library, the fallback for when her connection is down, comes later.
+
+**Set up, the first time she wants one** (never at install; content-install offers it under "polish later", and "set up stock photos" starts it). Say why in one line: "I didn't find a photo of yours for this one. Adobe has free stock photos, real ones, and I can find one for you. It takes about 5 minutes to set up, once." Then one step at a time, waiting for "done", every link as **Click here to open <the page> →**:
+1. **Her Adobe connection.** "In Claude, open **Connectors**, find **Adobe** and click **Connect**. Sign in with your Adobe account, or make one; it's free." (**Click here to open Connectors →** `https://claude.ai/customize/connectors`). Check: a free stock search answers (below). Her connection asks for a start step first: run it.
+2. **The download site.** She adds `stock-apex-images-prod-ew1.s3.eu-west-1.amazonaws.com` in Claude's **Settings → Capabilities** (**Click here to open Capabilities →** `https://claude.ai/settings/capabilities`), written out for her to copy. It goes in Capabilities, not the browser's allowed sites (Rica, 2026-12-01: the browser list doesn't reach downloads). On a Team plan, her organization's owner adds it. Check from her computer: any answer from the site counts as reachable, even a 403; blocked looks different: the computer's network filter refuses the connection (`X-Proxy-Error: blocked-by-allowlist`, or curl's "403 from proxy after CONNECT").
+3. **Done:** write `Stock photos: on (YYYY-MM-DD)` as the line under the title of `photos.md`. She says not now: `Stock photos: off (YYYY-MM-DD)`, and it's offered again only when she asks.
+
+**Finding one:**
+- Search with `asset_search`: `entityScope: StockAsset`, `filters: {pricing: free, contentType: Photo}`, and a plain description of the scene the post needs. Leave out the orientation filter (it often returns nothing); a landscape photo crops to 3:4.
+- Drop any result with `isGenTech: true` (Adobe's mark for made with AI), any narrower than 1080 px, and any that would read as her, her team, her customers or her place.
+- Look at the best ones (`asset_inline_preview` with each result's `renditionURL`), then show her 3 (`asset_preview_file`), one line each on why, one recommended. She picks one, or asks for others.
+- License only her pick: `asset_license_and_download_stock` with its ID and `size: 2400`. An answer that asks for confirmation or shows a price (`confirmationRequired`) means it isn't free: never confirm; skip it and offer the next one.
+- Download it right away on her computer (the link lasts an hour) into `posts/<folder>/photos/stock/<ID>.jpg`, then prepare it like hers: the checks, the 3:4 crop, JPEG, metadata removed, into `01.jpg`…. An expired link: license it again for a fresh one (already licensed, it costs nothing).
+- `post.md` § Slides: `Adobe Stock <ID>` next to the photo. Stock photos get no row in `photos.md`; its rows are her own photos.
+
 ## Photo style
 
 Retired on 2026-11-30: Claude no longer generates photos. A `photo-style.md` already in her folder stays there, unused.
@@ -179,6 +198,7 @@ Retired on 2026-11-30: Claude no longer generates photos. A `photo-style.md` alr
 - Invents her point of view, numbers or results, or presents a recommended idea as decided.
 - Schedules with Canva export links (they expire).
 - Deletes posts, designs, files or ideas. A dropped idea is marked `dropped`, not removed.
+- Licenses a stock photo she didn't pick, accepts a price, or uses one Adobe marks as made with AI.
 - Runs more than one post per run.
 - Schedules two posts on the same day, or lets a missed slot pass without moving it.
 
@@ -187,6 +207,7 @@ Retired on 2026-11-30: Claude no longer generates photos. A `photo-style.md` alr
 - No `strategy.md` — "There's no content strategy yet. Want to set it up first?" (the post comes from a strategy; it doesn't make one)
 - The slot's template is "to build" or missing — "Post N needs the <post type> template. Want to build it first, or swap the post type?" (never edit or improvise a template)
 - Canva or MCM not connected — "Canva isn't connected right now, so I can't make the design." / "MCM isn't connected right now, so I can't schedule it." Stop at the last step that can run.
+- A request to use a paid stock photo — "I only use the free ones; a paid photo would be charged to your Adobe account."
 - A request to post right now, skipping the gates — "Every post goes through copy, design and schedule approval."
 - A request to schedule into a slot that's passed or under 1 hour away — "That slot has passed; I'd post it <new time> instead." (MCM needs lead time to stage the post)
 
@@ -197,6 +218,8 @@ Retired on 2026-11-30: Claude no longer generates photos. A `photo-style.md` alr
 - **Canva transaction expired before commit** — open a new transaction, re-apply only the approved edits, re-show the previews, commit on yes. Never claim it saved.
 - **Canva 409 / `polled_too_early`** — wait and retry once; then report and stop.
 - **Export download blocked (403)** — stop. "Your computer can't reach export-download.canva.com yet. It needs to be added to the allowed sites in Claude's settings." Nothing is scheduled.
+- **Stock download blocked** — stop the stock route: "Your computer can't reach Adobe's download site yet. It needs to be added in Claude's settings, under Capabilities." Re-run § Stock photos step 2; meanwhile offer the other two ways (take it, another format).
+- **Adobe not connected or not answering** — "Your Adobe connection isn't answering right now." Offer the other two ways; nothing is licensed.
 - **Upload to MCM fails (401/403)** — stop. "The MCM key in your content folder's settings file is missing or doesn't allow uploads." Never ask for the key in chat.
 - **`create-post` 4xx** — report the message once; fix the one named field if it is clear (e.g. empty `userId` → `ghl.md`); otherwise stop. Never retry blindly — a duplicate post is worse than a late one.
 - **Text overflow that can't be fixed from here** — leave it, list it as a hand fix at the design gate.
