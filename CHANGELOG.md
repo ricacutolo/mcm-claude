@@ -9,6 +9,7 @@ Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[bo
   - **Captions all the time,** under the hook too, in their own look (white, 86 px, navy outline, balanced lines, up to 8 words, split at a comma or joining word), about one key phrase per caption in the accent color.
   - **Callouts:** new `callouts` in `reel.json`, the key phrases she says as brand cards above her face, popping on the word, lines stacking one per word, placement and motion rotating by themselves (left, right, center; swipe exits). The big center card (`mc`, size 150, accent style) for the one line that matters most. No tilt.
   - **Brand fonts embedded** in the composition (`brand.font_files`), so the render never falls back to a generic font.
+- **Custom cover always** (Rica, 2026-12-02): now one of content-video's rules and in its never-does list. The cover frame is one where she smiles, mouth closed; the schedule step checks `get-posts` shows the cover as the post's `thumbnail`, and fixes it with `edit-post` before the publish time if not. (MCM's reel 2 was first scheduled without one; the cover was added before it went out.)
 - The README's rules learned and content-video's compose and check steps say all of this. Tested end to end on MCM's reel (v4 approved); the repo kit rebuilds v4 identically.
 - Stacked on 0.30.1 (PR #73).
 
