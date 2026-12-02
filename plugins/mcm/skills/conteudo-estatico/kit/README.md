@@ -54,6 +54,7 @@ The layouts carry no colors, fonts or logo of their own. Each client's come from
 - A photo that fits the topic, not only photos of her (a compass for finding direction, gears for a system).
 - `photo_cover` opens a carousel that continues in `text`, `list`, `quote` and `closing` slides, or in `photo_text` slides for a photo on every page. The closing slide stays plain.
 - `photo_text` holds 30 words at most (the check enforces it), since the photo takes the top.
+- A headline photo is one slide: `photo_cover` when the subject sits high in the photo; `photo_text` (photo on top, hook under it, no body) when the whole scene has to show, as with most landscape photos.
 - Look at the subject: if the fade covers a face, move the photo up with `lift` (px) or reframe it with `focus` (CSS object-position), never move the words.
 - Mix on the grid: photo posts and plain text posts alternate, and plain ones alternate dark and light when she has both looks.
 
