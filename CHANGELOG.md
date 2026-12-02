@@ -2,6 +2,16 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.31.0 — 2026-12-02 [both]
+- **Reels that hold attention** (Rica, 2026-12-02, four review rounds on MCM's reel 2). The reel kit (content-video, PT conteudo-video) now makes, by default:
+  - **Tight cuts:** 0.05 s before and 0.12 s after each take (was 0.15 and 0.30), so takes run into each other.
+  - **Speed 1.1:** `encode.sh <post> [speed]` speeds picture and voice (pitch kept) and writes `edit/speed.json`; `build.py` follows it.
+  - **Captions all the time,** under the hook too, in their own look (white, 86 px, navy outline, balanced lines, up to 8 words, split at a comma or joining word), about one key phrase per caption in the accent color.
+  - **Callouts:** new `callouts` in `reel.json`, the key phrases she says as brand cards above her face, popping on the word, lines stacking one per word, placement and motion rotating by themselves (left, right, center; swipe exits). The big center card (`mc`, size 150, accent style) for the one line that matters most. No tilt.
+  - **Brand fonts embedded** in the composition (`brand.font_files`), so the render never falls back to a generic font.
+- The README's rules learned and content-video's compose and check steps say all of this. Tested end to end on MCM's reel (v4 approved); the repo kit rebuilds v4 identically.
+- Stacked on 0.30.1 (PR #73).
+
 ## 0.30.1 — 2026-12-02 [both]
 - **Reel clips never go through Google Drive** (Rica, 2026-12-02). Tested on MCM's own reel: Claude's Drive connection only downloads files under 10 MB, so phone clips (40-300 MB each) never come through, and reading Drive for desktop's synced folder needed access Claude didn't get. content-video (PT conteudo-video) now asks for the clips and the photo straight in the reel's `raw/` folder on her computer (iPhone: AirDrop to the Mac, then drag them in); Step 3 reads them from there. content-install (PT conteudo-instalar) no longer creates a `Content videos` Drive folder. Glossary updated.
 - **Record in 1080p at 30 fps, not 4K** (Rica, 2026-12-02): added to the recording notes in both editions. The reel comes out at 1080x1920, 30 fps; 4K only makes the files huge.
