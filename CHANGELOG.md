@@ -7,6 +7,7 @@ Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[bo
 - **check.js** reads a per-slide word limit (`data-max-words`, 30 on `photo_text`; 55 stays the default).
 - **content-static** (PT conteudo-estatico): with template `look` (PT `visual`), the photo layouts are picked when the slot calls for photos, with photos from her library, the chat or free Adobe Stock, never generated.
 - **Tested 2026-12-01 on MCM's own account:** four free Adobe Stock photos, searched, licensed, downloaded and prepared, in a photo-cover carousel (dark) and a photo-every-slide carousel (light). Rica approved both after one fix (the fade covered a face: `lift` added).
+- **Photo order, made explicit** (Rica, 2026-12-02): her photos first (library, then the chat), then Adobe Stock only when `Stock photos: on` in `photos.md`. Not set up or off: Claude says so plainly and offers the setup, and never looks for photos anywhere else (no web search, no other stock site).
 - Glossary, kit README (new § Photo slides), version 0.30.0.
 
 ## 0.29.0 — 2026-12-01 [both]
