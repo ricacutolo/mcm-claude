@@ -10,7 +10,7 @@ The three scripts that run on her computer with a key ship in `skills/conteudo-i
 | Transcribe | her computer (key stays there) | `departamentos/conteudo/scripts/transcribe-scribe.sh <post>` |
 | Takes list | either | `pack.py <post>` writes `edit/takes.md` |
 | Cut list | either | `plan_segments.py <post>` reads `edit/takeplan.json`, writes `edit/edl.json` |
-| Trim and join | her computer (raw clips are there) | `departamentos/conteudo/scripts/encode.sh <post>` (copied from this kit) writes `edit/aroll.mp4` and `edit/durations.json` |
+| Trim and join | her computer (raw clips are there) | `departamentos/conteudo/scripts/encode.sh <post> [speed]` (copied from this kit) writes `edit/aroll.mp4`, `edit/durations.json` and `edit/speed.json` |
 | Compose | Claude's cloud workspace | `build.py <kit> <post> <comp>` writes `<comp>/index.html` from `reel.json` |
 | Check, snapshot, render | Claude's cloud workspace | HyperFrames 0.9.6 (`check --json`, `snapshot --at`, `render -o`) |
 | Upload to GHL | her computer (key stays there) | `departamentos/conteudo/scripts/media-to-ghl.sh <file> <name>` |
@@ -23,13 +23,22 @@ The three scripts that run on her computer with a key ship in `skills/conteudo-i
 Tested only in MCM's own Claude workspace, on an English reel. Portuguese transcription is set in `transcribe-scribe.sh` (`SCRIBE_LANG`, default `pt`) and is untested until the first Portuguese reel. In a client's workspace this setup is **beta**: conteudo-video checks it on the first run and says plainly if it can't install HyperFrames or a browser.
 
 ## Files
-- `template.html`: the composition (A-roll, hook, diagram panel, captions, end card with logo). Brand colors and fonts come from `reel.json`.
+- `template.html`: the composition (A-roll, hook, diagram panel, captions, callouts, end card with logo). Brand colors and fonts come from `reel.json`.
 - `diagrams/<post-type>.html`: one diagram skeleton per post type, with CSS, HTML (label tokens like `[STEP 1]`) and the GSAP timeline. Today: `leak.html`.
 - `build.py`: `reel.json` format and time references are documented at the top (the colors there are MCM's, as an example).
 
+## Rules learned on MCM's reel 2 (2026-12-02, Rica's review rounds)
+- **Tight cuts:** 0.05 s before the first word and 0.12 s after the last (`plan_segments.py` default). Takes run into each other; loosen one cut only when a syllable is clipped.
+- **Speed 1.1** by default (`encode.sh <post> [speed]`, picture and voice, pitch kept; written to `edit/speed.json`, which `build.py` reads).
+- **Captions all the time,** under the hook too: people watch with the sound off. Their own look, not a card: white, 86 px, a navy outline, balanced lines (no lone word), up to 8 words, split at a comma or a joining word. About one key phrase per caption in the accent color (`emphasis`).
+- **Callouts:** the key phrases she says, as brand cards above her face (dark card, accent edge), popping on the word. Placement and motion rotate (left, right, center; in from the side, pop or drop; out with a swipe), so they don't sit in one place. Never tilted (it looked sloppy). Hold each one 1 s or more after its last line. A stacked callout ("I ask. / It drafts. / I approve.") grows one line per word.
+- **The one line that matters most** gets the big center card (`"pos": "mc", "size": 150, "style": "accent"`): accent card, dark text, over her face, on two deliberate lines.
+- Callouts and captions can show the same words: the callout is the punch, the caption is for sound off.
+- The brand fonts are embedded from `assets/fonts/` (`brand.font_files`, the woff2 files from `npm install @fontsource/<font>`), so the render never falls back to a generic font (`hyperframes check` errors without them).
+
 ## Rules learned on reel 1
-- Hook title on screen from frame 0, over the hook take, no captions under it.
-- Captions: chip bottom at 1450 px (below the mouth, above the app's bottom UI), phrases split on punctuation, up to 10 words.
+- Hook title on screen from frame 0, over the hook take (captions under it since reel 2).
+- Captions: bottom at 1450 px (below the mouth, above the app's bottom UI).
 - Diagram cutaways are hard cuts. Hold each one until the next caption change, so the last box is up for 1.5 s or more.
 - iPhone footage is HDR (HLG); encode.sh tone-maps it with hable. Without it the video looks flat and gray.
 - Full-quality renders are around 100 MB and don't preview in chat. Send a review copy (`ffmpeg -crf 23`, around 25 MB).

@@ -48,6 +48,8 @@ Never read or print `departments/content/.env`. The scripts load `ELEVENLABS_API
 
 > "Real things only: no timeframe, number or result she hasn't stated, and no call to action that needs a workflow that isn't built."
 
+> "Every reel gets a custom cover, always (Rica, 2026-12-02). It is made with the cut, shown with the review copy, and a reel is never scheduled without it."
+
 > "Every edit round is a new version (v2, v3). A rendered file is never overwritten."
 
 > "The ElevenLabs and MCM keys stay on her computer. Transcription and uploads run there; the keys are never read, printed or asked for in chat."
@@ -128,7 +130,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - **Straight on her computer:** the clips (and the photo) are in `posts/<folder>/raw/`. Nothing there yet: say once where they go (Step 2) and wait.
 - **Never through Google Drive** (Rica's test, 2026-12-02): Claude's Drive connection only downloads files under 10 MB, so a phone clip never comes through, and reading Drive for desktop's folder needs access Claude may not get. Clips she already put in Drive: ask her to download them on the computer and drag them into `raw/`.
 - Check each clip with `ffprobe`: vertical, length, HDR or not. Say in one line: "<N> clips, <total> min of takes, <HDR/SDR>."
-- The cover photo: an image in `raw/` goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
+- The cover photo: an image in `raw/` goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens, smiling, mouth closed (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
 
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departments/content/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../content-install/scripts/` into `departments/content/scripts/` first if it's missing. Every clip should print 200.
@@ -142,8 +144,8 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 ### Step 5 — Cut and compose
 - On her computer, from `departments/content/`: `bash scripts/encode.sh posts/<folder>` (copy `kit/encode.sh` into `departments/content/scripts/` first if it's missing). It writes `edit/aroll.mp4` and `edit/durations.json` (HDR footage is tone-mapped).
 - In the cloud workspace, set up HyperFrames as `kit/README.md` says. Make a comp folder with `kit/gsap.min.js`, `kit/hyperframes.json`, `assets/aroll.mp4` and the light logo (from `brand-style.md`, or `about-me/brand.md`) as `assets/logo.png`.
-- Write `posts/<folder>/reel.json`: brand roles (dark, light, accent, fonts from `brand-style.md`), hook, hook segment, diagram, labels, windows, events, emphasis words (the words that sting, in the accent color), the ending (empty when the slot says none). Run `kit/build.py`.
-- `hyperframes check --json`: fix errors. Ignore caption read-speed warnings, which come from speech pace. Then `snapshot` at every cut, every diagram event and the end card. Look at each frame: captions off the mouth, nothing clipped, diagram readable, every window held at least 1.5 s after its last box lands.
+- Write `posts/<folder>/reel.json`: brand roles (dark, light, accent, fonts from `brand-style.md`, with the font files in the comp's `assets/fonts/`), hook, hook segment, diagram, labels, windows, events, emphasis words (about one key phrase per caption, in the accent color), callouts (the key phrases she says, as brand cards on the word, every few seconds; the one line that matters most as the big center card), the ending (empty when the slot says none). Run `kit/build.py`. The kit's README has what reel 2 taught: tight cuts, speed 1.1, captions all the time, callouts that move.
+- `hyperframes check --json`: fix errors. Ignore caption read-speed warnings, which come from speech pace. Then `snapshot` at every cut, every diagram event and the end card. Look at each frame: captions off the mouth, no lone word on a caption line, nothing clipped, callouts not covering each other (except the big center card), diagram readable, every window held at least 1.5 s after its last box lands.
 - Render `edit/reel-v1.mp4`.
 
 ### Step 6 — Review (gate 3)
@@ -163,7 +165,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - On yes:
   1. On her computer, from `departments/content/`: `bash scripts/media-to-ghl.sh posts/<folder>/edit/reel-vN.mp4 post-NN-<slug>.mp4` (copy it from `../content-install/scripts/` first if missing). Use the full-quality file; if MCM rejects the size, use the review copy and say so. It prints the permanent URL. Then the cover the same way: `bash scripts/media-to-ghl.sh posts/<folder>/cover/cover.png post-NN-<slug>-cover.png`.
   2. MCM `create-post`: `accountIds` and `userId` from `ghl.md`, `type: reel`, `status: scheduled`, `scheduleDate` in UTC (at least 10 minutes from now), `instagramPostDetails: {type: reel, showOnFeed: true}`, `facebookPostDetails: {type: reel}` when Facebook is in, `summary` = approved caption, `media` = one `video/mp4` with the URL and `thumbnail` = the cover's URL. Idempotency key: `<location ID>-post-NN-<slug>-reel`.
-  3. Verify with `get-posts` that the post is scheduled.
+  3. Verify with `get-posts` that the post is scheduled and shows the cover as its `thumbnail`. No cover there: fix it with `edit-post` before the publish time.
 
 ### Step 8 — Close
 - `post.md`: Script, Recording, Takes, Cut and Schedule rows; takes used; versions; MCM media URL and post ID; slot.
@@ -187,6 +189,7 @@ Runs that changed something: hand /context-hot one line for `context/content.md`
 ## What this skill never does
 
 - Uploads, schedules or publishes without an explicit yes at the schedule gate. Never sets `status: published` directly.
+- Schedules a reel without its custom cover.
 - Changes, reorders or stitches her words inside a sentence, or captions anything she didn't say.
 - Overwrites a rendered version or deletes raw clips, transcripts or versions.
 - Reads, prints, copies or asks for `.env`, the ElevenLabs key or the MCM key.

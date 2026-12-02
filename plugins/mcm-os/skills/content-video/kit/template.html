@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=1080, height=1920" />
     <script src="gsap.min.js"></script>
     <style>
+%FONTFACE%
       :root {
         --dark: %DARK%;
         --light: %LIGHT%;
@@ -22,13 +23,26 @@
       #hook { position: absolute; top: 190px; left: 60px; width: 960px; }
       #hook .chip { display: inline-block; background: color-mix(in srgb, var(--dark) 90%, transparent); border-radius: 26px; padding: 30px 40px 34px; font-family: var(--font-display); font-size: 92px; line-height: 1.04; color: var(--light); letter-spacing: -0.01em; }
 
+
+      /* Callouts: MCM cards, key phrases on the word she says them, above her face */
+      .co { position: absolute; top: 200px; width: 1080px; }
+      .co-l { left: 60px; } .co-r { right: 60px; text-align: right; } .co-c { left: 0; text-align: center; }
+      .co .chip { display: inline-block; text-align: left; background: var(--dark); border-left: 16px solid var(--accent); border-radius: 14px; padding: 24px 42px 30px 36px; box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+      .co-r { width: auto; } .co-r .chip { border-left: 0; border-right: 16px solid var(--accent); text-align: right; }
+      .co-c .chip { border-left: 0; border-bottom: 14px solid var(--accent); text-align: center; }
+      .co-m { top: 720px; left: 0; text-align: center; }
+      .co-m .chip { border-left: 0; padding: 30px 60px 40px; max-width: 960px; text-align: center; }
+      .co .chip.accent { background: var(--accent); }
+      .co .chip.accent .ln { color: var(--dark); }
+      .co .ln { display: block; font-family: var(--font-display); font-size: var(--fs, 104px); line-height: 1.06; color: var(--light); letter-spacing: -0.01em; }
+
       /* Diagram cutaway panel */
       #dia { position: absolute; inset: 0; background: var(--dark); }
 %DIAGRAM_CSS%
 
-      /* Captions: chip bottom at 1450 px, below the mouth, above the platform's bottom UI */
-      .cap { position: absolute; left: 60px; width: 960px; bottom: 470px; text-align: center; }
-      .cap .chip { display: inline-block; background: color-mix(in srgb, var(--dark) 88%, transparent); border-radius: 20px; padding: 14px 30px 18px; font-weight: 900; font-size: 58px; line-height: 1.18; color: var(--light); }
+      /* Captions: their own look (white, navy outline, no card), bottom at 1450 px, below the mouth, above the platform's bottom UI */
+      .cap { position: absolute; left: 50px; width: 980px; bottom: 470px; text-align: center; }
+      .cap .chip { display: inline-block; max-width: 980px; text-wrap: balance; font-weight: 900; font-size: 86px; line-height: 1.12; letter-spacing: 0.01em; word-spacing: 0.06em; color: #fff; -webkit-text-stroke: 10px var(--dark); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
 
       /* End card: CTA, rule, logo */
       #card { position: absolute; inset: 0; background: var(--dark); }
@@ -51,6 +65,8 @@
       </div>
 
 %CAPS%
+
+%CALLOUTS%
 
       <div id="card" class="clip" data-start="%CARDIN%" data-duration="%CARDDUR%" data-track-index="4">
         <div id="card-inner">
@@ -77,6 +93,9 @@
 
       // Captions (animate the child, never the clip)
       %CAPJS%
+
+      // Callouts: the card pops in with its first line, each next line pops on its word
+      %COJS%
 
       // End card
       tl.fromTo("#card-inner", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, %CARDIN%);
