@@ -4,7 +4,7 @@ Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[bo
 
 ## 0.32.3 — 2026-12-02 [both]
 - **Slide kit: no swipe arrow on the last slide** (found redrawing MCM's post 8, which ends on a text slide). The arrow dropped only on the `closing` layout; now the footer drops it on whatever layout is last.
-- **Bigger logo in the footer** (Rica, 2026-12-02: "the logo could be bigger"): 88 px high (was 64), set per look with `logo_size` in the spec's look; the page dots stay centered.
+- **Bigger logo in the footer** (Rica, 2026-12-02: "the logo could be bigger"): 104 px high (was 64), set per look with `logo_size` in the spec's look; the page dots stay centered.
 
 ## 0.32.2 — 2026-12-02 [both]
 - **Hashtags on every post and reel** (Rica, 2026-12-02: MCM's reel 2 and a client's posts went out with none). The playbook's caption formula (§ 6) now says 3-5 hashtags on every post and reel, never more than 5 (Instagram's limit since December 2025), how to pick them (topic, who it's for, place; specific over popular), and that her voice file's hashtag line covers her own messages, not posts. content-video's caption step adds them (it had none); the Instagram platform file says the limit.

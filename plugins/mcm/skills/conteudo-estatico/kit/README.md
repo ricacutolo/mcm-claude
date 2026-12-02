@@ -29,7 +29,7 @@ The layouts carry no colors, fonts or logo of their own. Each client's come from
 - **Footer on every slide:** her light logo bottom left (or her name in the body font, never in capitals, when there's no logo file), page dots in the middle, the accent arrow on the right, no arrow on the last slide.
 - **Never:** text smaller than the rules, a new layout invented for one post, another brand's design copied.
 
-- **Logo:** 88 px high in the footer by default; a look can set `logo_size` (px) when her logo reads small or large.
+- **Logo:** 104 px high in the footer by default; a look can set `logo_size` (px) when her logo reads small or large.
 
 ## Layouts
 | Layout | Fields | Use for |

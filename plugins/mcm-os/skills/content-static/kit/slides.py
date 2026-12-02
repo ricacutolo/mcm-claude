@@ -96,7 +96,7 @@ def brand_html(h):
 def footer(i, n, arrow=True):
     arrow = arrow and i < n - 1  # no swipe arrow on the last slide, whatever its layout
     dots = "".join(f'<i class="{"on" if k == i else ""}"></i>' for k in range(n))
-    return f'<div class="footer"><div style="width:320px">{brand_html(LOOK.get("logo_size", 88))}</div><div class="dots">{dots}</div><div class="arrow">{"→" if arrow else ""}</div></div>'
+    return f'<div class="footer"><div style="width:320px">{brand_html(LOOK.get("logo_size", 104))}</div><div class="dots">{dots}</div><div class="arrow">{"→" if arrow else ""}</div></div>'
 
 def cover(d, i, n):
     return f'''<div class="content" style="gap:52px;justify-content:center">
