@@ -2,6 +2,11 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.0 — 2026-12-02 [both]
+- **Claude designs by default, Canva only if she asks** (Rica, 2026-12-02: Canva is a big extra step; designing here in the chat is easier). content-install (PT conteudo-instalar) step 5 no longer asks: it says once that Claude designs her posts from her look, marks steps 5, 6 and 8 skipped and makes step 9 her look. "Connect Canva" (PT "conectar o Canva") still opens the Canva way any time, for someone with templates she loves or who wants to edit slides by hand. Description and opening lines say so.
+- **content-static** (PT conteudo-estatico): a headline photo with template `look` is one `photo_cover` slide from the slide kit.
+- Not changed: content-template's Canva mode and the Canva steps themselves stay for whoever asks.
+
 ## 0.31.0 — 2026-12-02 [both]
 - **Reels that hold attention** (Rica, 2026-12-02, four review rounds on MCM's reel 2). The reel kit (content-video, PT conteudo-video) now makes, by default:
   - **Tight cuts:** 0.05 s before and 0.12 s after each take (was 0.15 and 0.30), so takes run into each other.
