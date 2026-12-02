@@ -4,6 +4,7 @@ Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[bo
 
 ## 0.30.1 — 2026-12-02 [both]
 - **Reel clips never go through Google Drive** (Rica, 2026-12-02). Tested on MCM's own reel: Claude's Drive connection only downloads files under 10 MB, so phone clips (40-300 MB each) never come through, and reading Drive for desktop's synced folder needed access Claude didn't get. content-video (PT conteudo-video) now asks for the clips and the photo straight in the reel's `raw/` folder on her computer (iPhone: AirDrop to the Mac, then drag them in); Step 3 reads them from there. content-install (PT conteudo-instalar) no longer creates a `Content videos` Drive folder. Glossary updated.
+- **Record in 1080p at 30 fps, not 4K** (Rica, 2026-12-02): added to the recording notes in both editions. The reel comes out at 1080x1920, 30 fps; 4K only makes the files huge.
 - **Not changed, same risk:** content-podcast's audio intake from Drive (`Content audio`): episode audio over 10 MB won't come through either.
 
 ## 0.30.0 — 2026-12-01 [both]

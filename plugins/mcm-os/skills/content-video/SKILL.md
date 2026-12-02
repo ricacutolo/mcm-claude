@@ -82,7 +82,7 @@ Skip this step when `_system/log.md` already has a `content-video | video-check 
 - The hook goes on screen from frame 0. The ending is the slot's `ends` (playbook § 7): the ask for the layer ("Book a call. Link in bio." while credibility is on), the named light ending, `comment: <WORD>` (only while the word is `live` in `ghl.md`; said once, the word on the end card in caps, with what they get), or none, when the fix is the last line.
 - Three hooks from different patterns, each with its reason, one recommended (playbook § 3); the script uses the recommended one, and she can swap it before recording.
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
-- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "It becomes the reel's cover."
+- Add the recording notes: phone vertical at eye level, light in front, quiet room; 1080p at 30 fps, not 4K (the reel comes out at 1080x1920, 30 fps; 4K only makes the files huge); look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "It becomes the reel's cover."
 - **Gate:** "Does the script work? Say **yes**, or tell me what to change." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
 - Then tell her where to put the clips: "Record when you're ready, then put the clips and the photo straight on your computer, in your Claude folder: **departments/content/posts/post-NN-<slug>/raw**. From an iPhone, AirDrop them to your Mac and drag them in; from another phone, plug it in or copy them over, then drag them in." Never Google Drive (Step 3).
 
@@ -113,6 +113,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 
 ## Recording notes
 - Phone vertical, at eye level, light in front of you, quiet room.
+- Record in 1080p at 30 fps, not 4K: the reel comes out in 1080p, and 4K only makes the files huge (iPhone: Settings → Camera → Record Video).
 - Look at the lens, not the screen.
 - Say each part 2-3 times, with a breath between. Those pauses become the clean cut points.
 - Stumbled? Pause and say the line again. The edit keeps the last good take.

@@ -82,7 +82,7 @@ Skip this step when `_sistema/log.md` already has a `conteudo-video | video-chec
 - The hook goes on screen from frame 0. The ending is the slot's `final` (playbook § 7): the ask for the layer ("Agende uma conversa. Link na bio." while credibility is on), the named light ending, `comentar: <PALAVRA>` (only while the word is `no ar` in `ghl.md`; said once, the word on the end card in caps, with what they get), or none, when the fix is the last line.
 - Three hooks from different patterns, each with its reason, one recommended (playbook § 3); the script uses the recommended one, and she can swap it before recording.
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
-- Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
+- Add the recording notes: phone vertical at eye level, light in front, quiet room; 1080p at 30 fps, not 4K (the reel comes out at 1080x1920, 30 fps; 4K only makes the files huge); look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
 - **Gate:** "O roteiro está bom? Diga **sim**, ou me diz o que mudar." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
 - Then tell her where to put the clips: "Grava quando estiver pronta, depois coloca os vídeos e a foto direto no computador, na sua pasta do Claude: **departamentos/conteudo/posts/post-NN-<slug>/raw**. Do iPhone, manda por AirDrop pro Mac e arrasta pra lá; de outro celular, conecta no computador ou copia os vídeos, e arrasta pra pasta." Never Google Drive (Step 3).
 
@@ -113,6 +113,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 
 ## Dicas para gravar
 - Celular na vertical, na altura dos olhos, luz na sua frente, lugar silencioso.
+- Grava em 1080p a 30 fps, não em 4K: o reel sai em 1080p, e o 4K só deixa os arquivos enormes (iPhone: Ajustes → Câmera → Gravar Vídeo).
 - Olha para a lente, não para a tela.
 - Fala cada parte 2-3 vezes, com uma respirada entre elas. Essas pausas viram os pontos de corte.
 - Errou? Pausa e fala a frase de novo. A edição fica com o último take bom.
