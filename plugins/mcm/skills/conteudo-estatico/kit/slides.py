@@ -158,7 +158,26 @@ def reel_cover_photo(d):
 </div>
 <div style="position:absolute;right:{SIDE}px;bottom:244px">{brand_html(104)}</div></div>'''
 
-LAYOUTS = {"cover": cover, "text": text, "list": listing, "quote": quote, "closing": closing}
+def photo_cover(d, i, n):
+    # Slide 1 with a real photo ("lift": px to move the photo up when the fade covers the subject): the photo fills the slide, her background color fades in from below, the hook sits at the bottom above the footer.
+    return f'''<img src="file://{d["photo"]}" style="position:absolute;left:0;top:-{d.get("lift",0)}px;width:1080px;height:{1350 + d.get("lift",0)}px;object-fit:cover;object-position:{d.get("focus","50% 30%")}">
+<div style="position:absolute;left:0;right:0;top:360px;bottom:0;background:linear-gradient(180deg, {rgba(LOOK['bg'], 0)} 0%, {rgba(LOOK['bg'], .92)} 36%, var(--bg) 62%)"></div>
+<div class="content" style="top:640px;gap:32px;justify-content:flex-end">
+<div class="kicker" data-role="kicker">{html.escape(d["kicker"])}</div>
+<div class="title" data-role="title" style="font-size:{d.get("size",92)}px;line-height:1.06">{tl(d["title"], 0.4)}</div>
+<div class="rule"></div>
+</div>{footer(i,n)}'''
+
+def photo_text(d, i, n):
+    # A real photo on the top part, her background color fading in below it; title and a short body under it (30 words at most).
+    return f'''<img src="file://{d["photo"]}" style="position:absolute;left:0;top:0;width:1080px;height:760px;object-fit:cover;object-position:{d.get("focus","50% 50%")}">
+<div style="position:absolute;left:0;right:0;top:470px;height:300px;background:linear-gradient(180deg, {rgba(LOOK['bg'], 0)} 0%, var(--bg) 96%)"></div>
+<div class="content" data-max-words="30" style="top:700px;gap:36px;justify-content:center">
+<div class="title" data-role="title" style="font-size:{d.get("size",80)}px;line-height:1.1">{tl(d["title"])}</div>
+<div class="body" data-role="body" style="font-size:44px">{bl(d.get("body",""))}</div>
+</div>{footer(i,n)}'''
+
+LAYOUTS = {"cover": cover, "text": text, "list": listing, "quote": quote, "closing": closing, "photo_cover": photo_cover, "photo_text": photo_text}
 
 def page(inner):
     vars_ = (f'--bg:{LOOK["bg"]};--bg2:{LOOK["bg2"]};--heading:{LOOK["heading"]};--accent:{LOOK["accent"]};'
@@ -172,6 +191,7 @@ def build(spec, outdir, base):
     os.makedirs(outdir, exist_ok=True)
     files, n = [], len(spec.get("slides", []))
     for i, s in enumerate(spec.get("slides", [])):
+        if s.get("photo"): s = dict(s); s["photo"] = os.path.join(base, s["photo"])
         p = os.path.join(outdir, f"{i+1:02d}-{s['layout']}.html")
         open(p, "w").write(page(f'<div class="slide">{LAYOUTS[s["layout"]](s, i, n)}</div>')); files.append(p)
     if spec.get("reel_cover"):
