@@ -12,7 +12,7 @@ Her business Instagram account (a professional account), connected in MCM's Soci
 - **Reel:** one vertical MP4 (1080x1920), shown on the feed.
 
 ## Caption
-The main caption: the playbook's caption formula as written (hook line, plain explanation, the wedge, the slot's ending, 3-5 hashtags). "Link in bio" is fine here.
+The main caption: the playbook's caption formula as written (hook line, plain explanation, the wedge, the slot's ending, 3-5 hashtags, never more than 5: Instagram's limit since December 2025; reels too). "Link in bio" is fine here.
 
 ## Scheduling
 In the shared `create-post` with the other platforms that use the main caption: its account ID from `ghl.md` in `accountIds`; `instagramPostDetails: {type: post}` for images, `{type: reel, showOnFeed: true}` for a reel.

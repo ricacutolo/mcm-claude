@@ -78,7 +78,7 @@ Other post types get their structure when their template is built.
 2. The plain explanation, 2-3 short paragraphs, what they get.
 3. The wedge: why customers pick her, in one line (from `strategy.md`).
 4. The slot's ending (§ 7): the ask, a light invitation, or nothing.
-5. 3-5 hashtags.
+5. 3-5 hashtags, on every post and reel, never more than 5 (Instagram's limit since December 2025). 1-2 for the topic, 1-2 for who it's for, 1 for the place when she serves locally. Specific over popular (#weddingphotographer, not #love). At the end of the caption. They tell Instagram what the post is about; reach comes from the hook, the caption's plain words (search reads them) and the words on screen. Her voice file's line on hashtags is about her own messages; posts always carry them, unless her strategy says no hashtags on posts.
 
 This is the main caption, used by the platforms that share it (Instagram, Facebook). A platform whose file in `platforms/` gives it its own caption (LinkedIn) follows that file instead.
 
