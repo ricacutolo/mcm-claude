@@ -1,6 +1,6 @@
 ---
 name: conteudo-video
-description: "Beta: faz um reel falando para a câmera, do horário no plano ao agendamento — o roteiro com ela, os vídeos dela do Google Drive, os melhores takes escolhidos, o corte com legendas e diagramas da marca, rodadas de revisão, e o agendamento no MCM — com o sim dela em cada etapa. Normalmente começa pelo próximo post do plano quando é um reel; também quando ela diz \"/conteudo-video\", \"próximo reel\", \"faz o reel\", \"gravei os vídeos\", \"corta os meus vídeos\", \"edita o reel\", \"os vídeos estão no Drive\"."
+description: "Beta: faz um reel falando para a câmera, do horário no plano ao agendamento — o roteiro com ela, os vídeos dela do computador, os melhores takes escolhidos, o corte com legendas e diagramas da marca, rodadas de revisão, e o agendamento no MCM — com o sim dela em cada etapa. Normalmente começa pelo próximo post do plano quando é um reel; também quando ela diz \"/conteudo-video\", \"próximo reel\", \"faz o reel\", \"gravei os vídeos\", \"corta os meus vídeos\", \"edita o reel\", \"os vídeos estão na pasta\"."
 ---
 
 # conteudo-video — one reel, plan slot to scheduled (beta)
@@ -33,7 +33,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
     - `../conteudo-estrategia/playbook.md` — rules, hooks (three, one recommended), the 5-point check, how posts end (§ 7).
     - `../conteudo-estrategia/library.md` — the reel format definitions.
     - `sobre-mim/escrita.md` — her voice.
-12. Her Google Drive — the reel's clip folder (Step 3).
+12. `posts/<folder>/raw/` on her computer — the reel's clips (Step 3).
 
 Never read or print `departamentos/conteudo/.env`. The scripts load `ELEVENLABS_API_KEY` and `GHL_PIT` themselves and never print them.
 
@@ -84,7 +84,7 @@ Skip this step when `_sistema/log.md` already has a `conteudo-video | video-chec
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
 - Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
 - **Gate:** "O roteiro está bom? Diga **sim**, ou me diz o que mudar." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
-- Then tell her where to put the clips: "Grava quando estiver pronta, depois sobe os vídeos do celular pro Google Drive, na pasta **Vídeos de conteúdo/post-NN-<slug>**." Ask once: "Quer que eu crie a pasta no seu Drive?" Make it only on her sim, if Claude can reach her Drive; otherwise the name above is enough.
+- Then tell her where to put the clips: "Grava quando estiver pronta, depois coloca os vídeos e a foto direto no computador, na sua pasta do Claude: **departamentos/conteudo/posts/post-NN-<slug>/raw**. Do iPhone, manda por AirDrop pro Mac e arrasta pra lá; de outro celular, conecta no computador ou copia os vídeos, e arrasta pra pasta." Never Google Drive (Step 3).
 
 **`script.md` shape:**
 
@@ -117,18 +117,17 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - Fala cada parte 2-3 vezes, com uma respirada entre elas. Essas pausas viram os pontos de corte.
 - Errou? Pausa e fala a frase de novo. A edição fica com o último take bom.
 - Pode usar as suas palavras. As legendas seguem o que você fala.
-- Sobe os vídeos pro Google Drive, na pasta Vídeos de conteúdo/post-NN-<slug>.
+- Coloca os vídeos (e a foto) na sua pasta do Claude: departamentos/conteudo/posts/post-NN-<slug>/raw. iPhone: AirDrop pro Mac, depois arrasta pra lá.
 
 ## Checagem do texto
 - Gancho · O que a pessoa ganha · Simples · Final · Só coisas reais — ok, ou o que foi corrigido.
 ```
 
 ### Step 3 — Intake (no gate: files)
-- **Google Drive first:** find the folder `Vídeos de conteúdo/post-NN-<slug>` in her Drive and download every video in it, then copy each into `posts/<folder>/raw/` on her computer.
-- If a file won't come through (too big, or Drive times out), say which one and switch to the synced folder: Google Drive for desktop on her computer, read from there (ask for access to that folder once).
-- Last resort: AirDrop or copy the clips straight into `raw/`.
+- **Straight on her computer:** the clips (and the photo) are in `posts/<folder>/raw/`. Nothing there yet: say once where they go (Step 2) and wait.
+- **Never through Google Drive** (Rica's test, 2026-12-02): Claude's Drive connection only downloads files under 10 MB, so a phone clip never comes through, and reading Drive for desktop's folder needs access Claude may not get. Clips she already put in Drive: ask her to download them on the computer and drag them into `raw/`.
 - Check each clip with `ffprobe`: vertical, length, HDR or not. Say in one line: "<N> vídeos, <total> min de takes, <HDR/SDR>."
-- The cover photo: an image in the folder goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
+- The cover photo: an image in `raw/` goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
 
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departamentos/conteudo/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../conteudo-instalar/scripts/` into `departamentos/conteudo/scripts/` first if it's missing. Every clip should print 200.
@@ -188,7 +187,7 @@ Runs that changed something: hand /assunto one line for `contexto/conteudo.md`:
 
 - Uploads, schedules or publishes without an explicit sim at the schedule gate. Never sets `status: published` directly.
 - Changes, reorders or stitches her words inside a sentence, or captions anything she didn't say.
-- Overwrites a rendered version or deletes raw clips, transcripts, versions or Drive files.
+- Overwrites a rendered version or deletes raw clips, transcripts or versions.
 - Reads, prints, copies or asks for `.env`, the ElevenLabs key or the MCM key.
 - Edits `estrategia.md`, `estilo-da-marca.md`, `modelos.md`, `ghl.md`, `sobre-mim/`, the shipped library, playbook, reel kit or scripts, or anything in `contexto/` (milestones go through /assunto).
 - Changes `plano.md` beyond the Status cell of the slot it scheduled.
@@ -209,8 +208,8 @@ Runs that changed something: hand /assunto one line for `contexto/conteudo.md`:
 ## Failure modes
 
 - **Setup check fails** (HyperFrames, the browser, ffmpeg, a key) — Step 0: say what's missing in plain words and stop. Nothing is recorded for nothing.
-- **Drive not connected, or the folder isn't found** — give the folder name again, or take the clips by AirDrop/copy into `raw/`; carry on.
-- **A clip won't download from Drive** — name it, use the Google Drive for desktop synced folder, then AirDrop. Never re-encode or trim a raw file to make it fit.
+- **No clips in `raw/`** — say where they go again (Step 2); carry on when she says they're in.
+- **A clip won't open** (`ffprobe` fails) — name it and ask her to copy it in again. Never re-encode or trim a raw file to make it fit.
 - **Transcription returns non-200** (key missing, site blocked, quota) — stop at Step 4: "A transcrição não funcionou (<code>). Confere se a sua chave do ElevenLabs está no arquivo de configurações e se api.elevenlabs.io está nos sites permitidos do Claude." Never ask for the key.
 - **No clean take for a line** — say which line; offer to cut without it or to re-record just that line. Never stitch.
 - **Her computer offline** (encode, transcribe and upload run there) — stop at the last step that can run in the cloud workspace; say what's waiting.

@@ -1,6 +1,6 @@
 ---
 name: content-video
-description: "Beta: makes one talking-head reel from plan slot to scheduled — the script with her, her clips from Google Drive, her best takes picked, the cut with branded captions and diagrams, review rounds, then the schedule in MCM — with her yes at each step. Usually started from the next post in the plan when it's a reel; also when she says \"/content-video\", \"next reel\", \"make the reel\", \"I recorded the clips\", \"cut my clips\", \"edit the reel\", \"the clips are in Drive\"."
+description: "Beta: makes one talking-head reel from plan slot to scheduled — the script with her, her clips from her computer, her best takes picked, the cut with branded captions and diagrams, review rounds, then the schedule in MCM — with her yes at each step. Usually started from the next post in the plan when it's a reel; also when she says \"/content-video\", \"next reel\", \"make the reel\", \"I recorded the clips\", \"cut my clips\", \"edit the reel\", \"the clips are in\"."
 ---
 
 # content-video — one reel, plan slot to scheduled (beta)
@@ -33,7 +33,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
     - `../content-strategy/playbook.md` — rules, hooks (three, one recommended), the 5-point check, how posts end (§ 7).
     - `../content-strategy/library.md` — the reel format definitions.
     - `about-me/writing.md` — her voice.
-12. Her Google Drive — the reel's clip folder (Step 3).
+12. `posts/<folder>/raw/` on her computer — the reel's clips (Step 3).
 
 Never read or print `departments/content/.env`. The scripts load `ELEVENLABS_API_KEY` and `GHL_PIT` themselves and never print them.
 
@@ -84,7 +84,7 @@ Skip this step when `_system/log.md` already has a `content-video | video-check 
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
 - Add the recording notes: phone vertical at eye level, light in front, quiet room; look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "It becomes the reel's cover."
 - **Gate:** "Does the script work? Say **yes**, or tell me what to change." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
-- Then tell her where to put the clips: "Record when you're ready, then upload the clips from your phone to Google Drive, in the folder **Content videos/post-NN-<slug>**." Ask once: "Want me to make the folder in your Drive?" Make it only on her yes, if Claude can reach her Drive; otherwise the name above is enough.
+- Then tell her where to put the clips: "Record when you're ready, then put the clips and the photo straight on your computer, in your Claude folder: **departments/content/posts/post-NN-<slug>/raw**. From an iPhone, AirDrop them to your Mac and drag them in; from another phone, plug it in or copy them over, then drag them in." Never Google Drive (Step 3).
 
 **`script.md` shape:**
 
@@ -117,18 +117,17 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - Say each part 2-3 times, with a breath between. Those pauses become the clean cut points.
 - Stumbled? Pause and say the line again. The edit keeps the last good take.
 - Your own words are fine. The captions follow what you say.
-- Upload the clips to Google Drive, folder Content videos/post-NN-<slug>.
+- Put the clips (and the photo) in your Claude folder: departments/content/posts/post-NN-<slug>/raw. iPhone: AirDrop to your Mac, then drag them in.
 
 ## Copy checks
 - Hook · What they get · Plain · Ending · Real things only — pass, or what was fixed.
 ```
 
 ### Step 3 — Intake (no gate: files)
-- **Google Drive first:** find the folder `Content videos/post-NN-<slug>` in her Drive and download every video in it, then copy each into `posts/<folder>/raw/` on her computer.
-- If a file won't come through (too big, or Drive times out), say which one and switch to the synced folder: Google Drive for desktop on her computer, read from there (ask for access to that folder once).
-- Last resort: AirDrop or copy the clips straight into `raw/`.
+- **Straight on her computer:** the clips (and the photo) are in `posts/<folder>/raw/`. Nothing there yet: say once where they go (Step 2) and wait.
+- **Never through Google Drive** (Rica's test, 2026-12-02): Claude's Drive connection only downloads files under 10 MB, so a phone clip never comes through, and reading Drive for desktop's folder needs access Claude may not get. Clips she already put in Drive: ask her to download them on the computer and drag them into `raw/`.
 - Check each clip with `ffprobe`: vertical, length, HDR or not. Say in one line: "<N> clips, <total> min of takes, <HDR/SDR>."
-- The cover photo: an image in the folder goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
+- The cover photo: an image in `raw/` goes to `posts/<folder>/cover/photo.jpg`. None: after the take plan, take the sharpest frame from a kept take where she looks at the lens (`ffmpeg`), and say so in one line; next time, ask for the photo with the clips.
 
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departments/content/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../content-install/scripts/` into `departments/content/scripts/` first if it's missing. Every clip should print 200.
@@ -188,7 +187,7 @@ Runs that changed something: hand /context-hot one line for `context/content.md`
 
 - Uploads, schedules or publishes without an explicit yes at the schedule gate. Never sets `status: published` directly.
 - Changes, reorders or stitches her words inside a sentence, or captions anything she didn't say.
-- Overwrites a rendered version or deletes raw clips, transcripts, versions or Drive files.
+- Overwrites a rendered version or deletes raw clips, transcripts or versions.
 - Reads, prints, copies or asks for `.env`, the ElevenLabs key or the MCM key.
 - Edits `strategy.md`, `brand-style.md`, `templates.md`, `ghl.md`, `about-me/`, the shipped library, playbook, reel kit or scripts, or anything in `context/` (milestones go through /context-hot).
 - Changes `plan.md` beyond the Status cell of the slot it scheduled.
@@ -209,8 +208,8 @@ Runs that changed something: hand /context-hot one line for `context/content.md`
 ## Failure modes
 
 - **Setup check fails** (HyperFrames, the browser, ffmpeg, a key) — Step 0: say what's missing in plain words and stop. Nothing is recorded for nothing.
-- **Drive not connected, or the folder isn't found** — give the folder name again, or take the clips by AirDrop/copy into `raw/`; carry on.
-- **A clip won't download from Drive** — name it, use the Google Drive for desktop synced folder, then AirDrop. Never re-encode or trim a raw file to make it fit.
+- **No clips in `raw/`** — say where they go again (Step 2); carry on when she says they're in.
+- **A clip won't open** (`ffprobe` fails) — name it and ask her to copy it in again. Never re-encode or trim a raw file to make it fit.
 - **Transcription returns non-200** (key missing, site blocked, quota) — stop at Step 4: "Transcription didn't work (<code>). Check that your ElevenLabs key is in the settings file and that api.elevenlabs.io is on Claude's allowed sites." Never ask for the key.
 - **No clean take for a line** — say which line; offer to cut without it or to re-record just that line. Never stitch.
 - **Her computer offline** (encode, transcribe and upload run there) — stop at the last step that can run in the cloud workspace; say what's waiting.

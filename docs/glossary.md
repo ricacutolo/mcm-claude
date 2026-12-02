@@ -83,7 +83,7 @@ The two plugins are the same system in two languages. English (`mcm-os`) is the 
 | `…/conteudo/desempenho.md` · `notas-da-biblioteca.md` · `swipe.md` | `…/content/performance-log.md` · `library-notes.md` · `swipe.md` |
 | `…/conteudo/posts/` · `scripts/` · `.env` · `rodadas-anteriores/estrategia-rodada-<N>.md` | `…/content/posts/` · `scripts/` · `.env` · `past-rounds/strategy-round-<N>.md` |
 | `contexto/conteudo.md` | `context/content.md` |
-| Drive: `Vídeos de conteúdo/post-NN-<slug>` | Drive: `Content videos/post-NN-<slug>` |
+| clips: `…/conteudo/posts/post-NN-<slug>/raw/` (never Drive) | clips: `…/content/posts/post-NN-<slug>/raw/` (never Drive) |
 | `…/conteudo/podcast.md` (her show) · `…/conteudo/podcast/episodio-NN-<slug>/episodio.md` · `edit/episodio-NN.mp3` · `edit/episodio-NN.srt` · Drive: `Áudios de conteúdo/episodio-NN-<slug>` | `…/content/podcast.md` · `…/content/podcast/episode-NN-<slug>/episode.md` · `edit/episode-NN.mp3` · `edit/episode-NN.srt` · Drive: `Content audio/episode-NN-<slug>` |
 | strategy line `Âncora: nenhuma \| newsletter \| podcast` · `a newsletter é o podcast` · `o podcast é a newsletter` · `independentes` · section Podcast | `Anchor: none \| newsletter \| podcast` · `the newsletter is the podcast` · `the podcast is the newsletter` · `independent` · section Podcast |
 | `projetos/` | `projects/` |
