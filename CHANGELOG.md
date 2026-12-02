@@ -2,6 +2,10 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.1 — 2026-12-02 [both]
+- **Reels inside Instagram's safe area** (Rica, 2026-12-02, MCM's reel 2 seen on a phone: the hook and callouts sat under Instagram's top bar, cards touched the edge on taller phones, captions ran into the like/comment icons and left empty space above the account name). The reel kit now starts the hook and callouts at 330 px, 100 px from the sides (hook 84 px), and sets captions between x 80 and 900 with their bottom at 1590. README rule and content-video's snapshot check: nothing in Instagram's UI zones.
+- Seen, not changed: right after posting, Instagram played a soft, low-resolution version from another account; watched later on Rica's profile it was sharp. The upload is full 1080p (about 14 Mbps); Instagram's own processing, not the file.
+
 ## 0.32.0 — 2026-12-02 [both]
 - **Claude designs by default, Canva only if she asks** (Rica, 2026-12-02: Canva is a big extra step; designing here in the chat is easier). content-install (PT conteudo-instalar) step 5 no longer asks: it says once that Claude designs her posts from her look, marks steps 5, 6 and 8 skipped and makes step 9 her look. "Connect Canva" (PT "conectar o Canva") still opens the Canva way any time, for someone with templates she loves or who wants to edit slides by hand. Description and opening lines say so.
 - **content-static** (PT conteudo-estatico): a headline photo with template `look` is one `photo_cover` slide from the slide kit.

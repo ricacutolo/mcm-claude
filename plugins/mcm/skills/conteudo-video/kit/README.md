@@ -34,6 +34,7 @@ Tested only in MCM's own Claude workspace, on an English reel. Portuguese transc
 - **Callouts:** the key phrases she says, as brand cards above her face (dark card, accent edge), popping on the word. Placement and motion rotate (left, right, center; in from the side, pop or drop; out with a swipe), so they don't sit in one place. Never tilted (it looked sloppy). Hold each one 1 s or more after its last line. A stacked callout ("I ask. / It drafts. / I approve.") grows one line per word.
 - **The one line that matters most** gets the big center card (`"pos": "mc", "size": 150, "style": "accent"`): accent card, dark text, over her face, on two deliberate lines.
 - Callouts and captions can show the same words: the callout is the punch, the caption is for sound off.
+- **Instagram's safe area** (seen on a phone, 2026-12-02): its top bar and the account name cover the first ~300 px; taller phones crop ~50 px off each side; the like/comment column covers x > 900 from y 1230 down; the account name and caption start ~1700. So: hook and callouts start at 330 px, 100 px from the sides; captions sit between x 80 and 900 with their bottom at 1590. Snapshot check: nothing we draw in those zones.
 - The brand fonts are embedded from `assets/fonts/` (`brand.font_files`, the woff2 files from `npm install @fontsource/<font>`), so the render never falls back to a generic font (`hyperframes check` errors without them).
 
 ## Rules learned on reel 1
