@@ -158,7 +158,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 
 ### Step 7 — Schedule (gate 4)
 - The date and time content-post passed (the slot, or the new time for a missed slot), at least 1 hour out; times in her time zone (from `about-me/about-me.md`, else ask once). If the time has slipped to under 1 hour away, recompute with content-post's missed-slot rule (`../content-post/SKILL.md`, Step 2) and say the new time in one line. Never two posts on the same day.
-- Platforms from `strategy.md`, only those whose platform file takes reels (Instagram; Facebook when on; not LinkedIn for now). Caption drafted from the script in her voice: hook line, one line of what they get, the slot's ending.
+- Platforms from `strategy.md`, only those whose platform file takes reels (Instagram; Facebook when on; not LinkedIn for now). Caption drafted from the script in her voice: hook line, one line of what they get, the slot's ending, then 3-5 hashtags (playbook § 6; reels too).
 - If a connection in `ghl.md` has expired: stop here. "Your <platform> connection has expired. Reconnect it in MCM's Social Planner and tell me when it's done."
 - A comment word: read `ghl.md` § Comment words again. No longer `live`: the reel already says it, so ask: "<WORD> isn't live right now, so nobody would get the DM. Hold this reel until it's back, or post it now with the caption ending in 'save it for later'?" **1** Hold it · **2** Post it now. Hold → leave the slot for content-post's missed-slot rule.
 - **Gate:** show date and time (her time zone), platforms, caption, length. "Ready to schedule? Say **yes** and I'll schedule it." Wait for an explicit yes.

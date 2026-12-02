@@ -158,7 +158,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 
 ### Step 7 — Schedule (gate 4)
 - The date and time conteudo-post passed (the slot, or the new time for a missed slot), at least 1 hour out; times in her time zone (from `sobre-mim/sobre-mim.md`, else ask once). If the time has slipped to under 1 hour away, recompute with conteudo-post's missed-slot rule (`../conteudo-post/SKILL.md`, Step 2) and say the new time in one line. Never two posts on the same day.
-- Platforms from `estrategia.md`, only those whose platform file takes reels (Instagram; Facebook when on; not LinkedIn for now). Caption drafted from the script in her voice: hook line, one line of what they get, the slot's ending.
+- Platforms from `estrategia.md`, only those whose platform file takes reels (Instagram; Facebook when on; not LinkedIn for now). Caption drafted from the script in her voice: hook line, one line of what they get, the slot's ending, then 3-5 hashtags (playbook § 6; reels too).
 - If a connection in `ghl.md` has expired: stop here. "A conexão do <platform> venceu. Reconecte no Social Planner do MCM e me avisa quando terminar."
 - A comment word: read `ghl.md` § Palavras de comentário again. No longer `no ar`: the reel already says it, so ask: "A palavra <PALAVRA> não está no ar agora, então ninguém receberia a mensagem. Seguro este reel até ela voltar, ou posto agora com a legenda terminando em 'salve para depois'?" **1** Segurar · **2** Postar agora. Hold → leave the slot for conteudo-post's missed-slot rule.
 - **Gate:** show date and time (her time zone), platforms, caption, length. "Pronto pra agendar? Diga **sim** que eu agendo." Wait for an explicit sim.

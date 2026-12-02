@@ -2,6 +2,10 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.2 — 2026-12-02 [both]
+- **Hashtags on every post and reel** (Rica, 2026-12-02: MCM's reel 2 and a client's posts went out with none). The playbook's caption formula (§ 6) now says 3-5 hashtags on every post and reel, never more than 5 (Instagram's limit since December 2025), how to pick them (topic, who it's for, place; specific over popular), and that her voice file's hashtag line covers her own messages, not posts. content-video's caption step adds them (it had none); the Instagram platform file says the limit.
+- Sources: Instagram's 5-hashtag limit (Social Media Today, 2025-12-18); Mosseri, 2025: hashtags label what a post is about, they don't add reach.
+
 ## 0.32.1 — 2026-12-02 [both]
 - **Reels inside Instagram's safe area** (Rica, 2026-12-02, MCM's reel 2 seen on a phone: the hook and callouts sat under Instagram's top bar, cards touched the edge on taller phones, captions ran into the like/comment icons and left empty space above the account name). The reel kit now starts the hook and callouts at 330 px, 100 px from the sides (hook 84 px), and sets captions between x 80 and 900 with their bottom at 1590. README rule and content-video's snapshot check: nothing in Instagram's UI zones.
 - Seen, not changed: right after posting, Instagram played a soft, low-resolution version from another account; watched later on Rica's profile it was sharp. The upload is full 1080p (about 14 Mbps); Instagram's own processing, not the file.
