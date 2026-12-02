@@ -2,6 +2,11 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.30.1 — 2026-12-02 [both]
+- **Reel clips never go through Google Drive** (Rica, 2026-12-02). Tested on MCM's own reel: Claude's Drive connection only downloads files under 10 MB, so phone clips (40-300 MB each) never come through, and reading Drive for desktop's synced folder needed access Claude didn't get. content-video (PT conteudo-video) now asks for the clips and the photo straight in the reel's `raw/` folder on her computer (iPhone: AirDrop to the Mac, then drag them in); Step 3 reads them from there. content-install (PT conteudo-instalar) no longer creates a `Content videos` Drive folder. Glossary updated.
+- **Record in 1080p at 30 fps, not 4K** (Rica, 2026-12-02): added to the recording notes in both editions. The reel comes out at 1080x1920, 30 fps; 4K only makes the files huge.
+- **Not changed, same risk:** content-podcast's audio intake from Drive (`Content audio`): episode audio over 10 MB won't come through either.
+
 ## 0.30.0 — 2026-12-01 [both]
 - **Photo slides in the slide kit** (Rica, 2026-12-01). Two new approved layouts: `photo_cover` (slide 1 with a real photo filling the slide, the hook over a fade into her background color) and `photo_text` (a real photo on top, the title and up to 30 words under it; a whole carousel can be these, the way one client's carousel had a photo on every page). Both work with a dark and a light look. Options: `focus` reframes the photo, `lift` moves it up when the fade covers a face.
 - **check.js** reads a per-slide word limit (`data-max-words`, 30 on `photo_text`; 55 stays the default).
