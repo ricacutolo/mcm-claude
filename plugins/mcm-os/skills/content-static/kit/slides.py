@@ -94,6 +94,7 @@ def brand_html(h):
     return f'<img src="file://{LOOK["logo"]}" style="height:{h}px">' if LOOK.get("logo") else f'<span class="name" style="font-size:{max(30, round(h * 0.5))}px">{html.escape(LOOK["name"])}</span>'
 
 def footer(i, n, arrow=True):
+    arrow = arrow and i < n - 1  # no swipe arrow on the last slide, whatever its layout
     dots = "".join(f'<i class="{"on" if k == i else ""}"></i>' for k in range(n))
     return f'<div class="footer"><div style="width:240px">{brand_html(64)}</div><div class="dots">{dots}</div><div class="arrow">{"→" if arrow else ""}</div></div>'
 
