@@ -82,11 +82,11 @@ html,body{{background:#000}}
 .body.muted{{color:var(--muted)}}
 .rule{{width:96px;height:5px;background:var(--accent);border-radius:3px;flex:none}}
 .footer{{position:absolute;left:{SIDE}px;right:{SIDE}px;bottom:60px;height:72px;display:flex;align-items:center;justify-content:space-between}}
-.footer img{{height:64px;opacity:.95}}
+.footer img{{opacity:.95}}
 .footer .name{{font-family:var(--fb);font-size:30px;color:var(--muted)}}
 .dots{{display:flex;gap:12px}}.dots i{{width:10px;height:10px;border-radius:50%;background:var(--muted);opacity:.45}}
 .dots i.on{{opacity:1;background:var(--accent)}}
-.arrow{{font-family:var(--fb);font-size:56px;color:var(--accent);width:120px;text-align:right}}
+.arrow{{font-family:var(--fb);font-size:56px;color:var(--accent);width:320px;text-align:right}}
 .content{{position:absolute;left:{SIDE}px;right:{SIDE}px;top:{TOP}px;bottom:200px;display:flex;flex-direction:column;justify-content:flex-start}}
 """
 
@@ -96,7 +96,7 @@ def brand_html(h):
 def footer(i, n, arrow=True):
     arrow = arrow and i < n - 1  # no swipe arrow on the last slide, whatever its layout
     dots = "".join(f'<i class="{"on" if k == i else ""}"></i>' for k in range(n))
-    return f'<div class="footer"><div style="width:240px">{brand_html(64)}</div><div class="dots">{dots}</div><div class="arrow">{"→" if arrow else ""}</div></div>'
+    return f'<div class="footer"><div style="width:320px">{brand_html(LOOK.get("logo_size", 88))}</div><div class="dots">{dots}</div><div class="arrow">{"→" if arrow else ""}</div></div>'
 
 def cover(d, i, n):
     return f'''<div class="content" style="gap:52px;justify-content:center">
