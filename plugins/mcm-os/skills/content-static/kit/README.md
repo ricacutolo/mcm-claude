@@ -39,11 +39,21 @@ The layouts carry no colors, fonts or logo of their own. Each client's come from
 | `closing` | `question`, `cta`, `save` | the last slide, with the slot's ending |
 | `reel_cover` | `kicker`, `title` | a reel without her on camera |
 | `reel_cover_photo` | `photo`, `title` | a talking-head reel: her photo, the title below her face |
+| `photo_cover` | `photo`, `kicker`, `title` (optional `focus`, `lift`) | slide 1 with a real photo: the photo fills the slide, the hook over a fade into her background |
+| `photo_text` | `photo`, `title`, `body` (30 words at most; optional `focus`) | a point with a real photo on top and the words under it; a whole carousel can be these |
 
 ## The face cover
 - Her photo fills the top, her background color fades in from below, the title sits under her chin inside the grid's crop, the gold line under it, her logo bottom right.
 - The photo: one still she takes with her clips, same outfit and light, face to the camera, at least 1080px wide. Without one, the sharpest frame from her clips where she looks at the camera.
 - Uploaded like any image (`media-to-ghl.sh`), then set as the reel's cover: the video item's `thumbnail` in MCM `create-post` (a public PNG or JPEG, 2 MB or less, vertical).
+
+## Photo slides (0.30.0, Rica 2026-12-01)
+- Real photos only, from the same places as photo posts: her library, the chat, or free Adobe Stock (content-static § Stock photos), prepared the same way and listed in `post.md` § Slides with where each came from. A stock photo is never presented as her, her team, her customers, her place or her results.
+- A photo that fits the topic, not only photos of her (a compass for finding direction, gears for a system).
+- `photo_cover` opens a carousel that continues in `text`, `list`, `quote` and `closing` slides, or in `photo_text` slides for a photo on every page. The closing slide stays plain.
+- `photo_text` holds 30 words at most (the check enforces it), since the photo takes the top.
+- Look at the subject: if the fade covers a face, move the photo up with `lift` (px) or reframe it with `focus` (CSS object-position), never move the words.
+- Mix on the grid: photo posts and plain text posts alternate, and plain ones alternate dark and light when she has both looks.
 
 ## Example
 `example.json` is a made-up client ("Maria Silva"). Run it to see every layout.

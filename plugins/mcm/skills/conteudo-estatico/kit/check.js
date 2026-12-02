@@ -33,7 +33,8 @@ const MIN = { kicker: 28, title: 64, body: 36, quote: 56, label: 28 };
       const content = document.querySelector('.content');
       if (content) {
         const words = content.innerText.trim().split(/\s+/).length;
-        if (words > 55) out.push(`${words} words (max 55): split the slide`);
+        const max = parseInt(content.dataset.maxWords || '55');
+        if (words > max) out.push(`${words} words (max ${max}): split the slide`);
         content.querySelectorAll('[data-statement]').forEach(el => {
           const w = el.innerText.trim().split(/\s+/).length;
           if (w > 30) out.push(`a ${w}-word block (max 30): break it into statements`);

@@ -2,6 +2,14 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.30.0 — 2026-12-01 [both]
+- **Photo slides in the slide kit** (Rica, 2026-12-01). Two new approved layouts: `photo_cover` (slide 1 with a real photo filling the slide, the hook over a fade into her background color) and `photo_text` (a real photo on top, the title and up to 30 words under it; a whole carousel can be these, the way one client's carousel had a photo on every page). Both work with a dark and a light look. Options: `focus` reframes the photo, `lift` moves it up when the fade covers a face.
+- **check.js** reads a per-slide word limit (`data-max-words`, 30 on `photo_text`; 55 stays the default).
+- **content-static** (PT conteudo-estatico): with template `look` (PT `visual`), the photo layouts are picked when the slot calls for photos, with photos from her library, the chat or free Adobe Stock, never generated.
+- **Tested 2026-12-01 on MCM's own account:** four free Adobe Stock photos, searched, licensed, downloaded and prepared, in a photo-cover carousel (dark) and a photo-every-slide carousel (light). Rica approved both after one fix (the fade covered a face: `lift` added).
+- **Photo order, made explicit** (Rica, 2026-12-02): her photos first (library, then the chat), then Adobe Stock only when `Stock photos: on` in `photos.md`. Not set up or off: Claude says so plainly and offers the setup, and never looks for photos anywhere else (no web search, no other stock site).
+- Glossary, kit README (new § Photo slides), version 0.30.0.
+
 ## 0.29.0 — 2026-12-01 [both]
 - **Stock photos on demand** (Rica, 2026-12-01; spec outputs/content-machine/2026-11-30-photo-sources-spec.md, option 2). When none of her photos fit a photo post, photo carousel or headline photo, content-static (PT conteudo-estatico) can now find a real photo in Adobe Stock's free collection through her own Adobe connection. It's the third way it offers, next to taking the photo and using another format, and it's recommended when the post doesn't need her, her work or her place. New § Stock photos: a one-time setup at first use (her Adobe connection, and the download site `stock-apex-images-prod-ew1.s3.eu-west-1.amazonaws.com` allowed in Claude's Settings → Capabilities), then search (free photos only), show her 3 with one recommended, license only her pick, download on her computer and prepare it like hers. Recorded in `post.md` as `Adobe Stock <ID>`; `photos.md` (PT `fotos.md`) gets one line, `Stock photos: on` or `off`.
 - **The rules:** free photos only; never one Adobe marks as made with AI (`isGenTech`); never a price accepted; a stock photo is never presented as her, her team, her customers, her place or her results.
