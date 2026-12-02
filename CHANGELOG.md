@@ -2,6 +2,9 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.4 — 2026-12-02 [both]
+- **How a hook lands** (Rica, 2026-12-02: "if the hook is what it's all about, let's make sure we get that right"). New block in the playbook's hooks section (§ 3): reels (hook on screen from frame 0 and said in the first 1-2 seconds, no warm-up, screen text repeats the spoken hook), carousels (slide 1 is the hook alone, about 40 characters, a specific number or outcome, opens a gap), captions (first line is its own hook, in searchable words), and what Instagram rewards (watch time, likes per reach, sends per reach; Mosseri, January 2025). Each post's hook pattern is measured at /content-review; a pattern turns "working" only on her numbers. Sources: Opus Clip on reel hooks, MyPost on carousel slide 1, Metricool on skip rate; their numbers are mostly unsourced, so the block keeps the rules, not the numbers.
+
 ## 0.32.3 — 2026-12-02 [both]
 - **Slide kit: no swipe arrow on the last slide** (found redrawing MCM's post 8, which ends on a text slide). The arrow dropped only on the `closing` layout; now the footer drops it on whatever layout is last.
 - **Bigger logo in the footer** (Rica, 2026-12-02: "the logo could be bigger"): 104 px high (was 64), set per look with `logo_size` in the spec's look; the page dots stay centered.

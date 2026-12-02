@@ -55,6 +55,14 @@ The first line or slide does most of the work. Pick the pattern that fits the to
 
 **Three hooks, one recommended.** Every post and reel shows her 3 hooks, each from a different pattern, each with one line on why it could work for this post and this reader (what it plays on: their number, a belief it flips, a moment they'll recognize). Then the one Claude recommends and why, in one line. She picks one, edits one, or asks for others. The draft is written around the recommended one, so a yes to the copy is a yes to it; the post records the pattern of the hook she kept.
 
+**How a hook lands** (researched 2026-12-02; the rules hold, the industry numbers behind them are mostly unsourced, so we measure our own):
+- **Reels:** the hook is on screen from frame 0 and said in the first 1-2 seconds, with no greeting or warm-up ("Hey guys" loses people before the point). The words on screen repeat the spoken hook's key phrase. Her face close, eyes on the lens, starting mid-energy. Within about 3 seconds the viewer knows what they get by staying.
+- **Carousels:** slide 1 is the hook alone, about 40 characters or less, so it fits in two lines at cover size. It answers "what is this?" at once and opens a gap slide 2 starts closing. A number or a specific outcome beats a vague promise. The swipe cue is on the slide.
+- **Captions:** the first line is a hook of its own (the only line seen before "more"), in the plain words someone would search for.
+- **Specific, true, kept:** a hook only promises what the post delivers. Vague hooks ("This changed everything") lose to specific ones.
+- **What Instagram rewards** (Mosseri, January 2025): watch time, likes per reach and sends per reach. A hook that makes someone think of a friend ("send this to someone who...") feeds sends.
+- **Measured:** each post records its hook pattern; /content-review compares patterns by reach, skip rate on reels (the share who scroll past in the first 3 seconds) and saves and sends on carousels. A pattern moves from unproven to working only on her numbers.
+
 ## 4. Frameworks (reference)
 
 | Framework | Shape | Use for | Source |
