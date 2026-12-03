@@ -185,3 +185,32 @@ When both are on, the strategy picks how they relate, once:
 - **The newsletter is the podcast:** she records; the episode is the anchor; the issue is its idea as a letter, with the link to listen. Best for someone who talks more easily than she writes.
 - **The podcast is the newsletter:** she writes; the issue is the anchor; the episode is her talking it through, with what didn't fit in the email. Best for a writer; almost no extra work.
 - **Independent:** two shows on their own schedules, the same theme or not (an interview show beside a letter). Neither feeds the other; the anchor is one of them or none.
+
+## 15. House rules
+
+**Hers, growing with every edit.** When she edits a post (copy, design, a reel's captions or cover) and the edit would hold for every post, not just this one, content-static and content-video note it as a rule candidate in the post's `post.md` § Run notes: one line, in general words ("start a line that pushes back with 'But'", not "change 'Then' to 'But' on slide 3"). A one-off taste call for this post is not a candidate. At the end of the run they offer the candidates as one list:
+
+"These edits look like rules for every post: <numbered list>. Save them to your house rules? Say **all**, the numbers, or **none**."
+
+Each one she says yes to goes into `departments/content/house-rules.md` (created on the first one, titled `# House rules`, one line under it: "Rules from editing her posts. They win over the playbook's defaults."), under **Copy** or **Look**, numbered, with the date and the post it came from. Never one she didn't say yes to; one she turns down is marked `declined` in that post's Run notes and never offered again. Her house rules are read with this playbook at every copy and design step and win over its defaults when the two disagree. A candidate that reads as craft for anyone, not her taste, is marked `for the playbook` in the receipt, so MCM can bring it here.
+
+**MCM's, from editing real posts** (Rica, 2026-12-02). Unproven until the numbers say otherwise; her own house rules win over these.
+
+Copy:
+1. When a line pushes back on the one before, start it with "But": contrast gets its word.
+2. Body slides: the first line carries the idea in bold, the rest is regular. Bold first, then the detail.
+3. One ask per post. A post that asks for the booking drops the share or save line.
+4. The ask gets its own last slide: a question that echoes the hook, a short invitation in her words, then the offer in short lines, one per line (what it is, how long, the reassurance, where to find it).
+5. Caps for emphasis once per post, in the headline only.
+6. The accent covers the whole phrase that carries the meaning, not a lone word.
+7. The caption carries the slide copy too: some people read captions, some swipe. Each slide can then carry its own short headline above that copy.
+8. In the caption, the lines of the closing ask are separated by blank lines.
+9. The cover promises more: under the hook, one line that opens the gap the next slide starts closing.
+10. No orphans: keep a phrase together on its line; never one word alone on the last line.
+
+Look:
+11. The lines of one title sit tight, with no paragraph gap between them.
+12. Structured carousels (before and after, steps) get a tag in a fixed spot on every slide it applies to, like the logo, big enough to read in the feed.
+13. A cover photo carries tension: the skill and the problem in one frame, not a calm portrait.
+14. Mix the people across a carousel.
+15. When a full-bleed crop loses the subject, the photo goes in the top part of the slide, fading into the text below.

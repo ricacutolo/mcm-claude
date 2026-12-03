@@ -31,6 +31,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 11. Only when drafting the script or caption (Step 2, Step 7):
     - the business file of the area in play (`sobre-mim/cerebro-do-negocio.md`, or `cerebro-do-negocio-<area>.md` per /sistema's **Areas**) — the offer, who it's for, the wedge.
     - `../conteudo-estrategia/playbook.md` — rules, hooks (three, one recommended), the 5-point check, how posts end (§ 7).
+    - `departamentos/conteudo/regras-da-casa.md` — her house rules, if it exists (copy and look); they win over the playbook's defaults (playbook § 15).
     - `../conteudo-estrategia/library.md` — the reel format definitions.
     - `sobre-mim/escrita.md` — her voice.
 12. `posts/<folder>/raw/` on her computer — the reel's clips (Step 3).
@@ -55,6 +56,8 @@ Never read or print `departamentos/conteudo/.env`. The scripts load `ELEVENLABS_
 > "The ElevenLabs and MCM keys stay on her computer. Transcription and uploads run there; the keys are never read, printed or asked for in chat."
 
 > "Edits are applied exactly as given. Change nothing she did not ask to change; if something else looks wrong, ask first."
+
+> "An edit becomes a house rule only with her sim. Claude spots it and offers it; she decides (Rica, 2026-12-02)."
 
 > "The department's Próximo passo and Estado atual are kept current without asking. Nothing else in the brief is touched; anything else goes to `_sistema/pendentes.md`."
 
@@ -155,6 +158,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - **Gate:** "O reel está bom? Diga **sim**, ou me diz o que mudar (o tempo e a mudança ajudam: '0:06, segura o gráfico mais tempo')."
 - Each edit round changes only what was asked: `reel.json`, the take plan, or a kit setting for this reel. Then re-render as the next version (v2, v3), with a new review copy. Never overwrite a version.
 - Hands-on edits: she can also open the comp in HyperFrames Studio (`hyperframes preview`). Re-read the comp before the next render if she did.
+- Every edit she asks for, here and at the script gate: if it would hold for every reel or post (captions, callouts, pace, cover, the script's shape), note it in `post.md` § Notas da execução as `rule candidate: <one line, in general words>` (playbook § 15).
 
 ### Step 7 — Schedule (gate 4)
 - The date and time conteudo-post passed (the slot, or the new time for a missed slot), at least 1 hour out; times in her time zone (from `sobre-mim/sobre-mim.md`, else ask once). If the time has slipped to under 1 hour away, recompute with conteudo-post's missed-slot rule (`../conteudo-post/SKILL.md`, Step 2) and say the new time in one line. Never two posts on the same day.
@@ -172,6 +176,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - `calendario.md`: the post's row (date, `<topic> × <post type>`, format, idea, `Agendado <time>`); add it if missing (create the file with `# Calendário de conteúdo` and the columns `# · data · post · formato · ideia · status` if needed, as conteudo-estatico does). For a missed slot, the actual date and time, plus "(movido de <slot>, perdido)".
 - `plano.md`: this slot's Status cell to `agendado` (or `agendado (movido para <day time>)`). That cell only.
 - Department brief: Próximo passo to the next `planejado` slot ("Post N+1, <day date>, <time>: <topic> × <post type>. Diga \"próximo post\"."), or "Planejar as próximas 4 semanas. Diga \"planeja o conteúdo\"." when fewer than 2 weeks of planned slots remain. Estado atual with today's date and one line, and `atualizado:`. No approval needed; mention it in one short line.
+- House rules: offer the run's rule candidates as playbook § 15 says; save only the ones she says sim to, in `departamentos/conteudo/regras-da-casa.md`.
 - Receipt and milestone (below).
 - Hand back to conteudo-post's Step 4 (stay one post ahead, and how she'll hear it went live) — also when she started this skill directly.
 
@@ -179,7 +184,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 
 One line per run in `_sistema/log.md` (re-read the file before writing):
 
-`YYYY-MM-DD | conteudo-video | video-check / script-approved / waiting-on-clips / takes-approved / cut-vN / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · <versions> · GHL post <ID> · missed: yes/no`
+`YYYY-MM-DD | conteudo-video | video-check / script-approved / waiting-on-clips / takes-approved / cut-vN / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · <versions> · GHL post <ID> · missed: yes/no · rules: <N saved>`
 
 ## Milestone
 

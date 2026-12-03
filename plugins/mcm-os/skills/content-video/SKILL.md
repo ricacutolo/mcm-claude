@@ -31,6 +31,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 11. Only when drafting the script or caption (Step 2, Step 7):
     - the business file of the area in play (`about-me/business-brain.md`, or `business-brain-<area>.md` per /system's **Areas**) — the offer, who it's for, the wedge.
     - `../content-strategy/playbook.md` — rules, hooks (three, one recommended), the 5-point check, how posts end (§ 7).
+    - `departments/content/house-rules.md` — her house rules, if it exists (copy and look); they win over the playbook's defaults (playbook § 15).
     - `../content-strategy/library.md` — the reel format definitions.
     - `about-me/writing.md` — her voice.
 12. `posts/<folder>/raw/` on her computer — the reel's clips (Step 3).
@@ -55,6 +56,8 @@ Never read or print `departments/content/.env`. The scripts load `ELEVENLABS_API
 > "The ElevenLabs and MCM keys stay on her computer. Transcription and uploads run there; the keys are never read, printed or asked for in chat."
 
 > "Edits are applied exactly as given. Change nothing she did not ask to change; if something else looks wrong, ask first."
+
+> "An edit becomes a house rule only with her yes. Claude spots it and offers it; she decides (Rica, 2026-12-02)."
 
 > "The department's Next step and Current state are kept current without asking. Nothing else in the brief is touched; anything else goes to `_system/pending.md`."
 
@@ -155,6 +158,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - **Gate:** "Does the reel work? Say **yes**, or tell me what to change (a time and the change helps: '0:06, hold the graphic longer')."
 - Each edit round changes only what was asked: `reel.json`, the take plan, or a kit setting for this reel. Then re-render as the next version (v2, v3), with a new review copy. Never overwrite a version.
 - Hands-on edits: she can also open the comp in HyperFrames Studio (`hyperframes preview`). Re-read the comp before the next render if she did.
+- Every edit she asks for, here and at the script gate: if it would hold for every reel or post (captions, callouts, pace, cover, the script's shape), note it in `post.md` § Run notes as `rule candidate: <one line, in general words>` (playbook § 15).
 
 ### Step 7 — Schedule (gate 4)
 - The date and time content-post passed (the slot, or the new time for a missed slot), at least 1 hour out; times in her time zone (from `about-me/about-me.md`, else ask once). If the time has slipped to under 1 hour away, recompute with content-post's missed-slot rule (`../content-post/SKILL.md`, Step 2) and say the new time in one line. Never two posts on the same day.
@@ -172,6 +176,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 - `calendar.md`: the post's row (date, `<topic> × <post type>`, format, idea, `Scheduled <time>`); add it if missing (create the file with `# Content calendar` and the columns `# · date · post · format · idea · status` if needed, as content-static does). For a missed slot, the actual date and time, plus "(moved from <slot>, missed)".
 - `plan.md`: this slot's Status cell to `scheduled` (or `scheduled (moved to <day time>)`). That cell only.
 - Department brief: Next step to the next `planned` slot ("Post N+1, <day date>, <time>: <topic> × <post type>. Say \"next post\"."), or "Plan the next 4 weeks. Say \"plan content\"." when fewer than 2 weeks of planned slots remain. Current state with today's date and one line, and `updated:`. No approval needed; mention it in one short line.
+- House rules: offer the run's rule candidates as playbook § 15 says; save only the ones she says yes to, in `departments/content/house-rules.md`.
 - Receipt and milestone (below).
 - Hand back to content-post's Step 4 (stay one post ahead, and how she'll hear it went live) — also when she started this skill directly.
 
@@ -179,7 +184,7 @@ Plain lines are what you say. Lines in [brackets] show on screen; they're added 
 
 One line per run in `_system/log.md` (re-read the file before writing):
 
-`YYYY-MM-DD | content-video | video-check / script-approved / waiting-on-clips / takes-approved / cut-vN / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · <versions> · GHL post <ID> · missed: yes/no`
+`YYYY-MM-DD | content-video | video-check / script-approved / waiting-on-clips / takes-approved / cut-vN / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · <versions> · GHL post <ID> · missed: yes/no · rules: <N saved>`
 
 ## Milestone
 
