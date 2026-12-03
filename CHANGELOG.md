@@ -2,6 +2,10 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.6 — 2026-12-02 [both]
+- **House rules: a playbook that grows from her edits** (Rica, 2026-12-02: "there has been a lot of editing, especially on the copywriting side… an ever-growing playbook"). When she edits a post or a reel and the edit would hold for every post, content-static and content-video (PT conteudo-estatico, conteudo-video) note it as a rule candidate in `post.md`, then offer the candidates at the end of the run as one list. Each one she says yes to lands in her own `departments/content/house-rules.md` (PT `departamentos/conteudo/regras-da-casa.md`), read at every copy and design step, winning over the playbook's defaults. New quoted rule in both skills: an edit becomes a house rule only with her yes. Receipts count the rules saved; a candidate that is craft for anyone, not her taste, is marked `for the playbook` so MCM can lift it into the plugin.
+- **MCM's house rules in the playbook (§ 15)**, from editing MCM's posts 7 and 9, in general words: contrast gets its "But"; bold first line, regular detail; one ask per post; the ask gets its own last slide (question echoing the hook, a short invitation, the offer in short lines); caps once; the accent covers the whole phrase; the caption carries the slide copy; blank lines between the closing ask's lines; the cover promises more; no orphans; and for the look: tight title lines, fixed tags on structured carousels, cover photos with tension, mixed people, photo on top when a full-bleed crop loses the subject.
+
 ## 0.32.5 — 2026-12-02 [both]
 - **Slide kit: no page dots on a single slide** (MCM's post 7, a headline photo). And a note from the same post: a landscape photo that has to show the whole scene works better as `photo_text` (photo on top, the hook under it) than as `photo_cover`, whose fade hides the lower half.
 

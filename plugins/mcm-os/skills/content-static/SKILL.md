@@ -21,7 +21,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 4. `departments/content/plan.md` — the slot's row and the next `planned` slot.
 5. `departments/content/calendar.md` — what's scheduled and published.
 6. `departments/content/ideas.md` — the idea backlog.
-7. `departments/content/templates.md` and `brand-style.md` — which template, which color and font roles. `about-me/brand.md` when it exists, for her logo files. `departments/content/look.md` when the slot's template is `look` (Claude designs it, below), and then `kit/README.md` (the slide kit: approved layouts and design rules). `departments/content/references.md`, the rows for photos, when a slide needs a photo.
+7. `departments/content/templates.md` and `brand-style.md` — which template, which color and font roles. `about-me/brand.md` when it exists, for her logo files. `departments/content/look.md` when the slot's template is `look` (Claude designs it, below), and then `kit/README.md` (the slide kit: approved layouts and design rules), and her house rules § Look (`departments/content/house-rules.md`), when it exists. `departments/content/references.md`, the rows for photos, when a slide needs a photo.
 8. `departments/content/ghl.md` — location, user and account IDs (not secret); § Comment words when the slot ends with `comment: <WORD>`.
 9. The post's own `departments/content/posts/<folder>/post.md`, if it exists — to resume.
 10. `about-me/about-me.md` — only her time zone.
@@ -29,6 +29,7 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 11. Only when recommending ideas or drafting copy (Steps 2-3):
     - the business file of the area in play (`about-me/business-brain.md`, or `business-brain-<area>.md` per /system's **Areas**) — the offer, who it's for, the wedge, current positioning. It evolves; always read the current one, never a remembered copy.
     - `../content-strategy/playbook.md` — rules, awareness levels, hooks, frameworks, structure per post type, caption formula, CTA by layer, the 5-point check.
+    - `departments/content/house-rules.md` — her house rules, if it exists (copy and look); they win over the playbook's defaults (playbook § 15).
     - `departments/content/swipe.md` — lines that worked for her, if it exists.
     - `../content-strategy/platforms/<platform>.md` for each platform on in `strategy.md` — its formats and caption rules. Only those.
     - `about-me/writing.md` — her voice.
@@ -52,6 +53,8 @@ Never read or print `departments/content/.env`. The script reads it; this skill 
 > "Stock photos come only through her own Adobe connection: free ones only, real photos only (never one Adobe marks as made with AI), licensed only after she picks it. Claude never accepts a price; a photo that asks for payment is skipped. A stock photo is never presented as her, her team, her customers, her place or her results."
 
 > "A missed slot moves; it is never skipped silently or doubled up. Never two posts on the same day."
+
+> "An edit becomes a house rule only with her yes. Claude spots it and offers it; she decides (Rica, 2026-12-02)."
 
 > "The department's Next step and Current state are kept current without asking. Nothing else in the brief is touched; anything else goes to `_system/pending.md`."
 
@@ -107,6 +110,7 @@ Slot: <day date time> · <topic> × <post type> · <format> · template: <name>
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and fix what fails before showing.
 - Show slides and every caption (labeled by platform), accent words in [brackets], and above them the three hooks with their reasons, the recommended one marked (the draft uses it).
 - **Gate:** "Does the copy work? Say **yes**, or tell me what to change." Apply edits exactly; re-show; wait for yes. Record the approved copy, captions (one per platform that has its own, labeled) and hook pattern in `post.md`.
+- Every edit she asks for, at this gate and the design gate: if it would hold for every post, note it in `post.md` § Run notes as `rule candidate: <one line, in general words>` (playbook § 15).
 
 ### Step 4 — Design (gate 2)
 - **Photo post and photo carousel skip the Canva steps in this section.** Get the picked photos from her library (download from Drive), or from this chat if she just dropped them. **No photo that fits?** Offer three ways, recommending one: take it (the plan's Photos to take says what; she adds it to the library and we pick up here), a stock photo (§ Stock photos; recommended when the post doesn't need her, her work or her place), or use another format for this slot (a text carousel). Real photos only, in this order: hers (her library, then this chat), then stock on demand through her own Adobe connection (§ Stock photos); MCM's shared photo library comes later. Never an AI-generated image. Check the `Stock photos:` line in `photos.md` first: `on`, offer stock as one of the three ways; missing or `off`, say it plainly ("Stock photos aren't set up for you, so I can't look for one.") and offer setting them up instead (§ Stock photos). Never look for photos anywhere else: no web search, no other stock site, no photo from a page. Check each: sharp, at least 1080 px wide, not a screenshot; say plainly which one fails and ask for another, never upscale. Crop to 1080x1440 (3:4) keeping the subject, convert to JPEG, remove all metadata (location, camera, and the AI content credentials an image generator writes), and save them in `posts/<folder>/photos/` as `01.jpg`, `02.jpg`…; never change her originals. Use whatever image tool her computer has (Python Pillow, `sips` on a Mac, or ffmpeg). Send the previews in order. **Gate:** "Do the photos work? Say **yes**, or tell me what to change." Then go to Step 5.
@@ -139,6 +143,7 @@ Slot: <day date time> · <topic> × <post type> · <format> · template: <name>
 - `plan.md`: set this slot's Status to `scheduled` — the Status cell only; the plan's other cells belong to content-plan. For a missed slot: `scheduled (moved to <day time>)`.
 - `ideas.md`: mark the idea `used: post N` if it came from there; add any new ideas she mentioned during the run as `unused`.
 - Department brief: set Next step to the next `planned` slot ("Post N+1, <day date>, <time>: <topic> × <post type>. Say \"next post\"."). If fewer than 2 weeks of planned slots remain, the Next step is "Plan the next 4 weeks. Say \"plan content\"." instead. Update Current state with its date and one line, and `updated:`. No approval needed; mention it in one short line.
+- House rules: offer the run's rule candidates as playbook § 15 says; save only the ones she says yes to, in `departments/content/house-rules.md`.
 - Receipt and milestone (below).
 - Hand back to content-post's Step 4 (stay one post ahead, and how she'll hear it went live) — also when she started this skill directly.
 
@@ -146,7 +151,7 @@ Slot: <day date time> · <topic> × <post type> · <format> · template: <name>
 
 One line per run in `_system/log.md` (re-read the file before writing):
 
-`YYYY-MM-DD | content-static | idea / copy-approved / design-approved / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · design <ID> · GHL post <ID> · missed: yes/no`
+`YYYY-MM-DD | content-static | idea / copy-approved / design-approved / scheduled / stopped-at-<gate> | post N · <topic> × <post type> · design <ID> · GHL post <ID> · missed: yes/no · rules: <N saved>`
 
 ## Milestone
 

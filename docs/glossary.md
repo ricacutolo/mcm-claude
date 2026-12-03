@@ -81,6 +81,7 @@ The two plugins are the same system in two languages. English (`mcm-os`) is the 
 | `…/conteudo/newsletters/edicao-NN-<slug>.md` · `ghl.md` § Newsletter | `…/content/newsletters/issue-NN-<slug>.md` · `ghl.md` § Newsletter |
 | `…/conteudo/notas/nota-NN.md` · `ghl.md` § Substack (Endereço da publicação, Tags em uso) | `…/content/notes/note-NN.md` · `ghl.md` § Substack (Publication address, Tags in use) |
 | `…/conteudo/desempenho.md` · `notas-da-biblioteca.md` · `swipe.md` | `…/content/performance-log.md` · `library-notes.md` · `swipe.md` |
+| `…/conteudo/regras-da-casa.md` (playbook § 15, "Guardo nas suas regras da casa?") · `post.md` § Notas da execução `rule candidate:` | `…/content/house-rules.md` (playbook § 15, "Save them to your house rules?") · `post.md` § Run notes `rule candidate:` |
 | `…/conteudo/posts/` · `scripts/` · `.env` · `rodadas-anteriores/estrategia-rodada-<N>.md` | `…/content/posts/` · `scripts/` · `.env` · `past-rounds/strategy-round-<N>.md` |
 | `contexto/conteudo.md` | `context/content.md` |
 | clips: `…/conteudo/posts/post-NN-<slug>/raw/` (never Drive) | clips: `…/content/posts/post-NN-<slug>/raw/` (never Drive) |
