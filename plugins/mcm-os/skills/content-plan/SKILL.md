@@ -49,6 +49,9 @@ Loaded only when this skill fires, never at session start. Her content lives in 
 ### Step 2 — Fill the matrix
 For each slot, pick one topic, one post type and one format:
 - No topic twice in a row.
+- **No lane twice in a row.** When `strategy.md` groups the topics (facets, lanes or pillars, for example the business setup, the AI, and the two together), consecutive post slots come from different groups, burst days included (Rica, 2026-12-03: three AI posts and then three setup posts read as two blocks, not a mix).
+- A topic doesn't come back within 4 post slots.
+- No two posts in a row with the same shape: two lists, two step-by-steps or two before-and-afters back to back read as the same post twice.
 - No post type repeated within 2 weeks.
 - Only post types marked on in `strategy.md`.
 - Format: only formats marked on in `strategy.md` that fit the post type (formats catalog, "Fits post types"). Where `strategy.md` names a format to lean on, pick it wherever it fits. No format more than 2 slots in a row unless only one fits.
@@ -61,7 +64,7 @@ For each slot, pick one topic, one post type and one format:
 - **Substack Note slots,** only when Substack is on in `strategy.md`: 2-3 a week (2 by default), on weekdays apart from each other, at her post time; numbered as Notes (Note 1, 2…), format `note`. They don't take a post slot and don't count toward one post a day. The idea cell points to what the Note is cut from: `from newsletter N` or `from episode N` (an angle of the current cycle) or `from post M` (one already scheduled before the Note). Never a new topic. Substack articles take no slot: each newsletter issue goes out there too.
 - First 2 weeks: prefer format × post type pairs that already have a template, so new templates have lead time.
 - Match unused ideas from `ideas.md` to slots first (by topic, then type). Where none fits, write one suggested angle, marked "suggestion", following the idea rules in `strategy.md` (what the reader gets, never technical).
-- Use the last 4 posts in `calendar.md` for the "in a row" and "within 2 weeks" checks across the plan boundary.
+- Use the last 4 posts in `calendar.md` for the "in a row", "within 4" and "within 2 weeks" checks across the plan boundary.
 - **How each post ends,** from the ask rhythm in `strategy.md` (How posts end): each post slot gets `ask`, `light` (one of the light endings that are on, named: save, question, share, follow) or `none`. Spread the asks evenly (about 1 in 3 by default), never two in a row, and not on a post type that's pure value (a myth vs truth can carry one; a quick win usually ends light). A strategy with no rhythm yet: `ask` on every slot, as before. The comment ending on and a word `live`: about 1 slot in 4 gets `comment: <WORD>` (one word per post; with two live words, take turns), counted with the asks (never next to an `ask` or another `comment`). No word live: no `comment` slots, whatever the strategy says.
 - **What each post tests,** one line per post slot: the one thing it tries on purpose, so the monthly review can learn from it: a hook pattern not yet `working`, a format, a post type, a topic angle, an ending or a time. One thing per post, the rest kept to what's known; vary it across the plan instead of repeating one idea, and give each test 2-3 posts so the review has more than one to read. Nothing worth testing in a slot: `tests: none`.
 - Reels only when reels are on in `strategy.md`.
