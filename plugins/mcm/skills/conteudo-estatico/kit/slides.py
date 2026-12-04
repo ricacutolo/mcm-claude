@@ -14,6 +14,8 @@ spec.json:
   "slides": [ {"layout": "cover", ...}, {"layout": "text", ...}, ... ],      (layouts and fields: README.md)
   "reel_cover": {"kicker": "...", "title": "..."},                          (optional, no photo)
   "reel_cover_photo": {"photo": "cover-photo.jpg", "title": "..."}          (optional, her photo)
+  "reel_cover_split": {"photo": "frame.jpg", "top": "...", "bottom": "..."}  (optional, her photo or a reel frame:
+                       the hook's first part on top, its turn below her face; Rica 2026-12-04)
 }
 Paths in the spec are relative to the spec file. In copy: *word* = accent color; a new line = a new statement;
 a body line starting with "!" = the punch line (bold, bigger).
@@ -159,6 +161,17 @@ def reel_cover_photo(d):
 </div>
 <div style="position:absolute;right:{SIDE}px;bottom:244px">{brand_html(104)}</div></div>'''
 
+def reel_cover_split(d):
+    # Her photo (or a reel frame) fills the cover; the hook's first part on a see-through card above her head,
+    # its turn in the accent color on a card below her face. Both cards stay inside the grid's 3:4 crop (y 300..1620).
+    card = (f'display:inline-block;background:{rgba(LOOK["bg"], .9)};border-radius:28px;padding:36px 48px 40px;'
+            f'font-family:var(--fh);font-weight:800;font-size:{d.get("size",96)}px;line-height:1.04;letter-spacing:-0.01em')
+    return f'''<div class="slide reel">
+<img src="file://{d["photo"]}" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;object-position:{d.get("focus","50% 50%")}">
+<div style="position:absolute;left:100px;width:880px;top:{d.get("top_y",300)}px"><span data-role="title" style="{card};color:var(--heading)">{html.escape(d["top"])}</span></div>
+<div style="position:absolute;left:100px;width:880px;bottom:{d.get("bottom_y",300)}px"><span data-role="title" style="{card};color:var(--accent)">{html.escape(d["bottom"])}</span></div>
+</div>'''
+
 def photo_cover(d, i, n):
     # Slide 1 with a real photo ("lift": px to move the photo up when the fade covers the subject): the photo fills the slide, her background color fades in from below, the hook sits at the bottom above the footer.
     return f'''<img src="file://{d["photo"]}" style="position:absolute;left:0;top:-{d.get("lift",0)}px;width:1080px;height:{1350 + d.get("lift",0)}px;object-fit:cover;object-position:{d.get("focus","50% 30%")}">
@@ -200,6 +213,9 @@ def build(spec, outdir, base):
     if spec.get("reel_cover_photo"):
         d = dict(spec["reel_cover_photo"]); d["photo"] = os.path.join(base, d["photo"])
         p = os.path.join(outdir, "reel-cover-photo.html"); open(p, "w").write(page(reel_cover_photo(d))); files.append(p)
+    if spec.get("reel_cover_split"):
+        d = dict(spec["reel_cover_split"]); d["photo"] = os.path.join(base, d["photo"])
+        p = os.path.join(outdir, "reel-cover-split.html"); open(p, "w").write(page(reel_cover_split(d))); files.append(p)
     return files
 
 if __name__ == "__main__":

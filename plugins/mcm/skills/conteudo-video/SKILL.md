@@ -87,7 +87,7 @@ Skip this step when `_sistema/log.md` already has a `conteudo-video | video-chec
 - The hook goes on screen from frame 0. The ending is the slot's `final` (playbook § 7): the ask for the layer ("Agende uma conversa. Link na bio." while credibility is on), the named light ending, `comentar: <PALAVRA>` (only while the word is `no ar` in `ghl.md`; said once, the word on the end card in caps, with what they get), or none, when the fix is the last line.
 - Three hooks from different patterns, each with its reason, one recommended (playbook § 3); the script uses the recommended one, and she can swap it before recording.
 - Run the playbook's 5-point check (hook, what they get, plain, ending, worth saving or sending) and the real-things rule; fix what fails before showing.
-- Add the recording notes: phone vertical at eye level, light in front, quiet room; 1080p at 30 fps, not 4K (the reel comes out at 1080x1920, 30 fps; 4K only makes the files huge); look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
+- Add the recording notes: phone vertical at eye level, light in front, quiet room; 1080p at 30 fps, not 4K (the reel comes out at 1080x1920, 30 fps; 4K only makes the files huge); look at the lens; say each part 2-3 times with a breath between; stumbled, pause and say the line again; a take you know is the good one, say "fica esse" right after it; your own words are fine. And one photo with the clips, in the same folder: face to the camera, same outfit and light. "Ela vira a capa do reel."
 - **Gate:** "O roteiro está bom? Diga **sim**, ou me diz o que mudar." Apply edits exactly; re-show; wait. Save the approved script to `posts/<folder>/script.md` in the shape below.
 - Then tell her where to put the clips: "Grava quando estiver pronta, depois coloca os vídeos e a foto direto no computador, na sua pasta do Claude: **departamentos/conteudo/posts/post-NN-<slug>/raw**. Do iPhone, manda por AirDrop pro Mac e arrasta pra lá; de outro celular, conecta no computador ou copia os vídeos, e arrasta pra pasta." Never Google Drive (Step 3).
 
@@ -122,6 +122,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 - Olha para a lente, não para a tela.
 - Fala cada parte 2-3 vezes, com uma respirada entre elas. Essas pausas viram os pontos de corte.
 - Errou? Pausa e fala a frase de novo. A edição fica com o último take bom.
+- Sabe que um take ficou bom? Fala "fica esse" logo depois. A edição usa esse.
 - Pode usar as suas palavras. As legendas seguem o que você fala.
 - Coloca os vídeos (e a foto) na sua pasta do Claude: departamentos/conteudo/posts/post-NN-<slug>/raw. iPhone: AirDrop pro Mac, depois arrasta pra lá.
 
@@ -138,6 +139,7 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 ### Step 4 — Transcribe and take plan (gate 2)
 - On her computer, from `departamentos/conteudo/`: `bash scripts/transcribe-scribe.sh posts/<folder>`. Copy the script from `../conteudo-instalar/scripts/` into `departamentos/conteudo/scripts/` first if it's missing. Every clip should print 200.
 - Bring the transcripts to the cloud workspace and run `kit/pack.py` for `edit/takes.md`.
+- Her spoken notes first: search the transcripts for "fica esse" or a note like "esse foi o melhor" (Rica, 2026-12-04). The take it points to wins, after the same check for every word.
 - For each script line, pick the cleanest complete take: every word said, no restart, no stumble, natural ending. Prefer later takes when equal. Never join two takes inside one sentence.
 - Skip, and say why, any take that breaks the real-things rule (e.g. a timeframe she hasn't committed to, a "comment X" CTA with no workflow behind it).
 - Show the take plan: line · clip · time · the words · skipped takes and why · estimated length. Plan the cutaways: which lines get the post type's diagram, from which word to which word, and the diagram labels.
@@ -147,13 +149,14 @@ As linhas simples são o que você fala. As linhas entre [colchetes] aparecem na
 ### Step 5 — Cut and compose
 - On her computer, from `departamentos/conteudo/`: `bash scripts/encode.sh posts/<folder>` (copy `kit/encode.sh` into `departamentos/conteudo/scripts/` first if it's missing). It writes `edit/aroll.mp4` and `edit/durations.json` (HDR footage is tone-mapped).
 - In the cloud workspace, set up HyperFrames as `kit/README.md` says. Make a comp folder with `kit/gsap.min.js`, `kit/hyperframes.json`, `assets/aroll.mp4` and the light logo (from `estilo-da-marca.md`, or `sobre-mim/marca.md`) as `assets/logo.png`.
-- Write `posts/<folder>/reel.json`: brand roles (dark, light, accent, fonts from `estilo-da-marca.md`, with the font files in the comp's `assets/fonts/`), hook, hook segment, diagram, labels, windows, events, emphasis words (about one key phrase per caption, in the accent color), callouts (the key phrases she says, as brand cards on the word, every few seconds; the one line that matters most as the big center card), the ending (empty when the slot says none). Run `kit/build.py`. The kit's README has what reel 2 taught: tight cuts, speed 1.1, captions all the time, callouts that move.
+- Write `posts/<folder>/reel.json`: brand roles (dark, light, accent, fonts from `estilo-da-marca.md`, with the font files in the comp's `assets/fonts/`), hook, hook segment, diagram, labels, windows, events, emphasis words (about one key phrase per caption, in the accent color), callouts (the key phrases she says, as brand cards on the word, every few seconds; the one line that matters most as the big center card), the ending (empty when the slot says none). Run `kit/build.py`. The kit's README has what reels 2 and 11 taught: tight cuts, speed 1.1, captions all the time, callouts that move, a split hook, a list block.
+- **Start from the last approved reel, without being asked** (Rica, 2026-12-04): copy the newest `posts/*/reel.json` whose `post.md` shows a cut approved, keep its brand, styles and settings (`hook_bottom`, callout styles and sizes, speed), and change only this reel's content (hook, emphasis, callouts, ending). The first reel starts from the kit's example.
 - `hyperframes check --json`: fix errors. Ignore caption read-speed warnings, which come from speech pace. Then `snapshot` at every cut, every diagram event and the end card. Look at each frame: nothing in Instagram's UI zones (kit README), captions off the mouth, no lone word on a caption line, nothing clipped, callouts not covering each other (except the big center card), diagram readable, every window held at least 1.5 s after its last box lands.
 - Render `edit/reel-v1.mp4`.
 
 ### Step 6 — Review (gate 3)
 - Make a review copy (`ffmpeg -crf 23 -movflags +faststart`, about 25 MB). Send it in chat; full-quality files don't preview. Save both to `posts/<folder>/edit/` on her computer.
-- The cover, with the slide kit: `reel_cover_photo` (her photo, the script's hook as the title) for a talking-head reel, `reel_cover` when she isn't on camera. Run its check, save it to `posts/<folder>/cover/cover.png` and send it with the review copy. Her yes at this gate covers the cover too; a change to it is its own round.
+- The cover, with the slide kit: `reel_cover_split` for a talking-head reel (her photo, or the sharpest frame from a kept take; the hook's first part on top, its turn in the accent color below her face; Rica, 2026-12-04), `reel_cover_photo` when the hook is one short line, `reel_cover` when she isn't on camera. The reel's opening matches it: `hook` + `hook_bottom` in `reel.json`, with the same words she says. Run its check, save it to `posts/<folder>/cover/cover.png` and send it with the review copy. Her yes at this gate covers the cover too; a change to it is its own round.
 - Say what's in it in 3-4 lines and any call made without asking.
 - **Gate:** "O reel está bom? Diga **sim**, ou me diz o que mudar (o tempo e a mudança ajudam: '0:06, segura o gráfico mais tempo')."
 - Each edit round changes only what was asked: `reel.json`, the take plan, or a kit setting for this reel. Then re-render as the next version (v2, v3), with a new review copy. Never overwrite a version.

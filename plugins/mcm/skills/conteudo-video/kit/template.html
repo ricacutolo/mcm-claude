@@ -22,9 +22,12 @@
       /* Hook over the face, on screen from frame 0 */
       /* Instagram's safe area (MCM reel 2, seen on a phone 2026-12-02): its top bar and the account name cover the first ~300 px,
          taller phones crop ~50 px off each side, the like/comment column covers x > 900 from y 1230 down, the account name and
-         caption start ~1700. Everything we draw stays inside: top >= 330, sides >= 100, captions left of 900 and above 1600. */
+         caption start ~1700. Everything we draw stays inside: top >= 330, sides >= 100, captions centered (Rica 2026-12-04: off-center read as a mistake), sides >= 100, bottom at 1450; a long caption line can touch the like column. */
       #hook { position: absolute; top: 330px; left: 100px; width: 880px; }
       #hook .chip { display: inline-block; background: color-mix(in srgb, var(--dark) 90%, transparent); border-radius: 26px; padding: 30px 40px 34px; font-family: var(--font-display); font-size: 84px; line-height: 1.04; color: var(--light); letter-spacing: -0.01em; }
+      /* Split hook (hook_bottom): the turn on a second card below her face, in the accent color, like the cover */
+      #hook2 { position: absolute; bottom: 400px; left: 100px; width: 880px; }
+      #hook2 .chip { display: inline-block; background: color-mix(in srgb, var(--dark) 90%, transparent); border-radius: 26px; padding: 30px 40px 34px; font-family: var(--font-display); font-size: 84px; line-height: 1.04; color: var(--accent); letter-spacing: -0.01em; }
 
 
       /* Callouts: MCM cards, key phrases on the word she says them, above her face */
@@ -38,14 +41,23 @@
       .co .chip.accent { background: var(--accent); }
       .co .chip.accent .ln { color: var(--dark); }
       .co .ln { display: block; font-family: var(--font-display); font-size: var(--fs, 104px); line-height: 1.06; color: var(--light); letter-spacing: -0.01em; }
+      .co .lt { color: var(--light) !important; }
+      /* style "light": a light card with dark text, to set one callout apart (Rica 2026-12-04: "The heart.") */
+      .co .chip.light { background: var(--light); }
+      .co .chip.light .ln { color: var(--dark); }
+      /* style "list": the points she lists, on a see-through dark block over her face, accent bullets, one line in at a time; captions step aside */
+      .co-m.list { top: 600px; }
+      .co .chip.list { background: color-mix(in srgb, var(--dark) 72%, transparent); box-shadow: none; border: 0; border-radius: 26px; padding: 40px 48px 4px; width: 940px; box-sizing: border-box; text-align: left; }
+      .co .chip.list .ln { margin-bottom: 0.62em; position: relative; padding-left: 1.05em; }
+      .co .chip.list .ln::before { content: ''; position: absolute; left: 0.12em; top: 0.36em; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--accent); }
 
       /* Diagram cutaway panel */
       #dia { position: absolute; inset: 0; background: var(--dark); }
 %DIAGRAM_CSS%
 
       /* Captions: their own look (white, navy outline, no card), bottom at 1450 px, below the mouth, above the platform's bottom UI */
-      .cap { position: absolute; left: 80px; width: 820px; bottom: 330px; text-align: center; }
-      .cap .chip { display: inline-block; max-width: 820px; text-wrap: balance; font-weight: 900; font-size: 86px; line-height: 1.12; letter-spacing: 0.01em; word-spacing: 0.06em; color: #fff; -webkit-text-stroke: 10px var(--dark); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
+      .cap { position: absolute; left: 100px; width: 880px; bottom: 470px; text-align: center; }
+      .cap .chip { display: inline-block; max-width: 880px; text-wrap: balance; font-weight: 900; font-size: 86px; line-height: 1.12; letter-spacing: 0.01em; word-spacing: 0.06em; color: #fff; -webkit-text-stroke: 10px var(--dark); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.35); }
 
       /* End card: CTA, rule, logo */
       #card { position: absolute; inset: 0; background: var(--dark); }
@@ -61,7 +73,7 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="%TOTAL%" data-width="1080" data-height="1920">
       <video id="aroll" class="clip" src="assets/aroll.mp4" data-start="0" data-duration="%AEND%" data-track-index="0" data-has-audio="true" playsinline></video>
 
-      <div id="hook" class="clip" data-start="0" data-duration="%HOOKEND%" data-track-index="2"><span class="chip">%HOOK%</span></div>
+      <div id="hook" class="clip" data-start="0" data-duration="%HOOKEND%" data-track-index="2"><span class="chip">%HOOK%</span></div>%HOOK2%
 
       <div id="dia">
 %DIAGRAM_HTML%
