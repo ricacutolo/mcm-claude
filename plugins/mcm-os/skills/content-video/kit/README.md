@@ -34,8 +34,17 @@ Tested only in MCM's own Claude workspace. In a client's workspace this setup is
 - **Callouts:** the key phrases she says, as brand cards above her face (dark card, accent edge), popping on the word. Placement and motion rotate (left, right, center; in from the side, pop or drop; out with a swipe), so they don't sit in one place. Never tilted (it looked sloppy). Hold each one 1 s or more after its last line. A stacked callout ("I ask. / It drafts. / I approve.") grows one line per word.
 - **The one line that matters most** gets the big center card (`"pos": "mc", "size": 150, "style": "accent"`): accent card, dark text, over her face, on two deliberate lines.
 - Callouts and captions can show the same words: the callout is the punch, the caption is for sound off.
-- **Instagram's safe area** (seen on a phone, 2026-12-02): its top bar and the account name cover the first ~300 px; taller phones crop ~50 px off each side; the like/comment column covers x > 900 from y 1230 down; the account name and caption start ~1700. So: hook and callouts start at 330 px, 100 px from the sides; captions sit between x 80 and 900 with their bottom at 1590. Snapshot check: nothing we draw in those zones.
+- **Instagram's safe area** (seen on a phone, 2026-12-02): its top bar and the account name cover the first ~300 px; taller phones crop ~50 px off each side; the like/comment column covers x > 900 from y 1230 down; the account name and caption start ~1700. So: hook and callouts start at 330 px, 100 px from the sides; captions are centered between x 100 and 980 with their bottom at 1450 (Rica, reel 11: off-center captions read as a mistake; a long caption line can touch the like column). Snapshot check: nothing we draw in those zones.
 - The brand fonts are embedded from `assets/fonts/` (`brand.font_files`, the woff2 files from `npm install @fontsource/<font>`), so the render never falls back to a generic font (`hyperframes check` errors without them).
+
+## Rules learned on MCM's reel 11 (2026-12-04, 7 review rounds)
+- **Start from the last approved reel** (content-video Step 5): its `reel.json` carries the styles and settings; only the content changes. She shouldn't have to ask for the same look twice.
+- **Split hook, like the cover:** `hook` on the top card (white), `hook_bottom` on a second card below her face (accent color). Both are the words she says, so no captions under them. The cover (`reel_cover_split` in the slide kit) uses the same two lines.
+- **A list she says gets a list block** (`"style": "list"`, `"pos": "mc"`, size about 70): a see-through dark block over her face, accent bullets, one line in on each item's word, building to the full block. Captions step aside while it's up (the block says the same words).
+- **Set one callout apart** with `"style": "light"` (light card, dark text): "The heart." against the dark engine and brain cards. Inside a card, `^words^` turn a line light (the white "You bring the heart." in the accent card).
+- **The big center card over her face** only for one beat; a three-line card goes above her head (`"pos": "tc"`), size about 72 so each phrase stays on one line.
+- **Spoken take notes:** she says "keeper" after a take she knows is good; the take plan searches the transcripts for it.
+- **The hook take is picked by ear:** when timings look alike, send her the candidate takes back to back (a short clip with a black gap before each) and let her choose.
 
 ## Rules learned on reel 1
 - Hook title on screen from frame 0, over the hook take (captions under it since reel 2).

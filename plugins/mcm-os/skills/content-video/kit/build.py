@@ -11,6 +11,8 @@ reel.json:
             "font_files": [{"family": "Archivo Display", "file": "assets/fonts/archivo-latin-800-normal.woff2"},
                            {"family": "Source Sans 3", "weight": 900, "file": "assets/fonts/source-sans-3-latin-900-normal.woff2"}]},
   "hook": "A missed call doesn't <span class=\\"or\\">ring twice.</span>",
+  "hook_bottom": "You only have to bring one.",   # optional: the hook's turn on a second card below her face, accent color;
+                                           # no captions under a split hook (the cards say her words)
   "hook_segment": 0,                       # segment shown with the hook title, no captions
   "diagram": "leak",                       # file in diagrams/, or null for no cutaways
   "labels": {"[STEP 1]": "Someone needs you", ...},
@@ -22,7 +24,9 @@ reel.json:
                 "pos": "tl|tr|tc|mc", "in": "pop|left|right|down", "out": "left|right|up|down", "size": 104, "style": "accent"}],
                                            # key phrases as brand cards; *word* = accent; each line pops on its word;
                                            # pos/in/out rotate by themselves when left out; "mc" + "size": 150 + "style": "accent"
-                                           # is the big center card for the one line that matters most
+                                           # is the big center card for the one line that matters most;
+                                           # "style": "light" = light card, dark text; "style": "list" = see-through block,
+                                           # accent bullets, no captions while it's up; ^words^ = light text inside a card
   "speed": 1.1,                            # optional: taken from edit/speed.json (encode.sh) when left out
   "caption_hook": true,                    # captions under the hook too (default: on, people watch with sound off)
   "end_card": 2.6,
@@ -79,7 +83,7 @@ hs = cfg.get("hook_segment", 0)
 MAXW = cfg.get("max_words", 8)
 caps = []
 for i, s in enumerate(segs):
-    if i == hs and cfg.get("caption_hook") is False: continue  # captions all the time by default (sound off)
+    if i == hs and (cfg.get("caption_hook") is False or cfg.get("hook_bottom")): continue  # captions all the time by default (sound off); a split hook already says what she says
     phrases, cur = [], []
     for w in s["words"]:
         cur.append(w)
@@ -102,6 +106,10 @@ for i, s in enumerate(segs):
 for a, b in zip(caps, caps[1:]): a["e"] = b["s"]
 if caps: caps[-1]["e"] = AEND
 
+# A list callout takes the spotlight: no captions while it's up
+LISTWIN = [(ref(c["lines"][0][1]), ref(c["until"])) for c in cfg.get("callouts", []) if c.get("style") == "list"]
+caps = [c for c in caps if not any(a - 0.6 <= c["s"] < e - 0.25 for a, e in LISTWIN)]
+
 EMPH = [[w.lower() for w in p] for p in cfg.get("emphasis", [])]
 def mark(words):
     lw = [w.lower() for w in words]; flag = [False] * len(words)
@@ -117,7 +125,8 @@ for n, c in enumerate(caps, 1):
     cap_js.append(f'tl.fromTo("#cap{n} .chip",{{opacity:0,y:10}},{{opacity:1,y:0,duration:0.12,ease:"power2.out"}},{c["s"]});')
 
 co_html, co_js = [], []
-def acc(s): return re.sub(r"\*(.+?)\*", r'<span class="or">\1</span>', html.escape(s))
+if cfg.get("hook_bottom"): co_js.append('tl.from("#hook2 .chip", { scale: 0.96, duration: 0.3, ease: "power2.out" }, 0);')
+def acc(s): return re.sub(r"\^(.+?)\^", r'<span class="lt">\1</span>', re.sub(r"\*(.+?)\*", r'<span class="or">\1</span>', html.escape(s)))
 POS = {"tl": "co-l", "tr": "co-r", "tc": "co-c", "mc": "co-m"}
 IN = {"pop": "{opacity:0,scale:0.6}", "left": "{x:-1100}", "right": "{x:1100}", "down": "{y:-420,opacity:0}"}
 OUT = {"left": "{x:-1100}", "right": "{x:1100}", "up": "{y:-520,opacity:0}", "down": "{y:160,opacity:0}"}
@@ -131,7 +140,7 @@ for n, c in enumerate(cfg.get("callouts", []), 1):
     tilt = c.get("tilt", 0)
     style = f'transform:rotate({tilt}deg);--fs:{c.get("size", 104)}px' 
     lines = "".join(f'<span class="ln" id="co{n}l{k}">{acc(txt)}</span>' for k, (txt, _) in enumerate(c["lines"]))
-    co_html.append(f'      <div id="co{n}" class="co {POS[pos]} clip" data-start="{a}" data-duration="{round(e - a, 3)}" data-track-index="5"><span class="chip{' accent' if c.get('style') == 'accent' else ''}" style="{style.strip()}">{lines}</span></div>')
+    co_html.append(f'      <div id="co{n}" class="co {POS[pos]}{' list' if c.get('style') == 'list' else ''} clip" data-start="{a}" data-duration="{round(e - a, 3)}" data-track-index="5"><span class="chip{(' ' + c['style']) if c.get('style') in ('accent', 'light', 'list') else ''}" style="{style.strip()}">{lines}</span></div>')
     sel = f'"#co{n} .chip"'
     co_js.append(f'tl.fromTo({sel},{IN[tin]},{{opacity:1,scale:1,x:0,y:0,duration:{0.22 if tin == "pop" else 0.3},ease:"{"back.out(2.2)" if tin == "pop" else "power3.out"}"}},{a});')
     co_js.append(f'tl.to({sel},{{...{OUT[tout]},duration:0.25,ease:"power2.in"}},{round(e - 0.25, 3)});')
@@ -161,7 +170,7 @@ for k, v in {
     "%CAPS%": "\n".join(cap_html), "%CAPJS%": "\n      ".join(cap_js),
     "%FONTFACE%": "\n".join(f"      @font-face {{ font-family: '{f['family']}'; font-weight: {f.get('weight', 400)}; src: url('{f['file']}') format('woff2'); }}" for f in b.get("font_files", [])),
     "%CALLOUTS%": "\n".join(co_html), "%COJS%": "\n      ".join(co_js),
-    "%HOOK%": cfg["hook"], "%HOOKEND%": str(round(segs[hs]["t0"] + segs[hs]["d"], 3)),
+    "%HOOK%": cfg["hook"], "%HOOK2%": (f'\n      <div id="hook2" class="clip" data-start="0" data-duration="{round(segs[hs]["t0"] + segs[hs]["d"], 3)}" data-track-index="2"><span class="chip">{cfg["hook_bottom"]}</span></div>' if cfg.get("hook_bottom") else ""), "%HOOKEND%": str(round(segs[hs]["t0"] + segs[hs]["d"], 3)),
     "%CTA1%": html.escape(cta[0]) if cta else "", "%CTA2%": html.escape(cta[1]) if len(cta) > 1 else "", "%LOGO%": logo,
     "%EV%": json.dumps(EVS), "%WINDOWS%": json.dumps(WIN),
     "%TOTAL%": str(TOTAL), "%AEND%": str(AEND), "%CARDIN%": str(CARDIN), "%CARDDUR%": str(round(TOTAL - CARDIN, 3)),

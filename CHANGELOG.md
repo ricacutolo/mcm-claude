@@ -2,6 +2,12 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.8 — 2026-12-04 [both]
+- **Reels start from the last approved reel** (Rica, 2026-12-04, MCM's reel 11: "staging the editing style… I shouldn't have to tell you that"). content-video (PT conteudo-video) Step 5 copies the newest approved `reel.json` and changes only the content.
+- **Spoken take notes:** the recording notes ask her to say "keeper" (PT "fica esse") after a take she knows is good; the take plan searches the transcripts for it first (Rica marked a take that way on reel 11).
+- **Reel kit, from reel 11's 7 review rounds:** a split hook (`hook_bottom`: the turn on a second card below her face, no captions under it); a list block for points she lists (`"style": "list"`: see-through dark block, accent bullets, captions step aside); a light callout to set one apart (`"style": "light"`); `^words^` for light text inside a card; captions centered again (off-center read as a mistake), still 100 px from the sides.
+- **Slide kit: `reel_cover_split`**, the cover that matches the split hook: her photo or a reel frame, the hook's first part on top, its turn in the accent color below her face. content-video's default cover for a talking-head reel.
+
 ## 0.32.7 — 2026-12-03 [both]
 - **Plans mix the lanes** (Rica, 2026-12-03, MCM's launch burst: three AI posts, then three setup posts in a row, "this is looking bad"). content-plan (PT conteudo-plano) Step 2: when the strategy groups topics into facets, lanes or pillars, consecutive post slots come from different groups, burst days included; a topic doesn't come back within 4 post slots; and no two posts in a row share a shape (two lists, two step-by-steps, two before-and-afters). The last 4 posts in the calendar count across the plan boundary.
 
