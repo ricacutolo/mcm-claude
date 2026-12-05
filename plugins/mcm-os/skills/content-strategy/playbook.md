@@ -194,7 +194,7 @@ When both are on, the strategy picks how they relate, once:
 
 Each one she says yes to goes into `departments/content/house-rules.md` (created on the first one, titled `# House rules`, one line under it: "Rules from editing her posts. They win over the playbook's defaults."), under **Copy** or **Look**, numbered, with the date and the post it came from. Never one she didn't say yes to; one she turns down is marked `declined` in that post's Run notes and never offered again. Her house rules are read with this playbook at every copy and design step and win over its defaults when the two disagree. A candidate that reads as craft for anyone, not her taste, is marked `for the playbook` in the receipt, so MCM can bring it here.
 
-**MCM's, from editing real posts** (Rica, 2026-12-02). Unproven until the numbers say otherwise; her own house rules win over these.
+**MCM's, from editing real posts** (Rica, 2026-12-02 to 12-04; numbered as MCM keeps them, so 20-24 sit under Reels). Unproven until the numbers say otherwise; her own house rules win over these.
 
 Copy:
 1. When a line pushes back on the one before, start it with "But": contrast gets its word.
@@ -207,6 +207,16 @@ Copy:
 8. In the caption, the lines of the closing ask are separated by blank lines.
 9. The cover promises more: under the hook, one line that opens the gap the next slide starts closing.
 10. No orphans: keep a phrase together on its line; never one word alone on the last line.
+16. Name what she already uses as connected, not replaced ("all your calendars", not "a calendar").
+17. Group list items the way a client meets the business (booking with forms; campaigns with social media and ads).
+18. Sell ease and seeing it all in one place, not efficiency ("One login. Your whole business.").
+19. When a post names the offer, the caption carries the full list, one item per line, so a reader can spot the one thing they need.
+25. One idea per post. When a post starts covering two parts of the offer, split it: the second half becomes its own post.
+26. Tags match the story: pain slides then the fix get BEFORE and AFTER; myth and truth is only for a belief that's wrong.
+27. The after slide answers every problem raised before it, one by one, in plain words.
+28. Each pain slide carries 3-4 pains, not one. A thin slide feels empty.
+29. A quote on the cover gets one line of context saying who it's about ("Keeping every client in a spreadsheet?").
+30. The closing question ends on what they get, not only on what stops ("...and see it all in one place?").
 
 Look:
 11. The lines of one title sit tight, with no paragraph gap between them.
@@ -214,3 +224,11 @@ Look:
 13. A cover photo carries tension: the skill and the problem in one frame, not a calm portrait.
 14. Mix the people across a carousel.
 15. When a full-bleed crop loses the subject, the photo goes in the top part of the slide, fading into the text below.
+31. Cover photos show someone in the middle of work (on a call, writing), not a posed smile; adults who look like her reader, in a setting her reader recognizes.
+
+Reels (MCM's reel 11, 2026-12-04):
+20. Captions sit centered on screen.
+21. The hook is split: the setup on top, the turn below her face; the cover matches.
+22. When she lists several points, they get their own block on screen and the captions step aside.
+23. The part that's about the viewer gets a different color from the rest.
+24. A big card never covers her face for more than one beat.

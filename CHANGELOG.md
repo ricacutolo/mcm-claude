@@ -2,6 +2,9 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.32.9 — 2026-12-04 [both]
+- **Playbook § 15, MCM's house rules 16-31** (Rica, from posts 10, 11 and 13): copy 16-19 and 25-30 (connected, not replaced; group items the way a client meets the business; sell ease; the full offer list in the caption; one idea per post; tags match the story; the after slide answers every problem; 3-4 pains per pain slide; context under a cover quote; the closing question ends on what they get), look 31 (cover photos show someone mid-work), and a Reels list 20-24 (centered captions, split hook, list block, the viewer's part in its own color, no big card over the face for more than a beat). Content-strategy and conteudo-estrategia playbooks.
+
 ## 0.32.8 — 2026-12-04 [both]
 - **Reels start from the last approved reel** (Rica, 2026-12-04, MCM's reel 11: "staging the editing style… I shouldn't have to tell you that"). content-video (PT conteudo-video) Step 5 copies the newest approved `reel.json` and changes only the content.
 - **Spoken take notes:** the recording notes ask her to say "keeper" (PT "fica esse") after a take she knows is good; the take plan searches the transcripts for it first (Rica marked a take that way on reel 11).
