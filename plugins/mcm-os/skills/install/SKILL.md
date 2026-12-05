@@ -51,7 +51,7 @@ Recommend nothing; it's her call. Owning a business doesn't make it **business**
 
 - **business** and **both** → the install runs as written.
 - **personal** → the install runs in personal mode: each step below says what changes under **Personal mode**. Business-only steps are marked `skipped` in `state.md`.
-- The seed may carry `mode:` in the frontmatter of `_seed/claude.md`. If it differs from her answer, ask once which one to keep.
+- The seed may carry `mode:` in the frontmatter of `_seed/claude.md`. If it differs from her answer, ask once which one to keep. The frontmatter is not part of her instructions: Step 1 leaves it out of the text she pastes and of `claude.md`.
 - Switching later: "use it for my business too", "I want the business part" → set `mode: both`, run the skipped steps (Step 3, and Step 4 if it was left for later), then offer the strategy session and the content setup the way Step 8 does.
 
 ## Opening

@@ -51,7 +51,7 @@ Recommend nothing; it's her call. Owning a business doesn't make it **negócio**
 
 - **negocio** and **os_dois** → the install runs as written.
 - **pessoal** → the install runs in personal mode: each step below says what changes under **Modo pessoal**. Business-only steps are marked `pulada` in `estado.md`.
-- The seed may carry `modo:` in the frontmatter of `_semente/claude.md`. If it differs from her answer, ask once which one to keep.
+- The seed may carry `modo:` in the frontmatter of `_semente/claude.md`. If it differs from her answer, ask once which one to keep. The frontmatter is not part of her instructions: Step 1 leaves it out of the text she pastes and of `claude.md`.
 - Switching later: "quero usar pro meu negócio também", "quero a parte do negócio" → set `modo: os_dois`, run the skipped steps (Step 3, and Step 4 if it was left for later), then offer the strategy session and the content setup the way Step 8 does.
 
 ## Opening
