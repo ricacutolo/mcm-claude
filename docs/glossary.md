@@ -141,9 +141,13 @@ The two plugins are the same system in two languages. English (`mcm-os`) is the 
 | remetentes_assistente | assistant_senders |
 | ultima_coleta | last_pickup |
 | aguardando semente | waiting for seed |
+| modo: pessoal / negocio / os_dois | mode: personal / business / both |
+| pulada (status de etapa do `estado.md`) | skipped (step status in `state.md`) |
 | pendente / feito | pending / done |
 | `saude.md` block `## Configuração` · `configuracao_atualizada:` · lines Instalação · Configuração do conteúdo · Cursos · Estratégia do CEO · Assistente · pronta · esperando · ainda não · stages configurado / desenhando / gravando / no ar | `health.md` block `## Setup` · `setup_updated:` · Install · Content setup · Courses · CEO strategy · Assistant · done · waiting · not yet · set up / designing / recording / live |
 | hand-off to /sistema: "atualizar o bloco Configuração" | "refresh the Setup block" |
+| line `Modo: pessoal / negócio / os dois` in the Configuração block | line `Mode: personal / business / both` in the Setup block |
+| O modo (instalar) · Modo pessoal · § Modo (sistema) | The mode (install) · Personal mode · § Mode (system) |
 
 ## Brief and log words
 | PT | EN |
