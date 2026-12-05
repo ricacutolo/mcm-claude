@@ -23,6 +23,7 @@ is what runs, and this file is stale. Each skill row names both editions (PT · 
 | Voice | Writing in her voice | minha-voz · my-voice | 0.1.0 |
 | The assistant (inside CEO) | Her day: the morning brief (needs the assistant), her to-dos (Próximos · Esperando · Algum dia · Feito), capture routing, "e agora?", the daily triage, the weekly review, planning the week, an optional name, its own email address (her Gmail `+<name>`, picked up in the daily triage, from 0.27.0) and morning run; read-only on Calendar, Gmail and MCM; never sends, accepts, books, pays or deletes | assistente-instalar · assistant-install, assistente · assistant, morning-brief | brief 0.1.0; the assistant 0.25.0 |
 | Drive and brand | Numbered Drive folders and sorting; logo and brand kit | organizar-drive · organize-drive, brand-kit-designer | 0.1.7; brand kit 0.1.9 |
+| Her computer's files | Talks about what bothers her first, then numbered folders in the folder she connects (usually Documentos), sorts loose files, sets duplicates aside, finds any document; run by her assistente | organizar-computador · organize-computer | 0.34.0 |
 
 Planned, in order (see the office vision in Rica's workspace): the CEO layer grows (strategy cascade, reporting up, state of the business, cross-department plan, handoffs, scoreboard, decision log, quarterly review); Marketing (launch, sell before you build); the GHL machine (puts everything into MCM); Community.
 
@@ -48,6 +49,7 @@ Settings > General > Instructions for Claude   (pasted once, never changes)
         ├── atualizar ── reads Rica's shared Google Doc, her sim per item
         ├── brand-kit-designer ── MCM Brand Kit: original logos, feedback rounds, final kit + files; her sim to save
         ├── organizar-drive ── numbered folders in her Google Drive, then sorts loose files; her sim per plan
+        ├── organizar-computador ── talk first, then numbered folders in the folder of her files she connects; sorts, sets duplicates aside, finds documents; her sim per plan
         └── instalar ── first-run wizard; reads _semente/ if present, or brings it from her Drive (MCM - Deliverables/Semente) on her sim
 ```
 
@@ -66,6 +68,7 @@ All names are Portuguese; skills refer to them exactly as written here.
     cerebro-do-negocio-<area>.md  each other business, one per área (v0.3.1)
     escrita.md                  voice and writing     (Nuno: writing-rules.md)
     drive.md                    her Drive structure and sorting rules (written by organizar-drive)
+    computador.md               her computer's folder, what she wants, structure and sorting rules (written by organizar-computador)
     marca.md                    her brand: logo files, colors, fonts (written by brand-kit-designer)
   departamentos/
     index.md                    one line per department
@@ -94,6 +97,7 @@ All names are Portuguese; skills refer to them exactly as written here.
     saude.md                    health summary (numbers only, never content)
     log.md                      one line per skill run (the receipt for every skill)
     drive/                      organizar-drive's saved plans, created on first use
+    computador/                 organizar-computador's saved plans, created on first use
   _revisao/                     anything that would otherwise be deleted
   _semente/                     optional; Rica delivers it in her Drive (MCM - Deliverables/Semente, plain .md files,
                                 departamento-<slug>.md per department) and instalar copies it here on her sim; a zip still works
@@ -172,6 +176,7 @@ Drive folder recorded as `pasta_drive`. A stale `saude.md` (10+ days) means she 
 | conteudo-instalar · content-install | Rica's content-machine-onboarding | `configuracao.md`, `estilo-da-marca.md`, `modelos.md` (her own templates and MCM's) and `ghl.md` written without asking (newsletter details confirmed first), `.env` (empty key line only), `scripts/`, brief; copies MCM's shared templates into her Canva and rebrands them on her sim, places her logo; Canva optional from 0.20.0 (skip it and Claude designs from her look); templates quickest first (hers, one from Canva's library, one built together, MCM's five); the first post offered right away and the rest under "polish later"; no Canva Brand Kit step; MCM connection shipped with the plugin (`.mcp.json`); ships `guides.md` (PT) and `scripts/`; hands /sistema "atualizar o bloco Configuração" when a step finishes | `_sistema/log.md` |
 | atualizar · update | new | `sobre-mim/*`, brief sections, `ghl.md` § Palavras de comentário (the only place a word goes `no ar`, from 0.21.0), `pendentes.md`, `estado.md` → `notas_rica_lidas`; histórico via contexto; reads the Drive doc "MCM - Notas do Rica" (read-only); no `pasta_drive` → finds the folder through that doc and records it on her sim; each Para fazer item offered to start now or, with the assistente, to add to `afazeres.md` (0.26.0) | `_sistema/log.md` |
 | organizar-drive · organize-drive | new (pattern: Nuno tidy-downloads) | folders and moves in her Google Drive (top level only, her sim per plan, never deletes); `sobre-mim/drive.md`; `_sistema/drive/` plans. Base: 01 Documentos da Empresa · 02 Clientes · 03 Vendas e Marketing · 04 Brand · 05 Processos (SOPs) · 06 Financeiro e Impostos · 07 Referências · 08+ uncovered departments | `_sistema/log.md` |
+| organizar-computador · organize-computer | new (pattern: organizar-drive) | folders and moves in the folder of her files she connects (top level only, never her system folder, apps, Library or photo libraries; her sim per plan; never deletes; duplicates to `z - duplicados`); `sobre-mim/computador.md`; `_sistema/computador/` plans; finding is read-only | `_sistema/log.md` |
 | brand-kit-designer | new ("MCM Brand Kit Designer") | from scratch or from her own logo and colors (never redesigned); `entregas/marca/` (round pages, logos, brand page, PNG pack), `04. Brand` in her Drive (Logos/ + brand page, versioned names), `sobre-mim/marca.md`; all on her sim. Logos drawn as original SVG by Claude, PNGs rendered by her Claude; no Illustrator, no Design canvas | `_sistema/log.md` |
 | novo-cliente · new-client | new (MCM Client Book; reference: Rica's /new-client + client-brain) | `departamentos/clientes/<slug>/ficha.md`, `departamentos/clientes/index.md`, the client's Drive folder in `02. Clientes/`; first client ever: offers to adopt a clients department she already made (renamed to `clientes`, histórico kept; clients listed in it become one sheet each on her sim), else the Clientes department via the novo-departamento flow; seeds from the conversation when created mid-chat, or from a file about the client found elsewhere in `departamentos/clientes/` (old file to `_revisao/` on her sim); a histórico she already has about the client (`contexto/*.md`) is linked as the client's histórico, never duplicated | `_sistema/log.md` |
 | abrir-cliente · open-client | new (MCM Client Book; mirror of abrir-projeto) | nothing but the receipt; a client found outside the sheets is offered to /novo-cliente | `_sistema/log.md` |

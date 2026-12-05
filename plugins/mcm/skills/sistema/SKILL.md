@@ -64,7 +64,7 @@ If `_sistema/estado.md` says `instalacao: incompleta` **and this conversation is
 
 ```
 claude.md                     backup of her Instructions for Claude
-sobre-mim/                    sobre-mim.md · cerebro-do-negocio.md (main business) · cerebro-do-negocio-<area>.md (each other business) · escrita.md · drive.md (once her Drive is organized) · marca.md (once her brand kit exists)
+sobre-mim/                    sobre-mim.md · cerebro-do-negocio.md (main business) · cerebro-do-negocio-<area>.md (each other business) · escrita.md · drive.md (once her Drive is organized) · computador.md (once her computer's files are organized) · marca.md (once her brand kit exists)
 departamentos/                index.md · <slug>/brief.md · pesquisa/ · entregas/<tipo>/
   clientes/                   the Clientes department: brief.md (how she serves) · index.md · <slug>/ficha.md (one per client) · reacoes.md (what clients say about her service)
   ceo/                        the CEO department: brief.md · estrategia.md (main business) · estrategia-<area>.md (each other business) · relatorios.md (what the departments report up) · pesquisa/ · assistente/ (the assistente's desk: brief.md · afazeres.md · em-mente.md · entrada/ · wiki/ · feitos/ · configuracao.md · hoje.md)
@@ -89,6 +89,7 @@ _revisao/                     anything that would otherwise be deleted
 | a client's `ficha.md` | /novo-cliente creates it; afterwards /guardar-no-cliente, /resumo-da-reuniao and this skill's write-back |
 | `departamentos/clientes/reacoes.md` | /resumo-da-reuniao only, on her sim; append or extend lines, never rewrite |
 | `sobre-mim/drive.md` | /organizar-drive only, on her sim |
+| `sobre-mim/computador.md` | /organizar-computador only, on her sim |
 | `sobre-mim/marca.md` | /brand-kit-designer only, on her sim |
 | `departamentos/ceo/estrategia.md` (and `estrategia-<area>.md`) | /estrategia-do-negocio only, on her sim |
 | `departamentos/ceo/relatorios.md` | departments add lines under Abertos (today: /conteudo-revisao and /curso-revisao, on her sim); only /estrategia-do-negocio moves them to Resolvidos |
@@ -118,6 +119,7 @@ It routes:
 - "Configura minha assistente" → **/assistente-instalar**.
 - "Atualizar", "tem novidade do Rica" → **/atualizar**.
 - "Organiza meu Drive", "onde guardo isso no Drive" → **/organizar-drive**.
+- "Organiza meu computador", "arruma minha Mesa", "acha o documento…", "onde está o arquivo…" → **/organizar-computador**. "Organiza meus arquivos" without saying where: ask once, computador ou Drive, recommending the computer with `modo: pessoal` and the Drive otherwise.
 - "Faz minha marca", "cria meu logo" → **/brand-kit-designer**.
 
 Never make her name a skill. Plain words are enough.

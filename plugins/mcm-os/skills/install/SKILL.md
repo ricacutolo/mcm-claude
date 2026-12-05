@@ -218,10 +218,7 @@ Then the rest: "set up my assistant", "organize my Drive", "new project", "remem
 7. If `_seed/` exists: "Can I move the `_seed/` folder to `_review/`? It's not needed anymore." Move on **yes**; never delete.
 8. Close: "All done. Your system is up and running. From here on, just talk to me with the folder connected — I know where everything goes and I'll keep saving what matters."
 
-**Personal mode:** 1 runs only if she did Step 4. 2 and 3 are replaced by:
-- Offer the assistant setup: "Want to set up your assistant now? She keeps your to-do list, sorts your email and gives you a one-minute summary of your day every morning. You can also do it later by saying **set up my assistant**." Run /assistant-install only on **yes**; when it ends, come back here.
-- With the Drive connected, offer to organize it: "Want me to put your Google Drive in order? I show you the plan first and move nothing without your yes. Or later: **organize my Drive**." Run /organize-drive only on **yes**.
-6 does not apply (there's no Content brief).
+**Personal mode:** 1 runs only if she did Step 4. 2 and 3 are replaced by one offer, the assistant setup: "Want to set up your assistant now? She keeps your to-do list, sorts your email, gives you a one-minute summary of your day every morning, and puts your files in order and finds them for you. You can also do it later by saying **set up my assistant**." Run /assistant-install only on **yes**; when it ends, come back here. 6 does not apply (there's no Content brief).
 
 ## Receipt
 
