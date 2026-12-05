@@ -112,6 +112,8 @@ Either way, nothing breaks.
 
 Mark `assistente: pronta` in `estado.md` and `configuracao.md` complete, hand /sistema "atualizar o bloco Configuração", then run /morning-brief now. Close with one line: "Esse é o seu dia. Amanhã ele está aqui quando você disser bom dia (ou pronto antes, se você escolheu isso)."
 
+With `modo: pessoal` in `estado.md`, then offer her assistente's first job: "Quer que eu comece pelos seus arquivos? Primeiro a gente conversa sobre o que te incomoda e o que você precisa achar, depois eu te mostro um plano; nada muda de lugar sem o seu sim. (**sim** / **depois**)" Run /organizar-computador only on **sim**; **depois** → "Quando quiser, é só dizer **organiza meus arquivos**."
+
 ## The assistente's brief
 
 ```
@@ -121,7 +123,7 @@ nome: <nome_assistente, or empty>
 criado: YYYY-MM-DD
 
 ## O que eu faço
-Seu dia: o resumo da manhã, o planejamento, sua agenda, quem está esperando você, seus afazeres e cobranças, as notas do Rica. Todo o resto vai pro departamento que cuida disso.
+Seu dia: o resumo da manhã, o planejamento, sua agenda, quem está esperando você, seus afazeres e cobranças, as notas do Rica. Seus arquivos: achar um documento, manter o seu computador e o seu Drive em ordem. Todo o resto vai pro departamento que cuida disso.
 
 ## Rotinas dela
 - Começa a trabalhar por volta de <inicio_trabalho>

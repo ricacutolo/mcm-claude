@@ -218,10 +218,7 @@ Then the rest: "configura minha assistente", "organiza meu Drive", "novo projeto
 7. If `_semente/` exists: "Posso mover a pasta `_semente/` para `_revisao/`? Ela não é mais necessária." Move on **sim**; never delete.
 8. Close: "Pronto. Seu sistema está funcionando. Daqui pra frente é só conversar com a pasta conectada — eu sei onde cada coisa fica e vou guardando o que importa."
 
-**Modo pessoal:** 1 runs only if she did Step 4. 2 and 3 are replaced by:
-- Offer the assistente setup: "Quer configurar a sua assistente agora? Ela cuida da sua lista de coisas a fazer, organiza seus e-mails e te dá um resumo do dia em um minuto, toda manhã. Você também pode fazer depois, é só dizer **configura minha assistente**." Run /assistente-instalar only on **sim**; when it ends, come back here.
-- With the Drive connected, offer to organize it: "Quer que eu coloque o seu Google Drive em ordem? Eu te mostro o plano antes e não mexo em nada sem o seu sim. Ou depois: **organiza meu Drive**." Run /organizar-drive only on **sim**.
-6 does not apply (there's no Conteúdo brief).
+**Modo pessoal:** 1 runs only if she did Step 4. 2 and 3 are replaced by one offer, the assistente setup: "Quer configurar a sua assistente agora? Ela cuida da sua lista de coisas a fazer, organiza seus e-mails, te dá um resumo do dia em um minuto toda manhã, e coloca seus arquivos em ordem e acha eles pra você. Você também pode fazer depois, é só dizer **configura minha assistente**." Run /assistente-instalar only on **sim**; when it ends, come back here. 6 does not apply (there's no Conteúdo brief).
 
 ## Receipt
 

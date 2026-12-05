@@ -80,9 +80,10 @@ Nothing else is added. No inbox folder, no "Misc".
 
 ### Step 2 — Setup: propose the structure
 
-1. List the top level of her Drive (folders and files, titles only).
-2. Build the proposal from the base structure plus 08+ from `departments/index.md`. If a base folder already exists under another name ("Contracts", "Invoices"), propose renaming that folder into the base name and number instead of creating a second one; show it as a rename. Never merge two existing folders.
-3. Show it as a tree, one line of "what goes here" per folder, then: "Can I create this structure in your Drive? (**yes** / **adjust**)". On **adjust**, take her changes (a name, a number, an extra department folder) and show it again. Keep the numbering continuous.
+1. Ask once, with the recommendation: "Do you already have a structure in mind for your Drive? If not, I recommend the numbered business structure: it keeps things simple to find and to share with clients. (**use yours** / **I have one in mind**)" **I have one in mind** → take her folders as the base, keep the numbering, the colors and the archives, and add the base folders she has nothing for only if she wants them.
+2. List the top level of her Drive (folders and files, titles only).
+3. Build the proposal from the base structure (or hers) plus 08+ from `departments/index.md`. If a base folder already exists under another name ("Contracts", "Invoices"), propose renaming that folder into the base name and number instead of creating a second one; show it as a rename. Never merge two existing folders.
+4. Show it as a tree, one line of "what goes here" per folder, then: "Can I create this structure in your Drive? (**yes** / **adjust**)". On **adjust**, take her changes (a name, a number, an extra department folder) and show it again. Keep the numbering continuous.
 
 ### Step 3 — Setup: create, then write drive.md
 

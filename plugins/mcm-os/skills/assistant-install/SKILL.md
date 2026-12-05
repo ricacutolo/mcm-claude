@@ -112,6 +112,8 @@ Either way, nothing breaks.
 
 Mark `assistant: set up` in `state.md` and `setup.md` complete, hand /system "refresh the Setup block", then run /morning-brief now. Close with one line: "That's your day. Tomorrow it's here when you say good morning (or ready before, if you chose that)."
 
+With `mode: personal` in `state.md`, then offer her assistant's first job: "Want me to start on your files? We talk first about what bothers you and what you need to find, then I show you a plan; nothing moves without your yes. (**yes** / **later**)" Run /organize-computer only on **yes**; **later** → "Any time, just say **organize my files**."
+
 ## The assistant's brief
 
 ```
@@ -121,7 +123,7 @@ name: <assistant_name, or empty>
 created: YYYY-MM-DD
 
 ## What I do
-Your day: the morning brief, planning, your calendar, who's waiting on you, your to-dos and follow-ups, Rica's notes. Everything else goes to the department that owns it.
+Your day: the morning brief, planning, your calendar, who's waiting on you, your to-dos and follow-ups, Rica's notes. Your files: finding a document, keeping your computer and your Drive in order. Everything else goes to the department that owns it.
 
 ## Her routines
 - Starts work around <work_starts>

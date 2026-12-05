@@ -64,7 +64,7 @@ If `_system/state.md` says `install: incomplete` **and this conversation is not 
 
 ```
 claude.md                     backup of her Instructions for Claude
-about-me/                     about-me.md · business-brain.md (main business) · business-brain-<area>.md (each other business) · writing.md · drive.md (once her Drive is organized) · brand.md (once her brand kit exists)
+about-me/                     about-me.md · business-brain.md (main business) · business-brain-<area>.md (each other business) · writing.md · drive.md (once her Drive is organized) · computer.md (once her computer's files are organized) · brand.md (once her brand kit exists)
 departments/                  index.md · <slug>/brief.md · research/ · deliverables/<type>/
   clients/                    the Clients department: brief.md (how she serves) · index.md · <slug>/sheet.md (one per client) · reactions.md (what clients say about her service)
   ceo/                        the CEO department: brief.md · strategy.md (main business) · strategy-<area>.md (each other business) · reports.md (what the departments report up) · research/ · assistant/ (the assistant's desk: brief.md · todo.md · hot.md · raw/ · wiki/ · done/ · setup.md · today.md)
@@ -89,6 +89,7 @@ _review/                      anything that would otherwise be deleted
 | a client's `sheet.md` | /new-client creates it; afterwards /save-to-client, /save-meeting and this skill's write-back |
 | `departments/clients/reactions.md` | /save-meeting only, on her yes; append or extend lines, never rewrite |
 | `about-me/drive.md` | /organize-drive only, on her yes |
+| `about-me/computer.md` | /organize-computer only, on her yes |
 | `about-me/brand.md` | /brand-kit-designer only, on her yes |
 | `departments/ceo/strategy.md` (and `strategy-<area>.md`) | /business-strategy only, on her yes |
 | `departments/ceo/reports.md` | departments add lines under Open (today: /content-review and /course-review, on her yes); only /business-strategy moves them to Settled |
@@ -118,6 +119,7 @@ It routes:
 - "Set up my assistant" → **/assistant-install**.
 - "Update", "any news from Rica" → **/update**.
 - "Organize my Drive", "where do I save this in Drive" → **/organize-drive**.
+- "Organize my computer", "clean up my Desktop", "find the document…", "where is the file…" → **/organize-computer**. "Organize my files" without saying where: ask once, computer or Drive, recommending the computer with `mode: personal` and the Drive otherwise.
 - "Make my brand", "create my logo" → **/brand-kit-designer**.
 
 Never make her name a skill. Plain words are enough.

@@ -80,9 +80,10 @@ Nothing else is added. No inbox folder, no "Diversos".
 
 ### Step 2 — Setup: propose the structure
 
-1. List the top level of her Drive (folders and files, titles only).
-2. Build the proposal from the base structure plus 08+ from `departamentos/index.md`. If a base folder already exists under another name ("Contratos", "Notas fiscais"), propose renaming that folder into the base name and number instead of creating a second one; show it as a rename. Never merge two existing folders.
-3. Show it as a tree, one line of "what goes here" per folder, then: "Posso criar essa estrutura no seu Drive? (**sim** / **ajustar**)". On **ajustar**, take her changes (a name, a number, an extra department folder) and show it again. Keep the numbering continuous.
+1. Ask once, with the recommendation: "Você já tem alguma estrutura em mente para o seu Drive? Se não, eu recomendo a estrutura numerada de negócio: fica simples de achar e de compartilhar com clientes. (**usa a sua** / **tenho uma em mente**)" **tenho uma em mente** → take her folders as the base, keep the numbering, the colors and the archives, and add the base folders she has nothing for only if she wants them.
+2. List the top level of her Drive (folders and files, titles only).
+3. Build the proposal from the base structure (or hers) plus 08+ from `departamentos/index.md`. If a base folder already exists under another name ("Contratos", "Notas fiscais"), propose renaming that folder into the base name and number instead of creating a second one; show it as a rename. Never merge two existing folders.
+4. Show it as a tree, one line of "what goes here" per folder, then: "Posso criar essa estrutura no seu Drive? (**sim** / **ajustar**)". On **ajustar**, take her changes (a name, a number, an extra department folder) and show it again. Keep the numbering continuous.
 
 ### Step 3 — Setup: create, then write drive.md
 
