@@ -205,6 +205,13 @@ An **área** groups departments (and projects) by the part of her life they belo
 - **Every new department or project is asked its área, always**, even the first one: /novo-departamento and /novo-projeto ask. A department always has one. A project may answer **nenhuma** (`area: nenhuma`): it is listed under `## Sem área`, after Pessoal, and reads the main business file.
 - **Business file:** the main business is `sobre-mim/cerebro-do-negocio.md`. Each other business área has `sobre-mim/cerebro-do-negocio-<area-slug>.md`, same headings. Any skill that reads "the business file" uses the file of the área in play (the department or project she is working in); with none in play, or for Pessoal, the main file. When a new business área appears with no file, propose creating it (hard): the headings of `cerebro-do-negocio.md`, filled with what she said.
 
+## Modo
+
+`modo:` in `_sistema/estado.md` says what she set the system up for: `pessoal`, `negocio` or `os_dois`. No line means `negocio` (installs from before 0.33.0).
+
+- **pessoal:** never offer a business machine on your own: the content setup, the strategy session, courses, MCM. If she asks for one, run it, then offer once: "Quer que eu configure o sistema pro seu negócio também?" On sim, hand /instalar "quero usar pro meu negócio também".
+- With no business file, a skill that reads "the business file" works from `sobre-mim/sobre-mim.md` and leaves business examples out. It never asks her to fill in a business file.
+
 ## Upkeep — every 7 days, on use
 
 **After an update** (the version changed in this conversation): at the first natural pause, don't offer. Say once "Seu sistema acabou de ser atualizado para a versão <x>. Vou fazer uma arrumação rápida agora — uns 2 minutos." and run the steps below. Every change inside them still waits for her **sim**, as always. If she says **depois** or PARAR, stop; the tidy-up is then offered the normal way next time.
@@ -252,6 +259,7 @@ versao_plugin: <from estado.md>
 ## Configuração
 configuracao_atualizada: YYYY-MM-DD
 - Instalação: pronta | etapa <X> de 9 · esperando: <step names>
+- Modo: pessoal | negócio | os dois
 - Configuração do conteúdo: pronta | <done> de 20 · esperando: <step names>
 - Cursos: programa 1: <stage words> · programa 2: …
 - Estratégia do CEO: definida (<its atualizado date>) | ainda não

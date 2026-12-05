@@ -7,6 +7,7 @@ last_upkeep: ~~date
 drive_mirror: ~~yes_or_no
 drive_folder: ~~drive_folder_name
 meetings: ~~meet_zoom_or_other
+mode: ~~personal_business_or_both
 ---
 
 # System state

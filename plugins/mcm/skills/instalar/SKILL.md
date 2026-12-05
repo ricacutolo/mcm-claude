@@ -38,6 +38,22 @@ Every time this skill fires:
 
 > "One step per sitting is fine. Every step ends with: continuar ou pausar."
 
+## O modo
+
+The first time only, before the Opening, ask one question:
+
+> "Antes de começar: pra que você quer usar o sistema agora?
+> 1. **Organizar a minha vida** — arquivos, finanças, agenda, ideias
+> 2. **Trabalhar no meu negócio** — clientes, conteúdo, estratégia
+> 3. **Os dois**"
+
+Recommend nothing; it's her call. Owning a business doesn't make it **negócio**: it's what she wants the system for now. Keep the answer in the conversation and write it as `modo: pessoal | negocio | os_dois` in `estado.md` as soon as Step 0 creates it.
+
+- **negocio** and **os_dois** → the install runs as written.
+- **pessoal** → the install runs in personal mode: each step below says what changes under **Modo pessoal**. Business-only steps are marked `pulada` in `estado.md`.
+- The seed may carry `modo:` in the frontmatter of `_semente/claude.md`. If it differs from her answer, ask once which one to keep.
+- Switching later: "quero usar pro meu negócio também", "quero a parte do negócio" → set `modo: os_dois`, run the skipped steps (Step 3, and Step 4 if it was left for later), then offer the strategy session and the content setup the way Step 8 does.
+
 ## Opening
 
 The first time only (never on a resumed run, never on a later run), before the first step, open with this. Adapt the examples to her business when the system already knows it; keep the shape: what it is for her, what she'll be able to do, what it connects to, and that she can stop any time.
@@ -50,11 +66,22 @@ The first time only (never on a resumed run, never on a later run), before the f
 > - Ligar as máquinas quando quiser: conteúdo, cursos, a sua marca
 > Ele se conecta ao seu Google Drive, Gmail e Agenda, e ao MCM se você usa. Você pode parar em qualquer passo e continuar depois."
 
+**Modo pessoal** opens with this instead:
+
+> "Aqui é onde o seu escritório pessoal é montado: um Claude que conhece você, guarda cada conversa e acha qualquer coisa de novo.
+> Quando estiver pronto, você vai poder:
+> - Achar qualquer arquivo na hora, com tudo organizado
+> - Ter suas finanças em ordem: gastos, contas e o que vence
+> - Saber o que tem na sua agenda hoje sem abrir nada
+> - Jogar qualquer ideia ou lembrete e saber que está guardado
+> - Cuidar de cada projeto (uma reforma, uma viagem) com o próximo passo sempre à vista
+> Ele se conecta ao seu Google Drive, Gmail e Agenda. Nada se perde, e você pode parar em qualquer passo e continuar depois."
+
 ## Resuming
 
 - `estado.md` missing → first run, Step 0.
 - Steps marked `aguardando semente` and no `_semente/` in her folder → look for the seed in her Drive (**Bringing the seed from the Drive**, below). Not there yet → "Sua instalação está esperando os arquivos que o Rica vai preparar. Assim que ele colocar no seu Drive, é só dizer **continuar a instalação**." Stop. Once `_semente/` exists, resume at the first step that is not `completa`, skipping completed ones (Step 5 included).
-- `instalacao: completa` → "Sua instalação já está completa." Point her to "abre o Conteúdo" and stop — unless she (or another part of the system, with her sim) asked to **refazer etapa X** (go to that bullet below), or there are lines under **Para depois** in `estado.md` (go to **Answers she leaves for later**).
+- `instalacao: completa` → "Sua instalação já está completa." Point her to "abre o Conteúdo" ("o que tem pra hoje" in personal mode) and stop — unless she (or another part of the system, with her sim) asked to **refazer etapa X** (go to that bullet below), or there are lines under **Para depois** in `estado.md` (go to **Answers she leaves for later**).
 - Otherwise: "Da última vez paramos na etapa **X — <nome>**. Seguimos na etapa **Y**? (**sim** / **mostrar progresso**)"
 - "refazer etapa X" → confirm it overwrites that step's files, copy each of them to `_revisao/YYYY-MM-DD-<arquivo>` first, then run it.
 
@@ -109,6 +136,8 @@ The text that goes in her Settings. It carries her working preferences **and** t
 5. Write the same text to `claude.md` in her folder as a backup.
 6. Test: "Abra uma conversa nova, adicione a mesma pasta e pergunte: **como eu gosto de trabalhar?** Ele deve responder com o que está nas suas instruções. Depois volte para esta conversa e diga **continuar**." If the answer is generic, have her check the text saved. (The test conversation may mention the unfinished install; that is expected.)
 
+**Modo pessoal:** the fifth question becomes "as três coisas que mais importam pra você na sua vida", and the business sentence of "Quem eu sou" is left out.
+
 ## Between Step 1 and Step 2 — no seed yet
 
 If `_semente/` does not exist when Step 1 ends, ask once:
@@ -117,6 +146,8 @@ If `_semente/` does not exist when Step 1 ends, ask once:
 
 - **sim** → run Step 5 now. Then mark Steps 2, 3 and 4 `aguardando semente` in `estado.md`, set `etapa_atual: 2`, and close: "Pronto por hoje. Quando o Rica colocar seus arquivos no seu Drive, é só dizer **continuar a instalação**."
 - **não** → continue to Step 2 in no-seed mode.
+
+**Modo pessoal:** the question names only "quem você é e sua escrita", and Step 3 is not marked `aguardando semente` (it stays `pulada`).
 
 ## Step 2 — Quem você é (5-10 min)
 
@@ -128,12 +159,14 @@ If `_semente/` does not exist when Step 1 ends, ask once:
 - Seed `_semente/cerebro-do-negocio.md` (older seeds: `_semente/negocio.md`): show it section by section, confirm. Ask only the `[PERGUNTAR]` items, then remove the markers. Write `sobre-mim/cerebro-do-negocio.md`.
 - No seed: fill `modelos/cerebro-do-negocio.md`, one question at a time. Ten questions at most; "não sei" is a fine answer — write "a definir". Sections marked "preenchido na sessão de estratégia" aren't asked here: write "a definir" (the strategy session fills them).
 - **Áreas.** Then ask once: "Você usa o Claude só para esse negócio, ou também para a vida pessoal, ou para outro negócio?" Name the main business área after the business. Each other business: its own `sobre-mim/cerebro-do-negocio-<area>.md` (seed file `cerebro-do-negocio-<area>.md` when present, same flow; otherwise a few questions, "a definir" is fine). Pessoal needs no file. One line to her: "Área é como você separa a sua vida: o pessoal de um lado, cada negócio do outro."
+- **Modo pessoal:** skip this step. Mark it `pulada` in `estado.md`, write no business file, and say nothing about it. Her only área is Pessoal.
 
 ## Step 4 — Sua escrita (5-15 min)
 
 - Seed `_semente/escrita.md`: if its examples have no real text of hers (empty, or only `[PERGUNTAR]`), first ask for three to five things she wrote that sound like her (posts, a message, a text she likes), analyse them, and fill the examples and the `[PERGUNTAR]` voice lines from them. Then show the voice summary and one example, confirm, write `sobre-mim/escrita.md`.
 - She'd rather bring her samples later (she wants to pick better ones, or they aren't at hand): leave the examples and every voice line that depends on them `[PERGUNTAR]`, add one **Para depois** line (`sobre-mim/escrita.md · três a cinco textos dela`), write the file and go on. Don't ask the voice lines one by one without samples.
 - No seed: ask for three to five things she wrote that sound like her (posts, a message, a text she likes), then up to five questions (tom, palavras que usa, palavras que nunca usa, emoji e hashtags, diferença entre Instagram e LinkedIn). Analyse the samples, fill `modelos/escrita.md`, show, confirm, write.
+- **Modo pessoal:** offer it, don't push it: "Eu também posso aprender como você escreve, pra que as mensagens e e-mails que eu rascunho soem como você. Quer fazer isso agora, ou depois?" Depois → the **Para depois** line above, and go on. No question about Instagram and LinkedIn.
 
 ## Step 5 — Conexões (10-15 min)
 
@@ -149,10 +182,13 @@ If a connector's permission screen looks different from what you describe, ask h
 5. **Health copy.** Ask the Drive question exactly as the sistema skill words it (numbers only, a copy for Rica). Record `espelho_drive`. The copy goes to `pasta_drive`.
 6. **Reuniões.** "Onde você faz reuniões com clientes? (**Google Meet** / **Zoom** / **outro**)" Record `reunioes: meet | zoom | outro`. Meet with the Drive connected: look for a transcript in her **Google Meet** (or **Meet Recordings**) folder. Found → "Achei suas transcrições do Meet. Depois de uma reunião, é só dizer **guarda a reunião com…**". None → "Para eu ler suas reuniões, ligue **Transcrever a reunião** ao criar a reunião no Google Agenda." Zoom → check for the Zoom connection (Zoom tools present). Connected → "Depois de uma reunião, é só dizer **guarda a reunião com…**. Grave as suas reuniões na nuvem com a **Transcrição de áudio** ligada (configurações do Zoom, em **Gravação**): é isso que eu leio." Not connected → "Conecte o Zoom nas configurações do Claude, em **Conectores**, e ligue a **Transcrição de áudio** das gravações na nuvem no Zoom. Até lá, cola uma transcrição aqui que eu sigo." Outro → "Por enquanto eu leio o que você colar aqui."
 
+**Modo pessoal:** in 1, ask which inbox she uses every day, not for work. Skip 6: record `reunioes: outro` and say nothing.
+
 ## Step 6 — Departamentos (10-15 min)
 
 - Seed: for each `_semente/departamentos/<slug>/brief.md`, show the title, purpose, standards and next step, ask its `[PERGUNTAR]` items, confirm, fix, replace every `~~data` with today's date, check its `area:` (ask if missing), then write it to `departamentos/<slug>/brief.md`, add its index line under its área header, and hand /assunto the creation of `contexto/<slug>.md` (`tier: departamento`) with the first line "Departamento criado na instalação." Her **sim** covers both.
 - No seed: create the **Conteúdo** department only, the way conteudo-instalar's step 1 does (`../conteudo-instalar/SKILL.md`, **The Conteúdo department**: its area, the brief from the content machine, her sim; no interview), with "criado durante a instalação" in its Decisões and log lines. Say more can be created any time by saying "novo departamento".
+- **Modo pessoal, no seed departments:** create none. Say: "Quando quiser um lugar separado para uma parte da sua vida (suas finanças, a casa, uma viagem), é só dizer **novo departamento** ou **novo projeto**." Mark the step `completa`.
 - End with one line on the difference: "Departamento é o que você mantém sempre. Projeto é o que tem fim — para isso é só dizer **novo projeto**."
 
 ## Step 7 — Tour rápido (10 min)
@@ -164,6 +200,13 @@ Two short live demos, nothing more. For each: say what she can say, what it does
 
 Then list the rest in one short block, as things she can say: "o que eu posto agora", "configura o meu conteúdo", "novo projeto", "guarda no histórico", "guarda a reunião com…".
 
+**Modo pessoal:** two other demos:
+
+1. "o que tem na minha agenda hoje?" → answer from her Agenda, read-only.
+2. "vamos falar sobre <algo da vida dela que ela mencionou>" → /assunto (it asks her sim before creating anything).
+
+Then the rest: "configura minha assistente", "organiza meu Drive", "novo projeto", "lembra disso", "o que tem pra hoje".
+
 ## Step 8 — Primeiro teste de verdade (10 min)
 
 1. Ask her about the minha-voz sample from the tour: "Isso soa como você? De 0 a 10?" If under 7, ask what is off and offer to adjust `sobre-mim/escrita.md` (hard item: show the change, write on **sim**).
@@ -174,6 +217,11 @@ Then list the rest in one short block, as things she can say: "o que eu posto ag
 6. Only if she declined the content setup in 8.3, update the Conteúdo brief (soft sections): Estado atual gets today's date and "Configurado na instalação"; Próximo passo becomes the next real move she names, or "Definir a frequência de posts" if she has none. If she ran the content setup, leave the brief as the content setup left it.
 7. If `_semente/` exists: "Posso mover a pasta `_semente/` para `_revisao/`? Ela não é mais necessária." Move on **sim**; never delete.
 8. Close: "Pronto. Seu sistema está funcionando. Daqui pra frente é só conversar com a pasta conectada — eu sei onde cada coisa fica e vou guardando o que importa."
+
+**Modo pessoal:** 1 runs only if she did Step 4. 2 and 3 are replaced by:
+- Offer the assistente setup: "Quer configurar a sua assistente agora? Ela cuida da sua lista de coisas a fazer, organiza seus e-mails e te dá um resumo do dia em um minuto, toda manhã. Você também pode fazer depois, é só dizer **configura minha assistente**." Run /assistente-instalar only on **sim**; when it ends, come back here.
+- With the Drive connected, offer to organize it: "Quer que eu coloque o seu Google Drive em ordem? Eu te mostro o plano antes e não mexo em nada sem o seu sim. Ou depois: **organiza meu Drive**." Run /organizar-drive only on **sim**.
+6 does not apply (there's no Conteúdo brief).
 
 ## Receipt
 

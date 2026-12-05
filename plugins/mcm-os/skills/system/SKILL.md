@@ -205,6 +205,13 @@ An **area** groups departments (and projects) by the part of her life they belon
 - **Every new department or project is asked its area, always**, even the first one: /new-department and /new-project ask. A department always has one. A project may answer **none** (`area: none`): it is listed under `## No area`, after Personal, and reads the main business file.
 - **Business file:** the main business is `about-me/business-brain.md`. Each other business area has `about-me/business-brain-<area-slug>.md`, same headings. Any skill that reads "the business file" uses the file of the area in play (the department or project she is working in); with none in play, or for Personal, the main file. When a new business area appears with no file, propose creating it (hard): the headings of `business-brain.md`, filled with what she said.
 
+## Mode
+
+`mode:` in `_system/state.md` says what she set the system up for: `personal`, `business` or `both`. No line means `business` (installs from before 0.33.0).
+
+- **personal:** never offer a business machine on your own: the content setup, the strategy session, courses, MCM. If she asks for one, run it, then offer once: "Want me to set the system up for your business too?" On yes, hand /install "use it for my business too".
+- With no business file, a skill that reads "the business file" works from `about-me/about-me.md` and leaves business examples out. It never asks her to fill in a business file.
+
 ## Upkeep — every 7 days, on use
 
 **After an update** (the version changed in this conversation): at the first natural pause, don't offer. Say once "Your system was just updated to version <x>. I'll do a quick tidy-up now — about 2 minutes." and run the steps below. Every change inside them still waits for her **yes**, as always. If she says **later** or STOP, stop; the tidy-up is then offered the normal way next time.
@@ -252,6 +259,7 @@ plugin_version: <from state.md>
 ## Setup
 setup_updated: YYYY-MM-DD
 - Install: done | step <X> of 9 · waiting: <step names>
+- Mode: personal | business | both
 - Content setup: done | <done> of 20 · waiting: <step names>
 - Courses: program 1: <stage words> · program 2: …
 - CEO strategy: set (<its updated date>) | not yet

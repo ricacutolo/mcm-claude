@@ -38,6 +38,22 @@ Every time this skill fires:
 
 > "One step per sitting is fine. Every step ends with: continue or pause."
 
+## The mode
+
+The first time only, before the Opening, ask one question:
+
+> "Before we start: what do you want to use the system for right now?
+> 1. **Organize my life** — files, finances, calendar, ideas
+> 2. **Work on my business** — clients, content, strategy
+> 3. **Both**"
+
+Recommend nothing; it's her call. Owning a business doesn't make it **business**: it's what she wants the system for now. Keep the answer in the conversation and write it as `mode: personal | business | both` in `state.md` as soon as Step 0 creates it.
+
+- **business** and **both** → the install runs as written.
+- **personal** → the install runs in personal mode: each step below says what changes under **Personal mode**. Business-only steps are marked `skipped` in `state.md`.
+- The seed may carry `mode:` in the frontmatter of `_seed/claude.md`. If it differs from her answer, ask once which one to keep.
+- Switching later: "use it for my business too", "I want the business part" → set `mode: both`, run the skipped steps (Step 3, and Step 4 if it was left for later), then offer the strategy session and the content setup the way Step 8 does.
+
 ## Opening
 
 The first time only (never on a resumed run, never on a later run), before the first step, open with this. Adapt the examples to her business when the system already knows it; keep the shape: what it is for her, what she'll be able to do, what it connects to, and that she can stop any time.
@@ -50,11 +66,22 @@ The first time only (never on a resumed run, never on a later run), before the f
 > - Bring in the machines when you want them: content, courses, your brand
 > It connects to your Google Drive, Gmail and Calendar, and to MCM if you use it. You can stop at any step and pick up later."
 
+**Personal mode** opens with this instead:
+
+> "This is where your personal office gets built: a Claude that knows you, keeps every conversation and finds anything again.
+> When it's ready, you'll be able to:
+> - Find any file right away, with everything organized
+> - Keep your finances in order: spending, bills and what's due
+> - Know what's on your calendar today without opening anything
+> - Drop in any idea or reminder and know it's saved
+> - Look after each project (a renovation, a trip) with the next step always in view
+> It connects to your Google Drive, Gmail and Calendar. Nothing gets lost, and you can stop at any step and pick up later."
+
 ## Resuming
 
 - `state.md` missing → first run, Step 0.
 - Steps marked `waiting for seed` and no `_seed/` in her folder → look for the seed in her Drive (**Bringing the seed from the Drive**, below). Not there yet → "Your install is waiting on the files Rica is preparing. As soon as he puts them in your Drive, just say **continue the install**." Stop. Once `_seed/` exists, resume at the first step that is not `complete`, skipping completed ones (Step 5 included).
-- `install: complete` → "Your install is already complete." Point her to "open Content" and stop — unless she (or another part of the system, with her yes) asked to **redo step X** (go to that bullet below), or there are lines under **Later** in `state.md` (go to **Answers she leaves for later**).
+- `install: complete` → "Your install is already complete." Point her to "open Content" ("what's on today" in personal mode) and stop — unless she (or another part of the system, with her yes) asked to **redo step X** (go to that bullet below), or there are lines under **Later** in `state.md` (go to **Answers she leaves for later**).
 - Otherwise: "Last time we stopped at step **X — <name>**. Shall we go on with step **Y**? (**yes** / **show progress**)"
 - "redo step X" → confirm it overwrites that step's files, copy each of them to `_review/YYYY-MM-DD-<file>` first, then run it.
 
@@ -109,6 +136,8 @@ The text that goes in her Settings. It carries her working preferences **and** t
 5. Write the same text to `claude.md` in her folder as a backup.
 6. Test: "Open a new conversation, add the same folder and ask: **how do I like to work?** It should answer with what's in your instructions. Then come back to this conversation and say **continue**." If the answer is generic, have her check the text saved. (The test conversation may mention the unfinished install; that is expected.)
 
+**Personal mode:** the fifth question becomes "the three things that matter most to you in your life", and the business sentence of "Who I am" is left out.
+
 ## Between Step 1 and Step 2 — no seed yet
 
 If `_seed/` does not exist when Step 1 ends, ask once:
@@ -117,6 +146,8 @@ If `_seed/` does not exist when Step 1 ends, ask once:
 
 - **yes** → run Step 5 now. Then mark Steps 2, 3 and 4 `waiting for seed` in `state.md`, set `current_step: 2`, and close: "That's it for today. When Rica puts your files in your Drive, just say **continue the install**."
 - **no** → continue to Step 2 in no-seed mode.
+
+**Personal mode:** the question names only "who you are and your writing", and Step 3 is not marked `waiting for seed` (it stays `skipped`).
 
 ## Step 2 — Who you are (5-10 min)
 
@@ -128,12 +159,14 @@ If `_seed/` does not exist when Step 1 ends, ask once:
 - Seed `_seed/business-brain.md` (older seeds: `_seed/business.md`): show it section by section, confirm. Ask only the `[ASK]` items, then remove the markers. Write `about-me/business-brain.md`.
 - No seed: fill `templates/business-brain.md`, one question at a time. Ten questions at most; "I don't know" is a fine answer — write "to be decided". Sections marked "filled in the strategy session" aren't asked here: write "to be decided" (the strategy session fills them).
 - **Areas.** Then ask once: "Do you use Claude just for this business, or also for your personal life, or for another business?" Name the main business area after the business. Each other business: its own `about-me/business-brain-<area>.md` (seed file `business-brain-<area>.md` when present, same flow; otherwise a few questions, "to be decided" is fine). Personal needs no file. One line to her: "An area is how you separate your life: personal on one side, each business on the other."
+- **Personal mode:** skip this step. Mark it `skipped` in `state.md`, write no business file, and say nothing about it. Her only area is Personal.
 
 ## Step 4 — Your writing (5-15 min)
 
 - Seed `_seed/writing.md`: if its examples have no real text of hers (empty, or only `[ASK]`), first ask for three to five things she wrote that sound like her (posts, a message, a piece of writing she likes), analyse them, and fill the examples and the `[ASK]` voice lines from them. Then show the voice summary and one example, confirm, write `about-me/writing.md`.
 - She'd rather bring her samples later (she wants to pick better ones, or they aren't at hand): leave the examples and every voice line that depends on them `[ASK]`, add one **Later** line (`about-me/writing.md · three to five things she wrote`), write the file and go on. Don't ask the voice lines one by one without samples.
 - No seed: ask for three to five things she wrote that sound like her (posts, a message, a piece of writing she likes), then up to five questions (tone, words you use, words you never use, emoji and hashtags, the difference between Instagram and LinkedIn). Analyse the samples, fill `templates/writing.md`, show, confirm, write.
+- **Personal mode:** offer it, don't push it: "I can also learn how you write, so messages and emails I draft sound like you. Want to do that now, or later?" Later → the **Later** line above, and go on. No question about Instagram and LinkedIn.
 
 ## Step 5 — Connections (10-15 min)
 
@@ -149,10 +182,13 @@ If a connector's permission screen looks different from what you describe, ask h
 5. **Health copy.** Ask the Drive question exactly as the system skill words it (numbers only, a copy for Rica). Record `drive_mirror`. The copy goes to `drive_folder`.
 6. **Meetings.** "Where do you meet with clients? (**Google Meet** / **Zoom** / **other**)" Record `meetings: meet | zoom | other`. Meet with the Drive connected: look for a transcript in her **Google Meet** (or **Meet Recordings**) folder. Found → "I found your Meet transcripts. After a meeting, just say **save the meeting with…**". None → "For me to read your meetings, turn on **Transcribe the meeting** when you create the meeting in Google Calendar." Zoom → check for the Zoom connection (Zoom tools present). Connected → "After a meeting, just say **save the meeting with…**. Record your meetings to the cloud with **Audio transcript** on (Zoom settings, under **Recording**): that's what I read." Not connected → "Connect Zoom in Claude's settings, under **Connectors**, and turn on **Audio transcript** for cloud recordings in Zoom. Until then, paste a transcript here and I'll take it from there." Other → "For now I read what you paste here."
 
+**Personal mode:** in 1, ask which inbox she uses every day, not for work. Skip 6: record `meetings: other` and say nothing.
+
 ## Step 6 — Departments (10-15 min)
 
 - Seed: for each `_seed/departments/<slug>/brief.md`, show the title, purpose, standards and next step, ask its `[ASK]` items, confirm, fix, replace every `~~date` with today's date, check its `area:` (ask if missing), then write it to `departments/<slug>/brief.md`, add its index line under its area header, and hand /context-hot the creation of `context/<slug>.md` (`tier: department`) with the first line "Department created during the install." Her **yes** covers both.
 - No seed: create the **Content** department only, the way content-install's step 1 does (`../content-install/SKILL.md`, **The Content department**: its area, the brief from the content machine, her yes; no interview), with "created during the install" in its Decisions and log lines. Say more can be created any time by saying "new department".
+- **Personal mode, no seed departments:** create none. Say: "When you want a separate place for one part of your life (your finances, the house, a trip), just say **new department** or **new project**." Mark the step `complete`.
 - End with one line on the difference: "A department is something you keep up all the time. A project is something that has an end — for that, just say **new project**."
 
 ## Step 7 — Quick tour (10 min)
@@ -164,6 +200,13 @@ Two short live demos, nothing more. For each: say what she can say, what it does
 
 Then list the rest in one short block, as things she can say: "what should I post next", "set up my content", "new project", "save this to the history", "save the meeting with…".
 
+**Personal mode:** two other demos:
+
+1. "what's on my calendar today?" → answer from her Calendar, read-only.
+2. "let's talk about <something from her life she mentioned>" → /context-hot (it asks her yes before creating anything).
+
+Then the rest: "set up my assistant", "organize my Drive", "new project", "remember this", "what's on today".
+
 ## Step 8 — First real test (10 min)
 
 1. Ask her about the my-voice sample from the tour: "Does this sound like you? From 0 to 10?" If under 7, ask what is off and offer to adjust `about-me/writing.md` (hard item: show the change, write on **yes**).
@@ -174,6 +217,11 @@ Then list the rest in one short block, as things she can say: "what should I pos
 6. Only if she declined the content setup in 8.3, update the Content brief (soft sections): Current state gets today's date and "Set up during the install"; Next step becomes the next real move she names, or "Decide how often to post" if she has none. If she ran the content setup, leave the brief as the content setup left it.
 7. If `_seed/` exists: "Can I move the `_seed/` folder to `_review/`? It's not needed anymore." Move on **yes**; never delete.
 8. Close: "All done. Your system is up and running. From here on, just talk to me with the folder connected — I know where everything goes and I'll keep saving what matters."
+
+**Personal mode:** 1 runs only if she did Step 4. 2 and 3 are replaced by:
+- Offer the assistant setup: "Want to set up your assistant now? She keeps your to-do list, sorts your email and gives you a one-minute summary of your day every morning. You can also do it later by saying **set up my assistant**." Run /assistant-install only on **yes**; when it ends, come back here.
+- With the Drive connected, offer to organize it: "Want me to put your Google Drive in order? I show you the plan first and move nothing without your yes. Or later: **organize my Drive**." Run /organize-drive only on **yes**.
+6 does not apply (there's no Content brief).
 
 ## Receipt
 

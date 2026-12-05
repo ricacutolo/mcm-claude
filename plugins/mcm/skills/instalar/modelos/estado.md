@@ -7,6 +7,7 @@ ultima_manutencao: ~~data
 espelho_drive: ~~sim_ou_nao
 pasta_drive: ~~nome_da_pasta_no_drive
 reunioes: ~~meet_zoom_ou_outro
+modo: ~~pessoal_negocio_ou_os_dois
 ---
 
 # Estado do sistema
