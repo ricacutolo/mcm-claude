@@ -194,7 +194,7 @@ When both are on, the strategy picks how they relate, once:
 
 Each one she says yes to goes into `departments/content/house-rules.md` (created on the first one, titled `# House rules`, one line under it: "Rules from editing her posts. They win over the playbook's defaults."), under **Copy** or **Look**, numbered, with the date and the post it came from. Never one she didn't say yes to; one she turns down is marked `declined` in that post's Run notes and never offered again. Her house rules are read with this playbook at every copy and design step and win over its defaults when the two disagree. A candidate that reads as craft for anyone, not her taste, is marked `for the playbook` in the receipt, so MCM can bring it here.
 
-**MCM's, from editing real posts** (Rica, 2026-12-02 to 12-04; numbered as MCM keeps them, so 20-24 sit under Reels). Unproven until the numbers say otherwise; her own house rules win over these.
+**MCM's, from editing real posts** (Rica, 2026-12-02 to 12-08; numbered as MCM keeps them, so 20-24 sit under Reels). Unproven until the numbers say otherwise; her own house rules win over these.
 
 Copy:
 1. When a line pushes back on the one before, start it with "But": contrast gets its word.
@@ -217,6 +217,14 @@ Copy:
 28. Each pain slide carries 3-4 pains, not one. A thin slide feels empty.
 29. A quote on the cover gets one line of context saying who it's about ("Keeping every client in a spreadsheet?").
 30. The closing question ends on what they get, not only on what stops ("...and see it all in one place?").
+33. Every slide is as full as the strongest posts: 3-5 lines of pains, examples or solutions; never two thin lines.
+34. The line that turns a slide (the stakes, the payoff) goes in the accent color.
+35. The solution slide sells with concrete things her reader can do or ask, in her client's words.
+36. The last slide sells the solution; it never ends on the pain.
+37. Offer terms go in a short bullet list, with the condition line after it ("for life, as long as you stay"), not in prose.
+38. A pilot or limited offer says "apply" and "we're looking for N people", never scarcity hype.
+39. When the cover asks the question, the setup lines sit under it and end by repeating the question, so the next slide answers it directly.
+40. Two slides in a row never start the same way; rephrase the earlier one.
 
 Look:
 11. The lines of one title sit tight, with no paragraph gap between them.
@@ -225,6 +233,10 @@ Look:
 14. Mix the people across a carousel.
 15. When a full-bleed crop loses the subject, the photo goes in the top part of the slide, fading into the text below.
 31. Cover photos show someone in the middle of work (on a call, writing), not a posed smile; adults who look like her reader, in a setting her reader recognizes.
+32. Pain slides and fix slides look different (pain light, fix dark), so the turn reads at a glance.
+41. On a full-color closing slide, the ask sits on a white card, centered, and it is not the biggest thing on the slide.
+42. The last practical line (how it starts, link in bio) gets its own small white box.
+43. That last line sits clear of the lines above it, never tucked under them.
 
 Reels (MCM's reel 11, 2026-12-04):
 20. Captions sit centered on screen.
