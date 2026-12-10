@@ -194,7 +194,7 @@ When both are on, the strategy picks how they relate, once:
 
 Each one she says yes to goes into `departments/content/house-rules.md` (created on the first one, titled `# House rules`, one line under it: "Rules from editing her posts. They win over the playbook's defaults."), under **Copy** or **Look**, numbered, with the date and the post it came from. Never one she didn't say yes to; one she turns down is marked `declined` in that post's Run notes and never offered again. Her house rules are read with this playbook at every copy and design step and win over its defaults when the two disagree. A candidate that reads as craft for anyone, not her taste, is marked `for the playbook` in the receipt, so MCM can bring it here.
 
-**MCM's, from editing real posts** (Rica, 2026-12-02 to 12-08; numbered as MCM keeps them, so 20-24 sit under Reels). Unproven until the numbers say otherwise; her own house rules win over these.
+**MCM's, from editing real posts** (Rica, 2026-12-02 to 12-10; numbered as MCM keeps them, so 20-24 sit under Reels). Unproven until the numbers say otherwise; her own house rules win over these.
 
 Copy:
 1. When a line pushes back on the one before, start it with "But": contrast gets its word.
@@ -225,6 +225,10 @@ Copy:
 38. A pilot or limited offer says "apply" and "we're looking for N people", never scarcity hype.
 39. When the cover asks the question, the setup lines sit under it and end by repeating the question, so the next slide answers it directly.
 40. Two slides in a row never start the same way; rephrase the earlier one.
+45. Bullets sell the outcome: bold what they do, then what her reader's life looks like because of it. Never stop at the feature.
+46. Bold one or two strong phrases per paragraph, so a skimmer gets the argument from the bold alone.
+47. Punch phrases say what the reader already thinks: two short sentences, the first regular, the turn in bold.
+49. No marketing jargon in a hook, even when it's the reader's own word ("funnel"); name what they'd recognize.
 
 Look:
 11. The lines of one title sit tight, with no paragraph gap between them.
@@ -237,6 +241,9 @@ Look:
 41. On a full-color closing slide, the ask sits on a white card, centered, and it is not the biggest thing on the slide.
 42. The last practical line (how it starts, link in bio) gets its own small white box.
 43. That last line sits clear of the lines above it, never tucked under them.
+44. A list marker (bullet, dash, check) sits centered on the first line of its text at every screen size: set its position from the text's line height, never a fixed pixel offset.
+48. Headlines read as headlines at a glance: on web pages, section headlines about 2.5x the body size, bold.
+50. On the closing slide, the answer to the hook's question is the biggest line; the question above it is small, and the ask is smaller than the answer.
 
 Reels (MCM's reel 11, 2026-12-04):
 20. Captions sit centered on screen.
