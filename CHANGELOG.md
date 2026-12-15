@@ -2,6 +2,9 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.34.5 — 2026-12-15 [both]
+- **A stock photo is used once** (Rica, 2026-12-15). content-static (PT conteudo-estatico) § Stock photos: before showing options, list every stock ID already used in the posts (`post.md` and `photos/stock/`) and drop them; a license answer of `purchased` (licensed before) triggers that check again, said in one line. A cover photo from post 9 came back on post 26 before this.
+
 ## 0.34.4 — 2026-12-10 [both]
 - **The grid is decided at the design step** (Rica, 2026-12-10). MCM's plan carried dark or light, plain or photo on every slot, and each time posts moved (a missed slot, a swap) the alternation broke. Now content-static (PT conteudo-estatico), for a `look` slot, reads the last scheduled or published post in `calendar.md` (PT `calendario.md`) and takes the other variant, saying the pick in one line with the previews. The calendar's format cell records the variant (`Carousel (light, plain)`, PT `Carrossel (claro, sem foto)`). content-plan (PT conteudo-plano) never writes the variant for a `look` slot.
 - **House rules 44-50** in the playbook's § 15 (MCM's list): from the Peak State page (44-48, 2026-12-09) and post 17 (49: no marketing jargon in a hook, even the reader's own word; 50: on the closing slide the answer to the hook's question is the biggest line, the ask smaller).
