@@ -184,6 +184,7 @@ When none of her photos fit, Claude finds a real one in Adobe Stock's free colle
 
 **Finding one:**
 - Search with `asset_search`: `entityScope: StockAsset`, `filters: {pricing: free, contentType: Photo}`, and a plain description of the scene the post needs. Leave out the orientation filter (it often returns nothing); a landscape photo crops to 3:4.
+- **A stock photo is used once** (Rica, 2026-12-15: a cover photo came back two weeks later). Before showing any, list the IDs already used: every `Adobe Stock <ID>` in `posts/*/post.md` and every file in `posts/*/photos/stock/`. Drop those from the results. When licensing answers `purchased` (not `just_purchased`), it was licensed before: check that list again and say so in one line before using it.
 - Drop any result with `isGenTech: true` (Adobe's mark for made with AI), any narrower than 1080 px, and any that would read as her, her team, her customers or her place.
 - Look at the best ones (`asset_inline_preview` with each result's `renditionURL`), then show her 3 (`asset_preview_file`), one line each on why, one recommended. She picks one, or asks for others.
 - License only her pick: `asset_license_and_download_stock` with its ID and `size: 2400`. An answer that asks for confirmation or shows a price (`confirmationRequired`) means it isn't free: never confirm; skip it and offer the next one.
