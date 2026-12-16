@@ -1,0 +1,343 @@
+<title>MCM OS catalog</title>
+<meta name="claude:search" content="An internal catalog of the MCM OS plugin: every skill grouped by machine, with its English and Portuguese command, what it does, what the client says to start it and its key features. Opens with a map of how the system fits together, a search box, the client's folder, the connections it uses and the safety rules. A quick reference sheet, like a product spec card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Lato:wght@400;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Same tokens as the manual (manual/source.html), so both read as one product. For Rica: what exists, to remember it while talking to a client. */
+:root{
+  --bg:#FAF8F4; --paper:#FFFFFF; --ink:#0E2D36; --ink2:#4E6268; --line:#D9DEDB;
+  --accent:#E7963D; --soft:#E6EDF6; --cmd:#0E5E66; --cmd-bg:#E3EFEF; --deep:#0E2D36; --deep-fg:#FAF8F4;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Lato","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1E24; --paper:#11292F; --ink:#E8EEEC; --ink2:#A3B5B6; --line:#24414A;
+  --accent:#F0A552; --soft:#1B3447; --cmd:#9FD6D6; --cmd-bg:#173A41; --deep:#11292F; --deep-fg:#E8EEEC; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1E24; --paper:#11292F; --ink:#E8EEEC; --ink2:#A3B5B6; --line:#24414A;
+  --accent:#F0A552; --soft:#1B3447; --cmd:#9FD6D6; --cmd-bg:#173A41; --deep:#11292F; --deep-fg:#E8EEEC; color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.cmd{font-family:var(--mono);font-weight:600;font-size:13px;color:var(--cmd);background:var(--cmd-bg);border-radius:6px;padding:2px 7px;white-space:nowrap;display:inline-block}
+.cmd.pt{background:transparent;border:1px solid var(--line);color:var(--ink2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+header{background:var(--deep);color:var(--deep-fg);padding:36px 0 28px}
+header .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.04}
+header p{margin:10px 0 0;max-width:64ch;color:inherit;opacity:.85;font-size:17px}
+.ver{font-family:var(--mono);font-size:13px;border:1px solid rgba(250,248,244,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:26px}
+.stat{border-top:2px solid var(--accent);padding-top:8px}
+.stat b{display:block;font-family:var(--display);font-size:30px;line-height:1.1}
+.stat span{font-size:13.5px;opacity:.8}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>MCM OS, everything we built</h1>
+        <p>The quick reference for talking about the system: every skill by machine, what the client says to start it, and what it does. Not a manual for her; a memory aid for us.</p>
+      </div>
+      <span class="ver">0.34.6 · Dec 16, 2026</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>36</b><span>skills, in English (MCM OS) and Portuguese (MCM)</span></div>
+      <div class="stat"><b>6</b><span>machines</span></div>
+      <div class="stat"><b>15 · 12</b><span>post types · post formats</span></div>
+      <div class="stat"><b>6</b><span>platforms: Instagram, Facebook, LinkedIn, newsletter, Substack, podcast</span></div>
+      <div class="stat"><b>50</b><span>house rules in the content playbook</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;padding-block:10px;flex-wrap:wrap}
+.bar input{font:16px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:9px 16px;width:min(320px,100%);min-height:44px}
+.bar input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--ink2);font-size:14px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.links a:hover{background:var(--soft);color:var(--ink)}
+.links a:focus-visible{outline:2px solid var(--accent)}
+@media (max-width:900px){.bar{position:static}}
+</style>
+<div class="bar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Find a skill or a phrase…" aria-label="Find a skill or a phrase">
+    <nav class="links" aria-label="Sections">
+      <a href="#map">Map</a><a href="#system">The system</a><a href="#ceo">CEO</a><a href="#content">Content</a><a href="#course">Courses</a><a href="#clients">Client Book</a><a href="#files">Files, brand, voice</a><a href="#folder">Her folder</a><a href="#connections">Connections</a><a href="#rules">Rules</a><a href="#next">Next</a>
+    </nav>
+  </div>
+</div>
+
+<style>
+main{padding-block:32px 64px;display:flex;flex-direction:column;gap:56px}
+.sec{display:flex;flex-direction:column;gap:16px}
+.sec > h2{font-size:clamp(24px,3vw,30px)}
+.lede{margin:0;color:var(--ink2);max-width:70ch}
+figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+figure svg{display:block;width:100%;height:auto;color:var(--ink)}
+figcaption{color:var(--ink2);font-size:14px;margin-top:10px}
+.box{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+.box.k{stroke:currentColor}
+.box.a{stroke:var(--accent);stroke-width:2}
+.box.f{fill:var(--soft);stroke:none}
+.t{font:700 13px var(--display);fill:currentColor}
+.s{font:12px var(--body);fill:var(--ink2)}
+.m{font:600 11.5px var(--mono);fill:var(--cmd)}
+.ln{stroke:currentColor;stroke-width:1.3;fill:none;opacity:.7}
+.ln.a{stroke:var(--accent);opacity:1}
+</style>
+<main class="wrap">
+
+<section class="sec" id="map">
+  <h2>How it fits together</h2>
+  <p class="lede">One rule file runs every chat. The CEO sets the direction, the departments carry it out and report back up, and everything they learn lands in her files, not in Claude's memory.</p>
+  <figure>
+    <svg viewBox="0 0 960 560" role="img" aria-label="The MCM OS map: Instructions for Claude load the system rules; the CEO department with the business strategy and the assistant sits above the departments (Content, Courses, Client Book and her own); directions flow down, reports flow up; every machine reads and writes her files and uses outside services.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      <marker id="ara" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+      <!-- top: instructions -> system -->
+      <rect class="box f" x="20" y="16" width="250" height="56" rx="10"/>
+      <text class="t" x="36" y="40">Instructions for Claude</text>
+      <text class="s" x="36" y="58">pasted once in Settings</text>
+      <line class="ln" x1="270" y1="44" x2="320" y2="44" marker-end="url(#ar)"/>
+      <text class="s" x="276" y="36">loads</text>
+      <rect class="box k" x="324" y="16" width="616" height="56" rx="10"/>
+      <text class="t" x="340" y="40">system · rules for every chat</text>
+      <text class="s" x="340" y="58">routing · write-back · upkeep and health · browser fallback · reply style · white label</text>
+      <!-- CEO -->
+      <rect class="box a" x="20" y="104" width="920" height="96" rx="12"/>
+      <text class="t" x="36" y="128">CEO department</text>
+      <rect class="box" x="36" y="140" width="300" height="48" rx="8"/>
+      <text class="m" x="48" y="160">business-strategy</text>
+      <text class="s" x="48" y="178">research → conversation → strategy.md</text>
+      <rect class="box" x="352" y="140" width="300" height="48" rx="8"/>
+      <text class="m" x="364" y="160">assistant · morning-brief</text>
+      <text class="s" x="364" y="178">her day, to-dos, triage, weekly review</text>
+      <rect class="box f" x="668" y="140" width="256" height="48" rx="8"/>
+      <text class="t" x="680" y="160">reports.md</text>
+      <text class="s" x="680" y="178">what departments send up</text>
+      <!-- arrows down/up -->
+      <line class="ln a" x1="200" y1="200" x2="200" y2="250" marker-end="url(#ara)"/>
+      <text class="s" x="208" y="230">Directions, per department</text>
+      <line class="ln" x1="796" y1="250" x2="796" y2="202" marker-end="url(#ar)"/>
+      <text class="s" x="666" y="230">reviews report up</text>
+      <!-- departments -->
+      <rect class="box k" x="20" y="254" width="224" height="132" rx="12"/>
+      <text class="t" x="36" y="278">Content machine</text>
+      <text class="s" x="36" y="298">strategy → 4-week plan</text>
+      <text class="s" x="36" y="316">→ post · reel · newsletter</text>
+      <text class="s" x="36" y="334">→ Substack · podcast</text>
+      <text class="s" x="36" y="352">→ monthly review</text>
+      <text class="m" x="36" y="374">11 skills</text>
+      <rect class="box k" x="252" y="254" width="224" height="132" rx="12"/>
+      <text class="t" x="268" y="278">Course machine</text>
+      <text class="s" x="268" y="298">program design</text>
+      <text class="s" x="268" y="316">→ one lesson at a time</text>
+      <text class="s" x="268" y="334">→ close from transcript</text>
+      <text class="s" x="268" y="352">→ review per module</text>
+      <text class="m" x="268" y="374">5 skills</text>
+      <rect class="box k" x="484" y="254" width="224" height="132" rx="12"/>
+      <text class="t" x="500" y="278">Client Book</text>
+      <text class="s" x="500" y="298">a sheet, a history and a</text>
+      <text class="s" x="500" y="316">Drive folder per client;</text>
+      <text class="s" x="500" y="334">meetings and files filed in</text>
+      <text class="m" x="500" y="374">4 skills</text>
+      <rect class="box" x="716" y="254" width="224" height="132" rx="12"/>
+      <text class="t" x="732" y="278">Her departments + projects</text>
+      <text class="s" x="732" y="298">brief + history each,</text>
+      <text class="s" x="732" y="316">grouped by area</text>
+      <text class="s" x="732" y="334">(Personal, each business)</text>
+      <text class="m" x="732" y="374">4 skills</text>
+      <!-- files -->
+      <line class="ln" x1="480" y1="386" x2="480" y2="420" marker-end="url(#ar)"/>
+      <text class="s" x="488" y="408">read and write</text>
+      <rect class="box f" x="20" y="424" width="600" height="116" rx="12"/>
+      <text class="t" x="36" y="448">Her folder on her computer (the memory)</text>
+      <text class="s" x="36" y="470">about-me/ · business brain, writing, brand, Drive and computer rules</text>
+      <text class="s" x="36" y="490">context/ · one history per topic, project, department, client (context-hot)</text>
+      <text class="s" x="36" y="510">_system/ · state, pending yeses, health, the log of every run</text>
+      <text class="s" x="36" y="530">_review/ · anything that would otherwise be deleted</text>
+      <rect class="box" x="636" y="424" width="304" height="116" rx="12"/>
+      <text class="t" x="652" y="448">Outside, on her yes</text>
+      <text class="s" x="652" y="470">MCM: posts, email, courses, CRM</text>
+      <text class="s" x="652" y="490">Google Drive · Gmail · Calendar</text>
+      <text class="s" x="652" y="510">Canva (optional) · Adobe Stock · Zoom</text>
+      <text class="s" x="652" y="530">Rica's Notes doc → update</text>
+    </svg>
+    <figcaption>Directions flow down from the CEO strategy (orange); reviews report up. Nothing reaches the outside world without her yes.</figcaption>
+  </figure>
+</section>
+
+<style>
+.mach{display:flex;flex-direction:column;gap:14px}
+.mhead{display:flex;flex-direction:column;gap:6px}
+.mhead h2{font-size:clamp(24px,3vw,30px)}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink2)}
+.flowline i{font-style:normal;font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card .names{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.card .since{margin-left:auto;font-size:12px;color:var(--ink2)}
+.card h3{font-size:16.5px;line-height:1.3}
+.card .say{font-size:13.5px;color:var(--ink2)}
+.card .say q{color:var(--ink);quotes:"“" "”"}
+.card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.card.hide,.mach.hide{display:none}
+.none{color:var(--ink2);display:none}
+</style>
+<div id="machines"></div>
+<p class="none" id="none">Nothing matches. Try the English or Portuguese command, or a phrase she'd say.</p>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+pre{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font:13px/1.6 var(--mono);color:var(--ink);overflow-x:auto}
+pre b{color:var(--cmd);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:13.5px;background:var(--soft)}
+tr:last-child td{border-bottom:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--ink)}.stack td:empty{display:none}}
+</style>
+<section class="sec" id="folder">
+  <h2>Her folder: where everything lands</h2>
+  <p class="lede">English names shown; the Portuguese edition uses <code>sobre-mim/</code>, <code>departamentos/</code>, <code>contexto/</code>, <code>_sistema/</code>, <code>_revisao/</code>. Brief = what an area is for and where it stands; history = what happened.</p>
+  <div class="two">
+<pre><b>about-me/</b>   who she is · business-brain.md
+            (one per business area) · writing.md
+            brand.md · drive.md · computer.md
+<b>departments/</b>
+  index.md      grouped by area, Personal last
+  &lt;slug&gt;/brief.md · research/ · deliverables/
+  <b>ceo/</b>         strategy.md · reports.md
+               research/ · assistant/ (her desk)
+  <b>content/</b>     strategy · plan · calendar · ideas
+               templates · look · ghl.md · posts/
+  <b>courses/</b>     &lt;program&gt;/ program.md · lessons/
+  <b>clients/</b>     &lt;client&gt;/sheet.md · reactions.md
+<b>projects/</b>    &lt;slug&gt;/brief.md (has a done state)
+<b>context/</b>     every history, one file per topic
+<b>_system/</b>     state · pending · health · log
+<b>_review/</b>     never deleted, set aside here</pre>
+    <table class="stack">
+      <thead><tr><th>Tier</th><th>Brief</th><th>History</th><th>Made by</th></tr></thead>
+      <tbody>
+        <tr><td>Loose topic</td><td>none</td><td>context/&lt;slug&gt;.md</td><td>context-hot</td></tr>
+        <tr><td>Project</td><td>projects/&lt;slug&gt;/brief.md</td><td>context/&lt;slug&gt;.md</td><td>new-project</td></tr>
+        <tr><td>Department</td><td>departments/&lt;slug&gt;/brief.md</td><td>context/&lt;slug&gt;.md</td><td>new-department</td></tr>
+        <tr><td>Client (hers)</td><td>clients/&lt;slug&gt;/sheet.md</td><td>context/&lt;slug&gt;.md</td><td>new-client</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec" id="connections">
+  <h2>What it connects to</h2>
+  <p class="lede">Connections first; when one can't do a step, Claude uses the browser in the Claude app. She signs in herself, always.</p>
+  <table class="stack">
+    <thead><tr><th>Service</th><th>Used for</th><th>By</th></tr></thead>
+    <tbody>
+      <tr><td>MCM</td><td>scheduling posts and reels, email newsletters, courses, comment words, the CRM</td><td>content machine, course-lesson, assistant (read-only)</td></tr>
+      <tr><td>Google Drive</td><td>numbered business folders, client folders, Rica's seed and notes, photo and audio inboxes, Meet transcripts</td><td>install, Client Book, organize-drive, update, content</td></tr>
+      <tr><td>Gmail · Calendar</td><td>morning brief, who's waiting on her, her assistant's own address (her Gmail +name)</td><td>assistant, morning-brief (read-only)</td></tr>
+      <tr><td>Canva</td><td>her templates, only if she wants them; by default Claude designs from her look</td><td>content-template, content-static</td></tr>
+      <tr><td>Adobe Stock</td><td>free stock photos through her own Adobe connection, each used once</td><td>content-static</td></tr>
+      <tr><td>Zoom · Google Meet</td><td>meeting and lesson transcripts (never the AI notes)</td><td>save-meeting, course-close-lesson</td></tr>
+      <tr><td>ElevenLabs</td><td>transcribing reel clips and podcast audio, with her own key on her computer</td><td>content-video, content-podcast</td></tr>
+      <tr><td>Substack · podcast host</td><td>through the browser; Claude schedules Substack, she publishes the podcast</td><td>content-substack, content-podcast</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec" id="rules">
+  <h2>The rules every skill keeps</h2>
+  <div class="cards">
+    <div class="card"><h3>Never on its own</h3><ul><li>Never sends, publishes, pays or deletes without her yes</li><li>What would be deleted goes to <code>_review/</code></li><li>Plan first, then her yes, then the change</li></ul></div>
+    <div class="card"><h3>Soft and hard writes</h3><ul><li>Soft, written and mentioned: histories, a brief's current state and next step, index lines</li><li>Hard, asked first: about-me, a brief's purpose and decisions, prices, closing a project (batched in pending)</li></ul></div>
+    <div class="card"><h3>How it talks</h3><ul><li>Short, points in order, one bold next step</li><li>A guide, not a form: what we need and why, a recommendation, "know it or work it out together?"</li><li>She hears MCM, never GoHighLevel</li></ul></div>
+    <div class="card"><h3>It does the work</h3><ul><li>A step is "manual" only when it truly can't be done from here</li><li>Browser as fallback, never "I can't"; it stops before publish, send, delete, pay</li></ul></div>
+    <div class="card"><h3>Upkeep without schedules</h3><ul><li>Every 7 days of use: health file (numbers only), pending items, index drift, long histories condensed on her yes</li><li>Health mirrored to a Drive doc Rica can read</li></ul></div>
+    <div class="card"><h3>Modes</h3><ul><li>personal · business · both, asked first at install</li><li>Personal mode never offers business machines unasked</li><li>Areas group work by business or Personal</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" id="next">
+  <h2>Planned and known gaps</h2>
+  <div class="two">
+    <div class="card"><h3>Planned, in order</h3><ul><li>The CEO layer grows: strategy cascade, state of the business, cross-department plan, handoffs, scoreboard, decision log, quarterly review</li><li>Marketing: launch, sell before you build</li><li>The MCM machine: puts everything into MCM</li><li>Community</li></ul></div>
+    <div class="card"><h3>Known gaps</h3><ul><li>Photos on her computer sorted by trip from their date: not built</li><li>The manual's install page doesn't mention personal mode yet</li><li>Reels are beta; animated diagrams and voiceover reels are phase 2</li></ul></div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:16px 0 40px;color:var(--ink2);font-size:13.5px}
+footer a{color:inherit}
+</style>
+</main>
+<footer class="wrap">Source of truth: each skill's SKILL.md, then <code>docs/system-map.md</code> and the CHANGELOG. This page lists version 0.34.6. Internal: no client names here, ever.</footer>
+
+<script>
+{
+const M=[
+{id:"system",name:"The system",lede:"The core every chat runs on: rules, install, memory per topic, Rica's updates, and departments and projects as the way she organizes work.",flow:["install","system loads in every chat","context-hot keeps each history","update pulls Rica's notes"],skills:[
+["system","sistema","Rules for every conversation","0.1.0",["how does the system work","what's pending","do the upkeep"],["Loaded once per chat when her folder is connected","Routing map: what goes where","Write-back: soft writes mentioned, hard ones batched for her yes","7-day upkeep and the health file","Mode: personal never offers business machines"]],
+["install","instalar","The guided install, steps 0 to 8","0.1.0",["start the install","continue the install","finish my install"],["Asks the mode first: personal, business or both","Folders, Instructions for Claude, who she is, her business, her writing, connections, first departments","Brings Rica's seed from her Drive on her yes","Questions left for later are asked only by \"finish my install\"","Ends with a two-demo tour and the first real test"]],
+["context-hot","assunto","The history of any topic, so any chat picks up where the last left off","0.1.0",["where did we leave off on","this conversation is about","save this to the history"],["The only writer of context/","Capture mode: saves a whole conversation into the right history","One engine for topics, projects, departments and clients"]],
+["update","atualizar","Pulls Rica's notes from the shared Google Doc","0.1",["update","any news from Rica"],["Reads \"MCM - Rica's Notes\" read-only","Each change shown for her yes before it's saved","The only way a comment word goes live","Each to-do offered for now or for her assistant's list"]],
+["new-department","novo-departamento","Creates an ongoing area, with a short interview and a brief","0.1.0",["new department","this is ongoing, not a project"],["Always asks the area (a business or Personal)","Brief: purpose, standards, routines, current state, next step"]],
+["open-department","abrir-departamento","Opens a department: brief plus history, where it stands, next step","0.1.0",["open Content","let's work on…"],["Writes nothing but the receipt"]],
+["new-project","novo-projeto","Creates a project with a done state","0.1.0",["new project","this should be a project"],["A few questions, a project brief, grouped by area"]],
+["open-project","abrir-projeto","Opens a project; also closes it when it's finished","0.1.0",["open the project","this project is done"],["Closing is a hard write: brief, index and history confirmed together"]]]},
+{id:"ceo",name:"CEO",lede:"The top of her business: the strategy every department follows, and her assistant, who runs her day.",flow:["business-strategy","Directions per department","departments carry it out","reviews report up to reports.md"],skills:[
+["business-strategy","estrategia-do-negocio","The strategy session: research her market, then a conversation","0.11.0",["let's work on my strategy","what should I sell first"],["Decides what she sells first, format, length, price, how it sells, launch order, next 90 days","Settled facts go to her business brain, on her yes","Writes Directions for each department; the content strategy follows them","Opens with what departments reported up","Ships a researched playbook"]],
+["assistant-install","assistente-instalar","Sets up her assistant in 6 steps","0.25.0",["set up my assistant","I want an assistant"],["The desk: to-dos, what's on her mind, an inbox for things she drops in","Connections it reads, her working day","Optional name and its own email address: her Gmail +name","Optional morning run as a scheduled task","Ends with her first morning brief"]],
+["assistant","assistente","Her assistant during the day","0.25.0",["add this to my list","what's next","done","save this"],["To-dos: Next · Waiting on · Someday · Done","\"What's next\" for the time she has","Daily triage of what she dropped in, one recommendation per line","Weekly review and planning her week","Read-only on Calendar, Gmail and MCM; never sends, books, pays or deletes"]],
+["morning-brief","morning-brief","Her day in a one-minute read","0.1.0",["good morning","how's my day looking"],["Priority, calendar, who's waiting, what's next in each part of her business, news from MCM and Rica","Then the daily triage","Needs the assistant; the morning run writes today.md"]]]},
+{id:"content",name:"Content machine",lede:"From strategy to scheduled posts, reels, newsletters, Substack and podcast, with her yes at every gate. Claude designs from her look by default; Canva only if she wants it.",flow:["content-install (20 steps)","content-strategy","content-plan (4 weeks)","content-post → maker","content-review (monthly)"],skills:[
+["content-install","conteudo-instalar","Sets up the content machine in 20 steps","0.4.0",["set up my content","continue content setup"],["Home, business, brand, templates or her look, MCM, platforms, upload path, strategy","Claude designs by default; Canva opens only if she asks","MCM's five ready-made templates, copied into her Canva and rebranded","First post offered right away; the rest under \"polish later\""]],
+["content-strategy","conteudo-estrategia","Her content strategy","0.4.0",["set up my content strategy","revise the strategy"],["Who she posts for, what content is for now, topics, post types, formats, cadence, the one ask","Platforms are switches every content skill reads","The anchor: podcast, newsletter or none","Follows the CEO's Directions for Content","Ships the library (15 types, 12 formats), playbook (50 house rules) and platform files"]],
+["content-plan","conteudo-plano","Plans the next 4 weeks","0.4.0",["plan the next 4 weeks","what are we posting this month","shift the plan"],["One topic, post type and format per slot; saved ideas first","Flags templates to build before their day","Episode slots and anchor-led cycles","Photos to take for the month"]],
+["content-template","conteudo-modelo","Builds a design: a Canva template or her look","0.4.0",["build another template","set up my look"],["Canva: layout first, then the design with native diagrams, then the fill guide","Without Canva: her look from 3-5 posts she likes","Keeps her references"]],
+["content-post","conteudo-post","The front door: finds the next post and hands it to its maker","0.4.0",["next post","turn this into a post","post idea:"],["Saves ideas; turns an idea into the next slot","Moves a missed slot, never two posts on one day","Checks scheduled posts went live","Comment words: she asks, Rica sets them live","Warns 14 days before a social connection expires"]],
+["content-static","conteudo-estatico","Makes one image post, idea to scheduled","0.4.0",["make the carousel","next post"],["Carousel, illustrated carousel, text post, photo post, photo carousel, headline photo","Three gates: copy, design, schedule","Designed by Claude from her look (slide kit) or in Canva","Her own photos first, then free Adobe Stock, each used once","Dark and light alternate at the design step; guard against double scheduling"]],
+["content-video","conteudo-video","Beta: one talking-head reel, plan slot to scheduled","0.4.0",["next reel","I recorded the clips"],["Script with her, her clips from her computer, best takes picked","Branded captions, diagram cutaways, split hook, her photo as cover","Starts from the last approved reel's style","Say \"keeper\" after a good take","Four gates; review rounds as new versions"]],
+["content-newsletter","conteudo-newsletter","One email newsletter issue, to scheduled in MCM","0.8.0",["write the newsletter","next newsletter"],["From her material or a suggestion","Subject lines and preview text","Two gates: draft, schedule","5 formats; one in four or five is an offer issue"]],
+["content-substack","conteudo-substack","Her Substack, through the browser","0.10.0",["post on Substack"],["Each newsletter issue as a Substack article","2-3 Notes a week cut from her newsletter and posts","Schedules only, never posts on the spot"]],
+["content-podcast","conteudo-podcast","One podcast episode, plan slot to ready to publish","0.19.0",["next episode","I recorded the episode"],["Talking points, never a script; 8 formats","Her recording from Drive, audio prepared to spec, transcript","The kit she pastes into her host: titles, description, chapters","The episode's post angles feed the plan"]],
+["content-review","conteudo-revisao","Monthly review of what worked","0.4.0",["how did my posts do","what's working"],["Pulls each post's results from MCM","Reads them by topic, post type and format","At most 5 recommendations for her yes","Reports strategy questions up to the CEO"]]]},
+{id:"course",name:"Course machine",lede:"Builds what she sells, one lesson at a time, and learns from every live class.",flow:["course-install","course-design","course-lesson","course-close-lesson","course-review"],skills:[
+["course-install","curso-instalar","Sets up the course machine for one program","0.13.0",["set up my course","I want to build a course"],["Courses department and the program's folder","Checks the strategy decided the first offer: format, length, price","Live lessons recorded with transcripts; where it lives in MCM"]],
+["course-design","curso-desenho","Designs the program","0.13.0",["design my program","plan the modules"],["Who it's for, before and after, how a live session runs","Module map: outcome, lessons, practice, what students deliver","Revised between rounds"]],
+["course-lesson","curso-aula","Builds the next lesson","0.13.0",["next lesson","prepare this week's class"],["Plan, handout, worksheet, slide outline with speaker notes","Practice and homework; live run-sheet or video script","Into her MCM course through the browser, as a draft, on her yes"]],
+["course-close-lesson","curso-fechar-aula","Closes a live lesson from its transcript","0.13.0",["close today's class","I just finished the class"],["Covered vs the plan, where students got stuck","Running FAQ, wins and their words (testimonials need permission)","Recap for students as a draft; post ideas for content"]],
+["course-review","curso-revisao","Reviews after a module or a round","0.13.0",["how is the program going","what should I change for next round"],["From what the closed lessons showed","At most 5 changes, routed to the right skill","Strategy questions reported up to the CEO"]]]},
+{id:"clients",name:"Client Book",lede:"One sheet, one history and one Drive folder for each of her clients. MCM holds contacts and payments, Drive holds the files, Claude holds the knowledge.",flow:["new-client","open-client before a session","save-meeting after it","save-to-client for files"],skills:[
+["new-client","novo-cliente","Adds a client: sheet, history, Drive folder","0.2.0",["new client","add the … family"],["A family, a person or a company","Uses everything already said in the chat","First client: adopts a clients department she already made","Links a history she already has, never duplicates it"]],
+["open-client","abrir-cliente","Opens a client before working with them","0.2.0",["open the … family","what do I know about","prep me for"],["Sheet, history and her way of serving clients","What's open and the next step"]],
+["save-to-client","guardar-no-cliente","Files a document into the client's Drive folder","0.2.0",["save this to the … family","put this in the client's folder"],["Drive folder copy, then the Drive connection, then one manual save","The sheet notes what matters in it"]],
+["save-meeting","resumo-da-reuniao","Saves a meeting from its transcript","0.3.0",["save the meeting with","recap my call"],["Google Meet, Zoom or pasted; never AI notes","Summary, decisions, who agreed to what, preferences, quotes","What clients think of her service, on one page (reactions)","Her promises offered to her assistant's to-dos","First conversations too, before someone is a client"]]]},
+{id:"files",name:"Files, brand and voice",lede:"The supporting pieces: her Drive and computer organized, her brand kit, and writing in her voice.",flow:[],skills:[
+["organize-drive","organizar-drive","Numbered business folders in her Drive, then sorts loose files","0.1.7",["organize my Drive","where do I save this","archive the client"],["01 Company Documents · 02 Clients · 03 Sales and Marketing · 04 Brand · 05 Processes · 06 Finance · 07 References · 08+ departments","Asks first if she has a structure in mind","Plans of moves on her yes; never deletes"]],
+["organize-computer","organizar-computador","Her computer's files, organized and found again","0.34.0",["organize my computer","find the document…"],["Talks first: what bothers her, what she needs to find","Numbered personal structure shaped by her answers","Sorts in plans of 50; duplicates set aside, never deleted","Never touches system folders, apps or photo libraries","Run by her assistant in personal mode"]],
+["brand-kit-designer","brand-kit-designer","Her brand kit, from scratch or from what she has","0.1.9",["make my brand","I need a logo"],["Original logos drawn by Claude, tweaked by talking","Or her own logo and colors, never redesigned","Logo in every version, colors, fonts, files for site, email and social","Saved to her folder and 04. Brand in Drive"]],
+["my-voice","minha-voz","Writes anything in her voice, without sounding like AI","0.1.0",["write this in my voice","help me reply","draft an email"],["Email, message, reply, caption, script, invitation","Kill list of AI-sounding phrases","An ask to someone is offered for her Waiting-on list"]]]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const card=k=>`<div class="card" data-s="${esc((k[0]+" "+k[1]+" "+k[2]+" "+k[4].join(" ")+" "+k[5].join(" ")).toLowerCase())}"><div class="names"><span class="cmd">/${k[0]}</span><span class="cmd pt">/${k[1]}</span><span class="since">since ${k[3]}</span></div><h3>${esc(k[2])}</h3><div class="say">She says ${k[4].map(x=>`<q>${esc(x)}</q>`).join(", ")}</div><ul>${k[5].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`;
+const host=document.getElementById("machines");
+host.outerHTML=M.map(m=>`<section class="sec mach" id="${m.id}"><div class="mhead"><h2>${esc(m.name)}</h2><p class="lede">${esc(m.lede)}</p>${m.flow.length?`<div class="flowline">${m.flow.map(esc).join(' <i>→</i> ')}</div>`:""}</div><div class="cards">${m.skills.map(card).join("")}</div></section>`).join("");
+const none=document.getElementById("none");
+const q=document.getElementById("q");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();let any=false;
+  document.querySelectorAll(".mach").forEach(s=>{let n=0;s.querySelectorAll(".card").forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.classList.toggle("hide",!ok);if(ok)n++});s.classList.toggle("hide",!n);if(n)any=true});
+  none.style.display=any?"none":"block";
+});
+}
+</script>
