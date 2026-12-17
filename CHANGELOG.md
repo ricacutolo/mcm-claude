@@ -2,6 +2,9 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.34.6 — 2026-12-16 [both]
+- **Internal catalog at manual.myclientmachine.com/internal** (Rica, 2026-12-16: "we build too much too fast and I can't remember everything"). `manual/internal.html`: every skill of both editions grouped by machine (the system, CEO, content, courses, Client Book, files, brand and voice), each with its English and Portuguese command, what she says to start it and its key features; a map of how the machines connect, a pinned bar and pinned section headers so you always see which machine you are in (one colour per machine), a search box, her folder, the connections, the rules every skill keeps, planned work and known gaps. English only, for Rica, not for clients. The Manual site workflow builds it with the same wrapper (`noindex`). Docs only; no skill changed.
+
 ## 0.34.5 — 2026-12-15 [both]
 - **A stock photo is used once** (Rica, 2026-12-15). content-static (PT conteudo-estatico) § Stock photos: before showing options, list every stock ID already used in the posts (`post.md` and `photos/stock/`) and drop them; a license answer of `purchased` (licensed before) triggers that check again, said in one line. A cover photo from post 9 came back on post 26 before this.
 
