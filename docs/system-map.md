@@ -1,6 +1,6 @@
 ---
-last-verified: 2026-11-10
-version: 0.34.5
+last-verified: 2026-12-23
+version: 0.34.7
 owner: Rica (maintainer). Every skill change updates this file in the same commit.
 ---
 
@@ -10,7 +10,7 @@ For the maintainer, not the user. This is convention #8's replacement in the cli
 every skill in the plugin has a row here. If this file and a SKILL.md disagree, the SKILL.md
 is what runs, and this file is stale. Each skill row names both editions (PT · EN, as in `docs/glossary.md`); paths are the PT edition's.
 
-## The machines (as of 0.13.0)
+## The machines (as of 0.34.7)
 
 | Machine | What it does for her | Skills (PT · EN) | Since |
 |---|---|---|---|
@@ -18,7 +18,7 @@ is what runs, and this file is stale. Each skill row names both editions (PT · 
 | Departments and projects | Ongoing areas and finite work, each with a brief and a log, grouped by área | novo-/abrir-departamento, novo-/abrir-projeto | 0.1.0; áreas 0.3.1 |
 | CEO | The business strategy at the top: research, then a conversation; departments carry it out | estrategia-do-negocio · business-strategy | 0.11.0 (playbook researched 0.11.1) |
 | Course machine | Builds what she sells: program design, one lesson at a time, closes each live lesson from its transcript, reviews per module and round; a progress file per program | curso-instalar, curso-desenho, curso-aula, curso-fechar-aula, curso-revisao | 0.13.0 |
-| Content machine | Strategy, 4-week plan, Canva templates, static posts (incl. photo and headline photo), reels (beta), newsletter, Substack, podcast, the anchor that leads each cycle, monthly review | conteudo-* | 0.4.0 (PT) · MCM OS 0.1.0 (EN); newsletter 0.8.0; Substack 0.10.0; headline photo 0.12.0; podcast and the anchor 0.19.0 |
+| Content machine | Strategy, 4-week plan, designs made by Claude from her look (Canva only if she asks, from 0.32.0), static posts (incl. photo and headline photo), reels (beta), newsletter, Substack, podcast, the anchor that leads each cycle, monthly review | conteudo-* | 0.4.0 (PT) · MCM OS 0.1.0 (EN); newsletter 0.8.0; Substack 0.10.0; headline photo 0.12.0; podcast and the anchor 0.19.0 |
 | Client Book | One sheet, history and Drive folder per client of hers; meetings filed into them | novo-cliente, abrir-cliente, guardar-no-cliente, resumo-da-reuniao | 0.2.0; meetings 0.3.0; existing history linked 0.7.1; Zoom 0.14.0 |
 | Voice | Writing in her voice | minha-voz · my-voice | 0.1.0 |
 | The assistant (inside CEO) | Her day: the morning brief (needs the assistant), her to-dos (Próximos · Esperando · Algum dia · Feito), capture routing, "e agora?", the daily triage, the weekly review, planning the week, an optional name, its own email address (her Gmail `+<name>`, picked up in the daily triage, from 0.27.0) and morning run; read-only on Calendar, Gmail and MCM; never sends, accepts, books, pays or deletes | assistente-instalar · assistant-install, assistente · assistant, morning-brief | brief 0.1.0; the assistant 0.25.0 |
@@ -78,7 +78,7 @@ All names are Portuguese; skills refer to them exactly as written here.
     <slug>/entregas/planos/     plan files (3+ steps), kept current in place — rule in sistema
     ceo/                        the CEO department (v0.11.0): brief.md · estrategia.md (+ estrategia-<area>.md) · pesquisa/ · relatorios.md · assistente/ (v0.25.0: brief.md · afazeres.md · em-mente.md · entrada/ · wiki/ · feitos/ · configuracao.md · hoje.md — the assistente's desk) — the business strategy; departments carry it out
     cursos/                     the Cursos department (v0.13.0): brief.md · index.md · <programa>/ (index.md = its progress file · programa.md · aulas/ · perguntas.md · retorno.md · depoimentos.md) — builds what she sells, one lesson at a time
-    conteudo/                   the Conteúdo department (content machine): brief.md · configuracao.md · estrategia.md · plano.md · calendario.md · ideias.md · modelos.md · estilo-da-marca.md · visual.md (her look, without Canva) · referencias.md (her references, ongoing) · ghl.md (incl. § Newsletter, § Substack) · fotos.md · estilo-de-foto.md · desempenho.md · notas-da-biblioteca.md · swipe.md · posts/ · newsletters/ · notas/ (Substack) · scripts/ · .env · rodadas-anteriores/
+    conteudo/                   the Conteúdo department (content machine): brief.md · configuracao.md · estrategia.md · plano.md · calendario.md · ideias.md · modelos.md · estilo-da-marca.md · visual.md (her look, without Canva) · referencias.md (her references, ongoing) · ghl.md (incl. § Newsletter, § Substack) · fotos.md · regras-da-casa.md (her house rules, from 0.32.6) · desempenho.md · notas-da-biblioteca.md · swipe.md · posts/ · newsletters/ · notas/ (Substack) · scripts/ · .env · rodadas-anteriores/
     clientes/                   the Clientes department (MCM Client Book): brief.md = how she serves any client
       index.md                  one line per client
       <slug>/ficha.md           one sheet per client: who, preferences, what's open, files (knowledge only)
@@ -151,7 +151,7 @@ Drive folder recorded as `pasta_drive`. A stale `saude.md` (10+ days) means she 
 | Skill (PT · EN) | Source | Writes | Receipt |
 |---|---|---|---|
 | sistema · system | new (§ Modo, 0.33.0: personal installs are never offered a business machine unasked; includes "How every reply looks": numbered choices always open for discussion, steps by hand with direct links; "You make the moves", the browser fallback, "Asking her things", the white-label rule) | `_sistema/estado.md` (after install; `versao_plugin` kept in step with the installed plugin), `pendentes.md`, `saude.md`, soft sections of briefs, hard items on her yes, index repairs at upkeep; the update tidy-up proposes renames (`negocio.md` → `cerebro-do-negocio.md`, 0.11.0); `saude.md`'s Configuração block (each setup's progress, step names only), refreshed when a setup step finishes and mirrored to Drive with `espelho_drive: sim` | `_sistema/log.md` (upkeep runs only) |
-| instalar · install | Nuno onboard, cut down | `claude.md`, `sobre-mim/*`, scaffolding, first departments. No seed yet: after Step 1 it offers to do the connections and pause until Rica's seed arrives (Steps 2-4 `aguardando semente`). Step 5 always records `pasta_drive` (the folder she shares with Rica) and checks Rica's notes doc is there, and records `reunioes:` (her meetings tool). Writes the installed version (0.7.2); takes old seed names (`negocio.md`); Step 8 offers the strategy session, then the content setup (0.11.0); hands /sistema "atualizar o bloco Configuração" when a step finishes; questions she leaves for later go under Para depois in `estado.md` and "terminar minha instalação" asks only those; the tour is two demos (0.19.4); asks the mode first (`modo: pessoal | negocio | os_dois`): personal mode skips the business step, makes no default Conteúdo and offers the assistente and organizar-drive in Step 8 (0.33.0) | `_sistema/log.md` per phase |
+| instalar · install | Nuno onboard, cut down | `claude.md`, `sobre-mim/*`, scaffolding, first departments. No seed yet: after Step 1 it offers to do the connections and pause until Rica's seed arrives (Steps 2-4 `aguardando semente`). Step 5 always records `pasta_drive` (the folder she shares with Rica) and checks Rica's notes doc is there, and records `reunioes:` (her meetings tool). Writes the installed version (0.7.2); takes old seed names (`negocio.md`); Step 8 offers the strategy session, then the content setup (0.11.0); hands /sistema "atualizar o bloco Configuração" when a step finishes; questions she leaves for later go under Para depois in `estado.md` and "terminar minha instalação" asks only those; the tour is two demos (0.19.4); asks the mode first (`modo: pessoal | negocio | os_dois`): personal mode skips the business step, makes no default Conteúdo and offers the assistente in Step 8, who takes on her files (0.33.0, 0.34.0) | `_sistema/log.md` per phase |
 | assunto · context-hot | Rica's context-hot | `contexto/*.md`; capture mode (Step 4b) summarizes a whole conversation into the right log on her sim, and seeds logs for /novo-* created mid-conversation | `_sistema/log.md` on load/create/condense |
 | novo-departamento · new-department | Rica's new-department; always asks the área | `departamentos/<slug>/brief.md` (with `area:`), `departamentos/index.md` (grouped by área) | `_sistema/log.md` |
 | abrir-departamento · open-department | Rica's open-department | nothing but the receipt | `_sistema/log.md` |
