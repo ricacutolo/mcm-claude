@@ -41,7 +41,7 @@ header p{margin:12px 0 0;max-width:62ch;opacity:.85;font-size:17px}
         <h1>MCM OS, everything we built</h1>
         <p>The quick reference for talking about the system: every skill by machine, what the client says to start it, and what it does. A memory aid for us, not a manual for her.</p>
       </div>
-      <span class="ver">0.34.6 · Dec 17, 2026</span>
+      <span class="ver">0.34.7 · Dec 23, 2026</span>
     </div>
     <nav class="legend" id="legend" aria-label="Machines"></nav>
     <div class="findm"><input id="q2" class="find" type="search" placeholder="Find a skill or a phrase…" aria-label="Find a skill or a phrase"></div>
@@ -286,7 +286,7 @@ td:first-child{font-weight:700;color:var(--ink)}
   <div class="wrap body">
   <div class="two">
     <div class="card"><h3>Planned, in order</h3><ul><li>The CEO layer grows: strategy cascade, state of the business, cross-department plan, handoffs, scoreboard, decision log, quarterly review</li><li>Marketing: launch, sell before you build</li><li>The MCM machine: puts everything into MCM</li><li>Community</li></ul></div>
-    <div class="card"><h3>Known gaps</h3><ul><li>Photos on her computer sorted by trip from their date: not built</li><li>The manual's install page doesn't mention personal mode yet</li><li>Reels are beta; animated diagrams and voiceover reels are phase 2</li></ul></div>
+    <div class="card"><h3>Known gaps</h3><ul><li>Photos on her computer sorted by trip from their date: not built</li><li>Reels are beta, talking-head only; voiceover, text-on-video and animated-diagram posts are phase 2</li><li>Podcast recordings over 10 MB don't come through her Drive connection; she attaches the file or copies it to her computer</li><li>Stock photos not tested yet on a client's own Adobe account</li><li>The install's last step still says the content setup "connects Canva"; Claude designs by default since 0.32.0</li></ul></div>
   </div>
   </div>
 </section>
@@ -295,14 +295,14 @@ td:first-child{font-weight:700;color:var(--ink)}
 footer{border-top:1px solid var(--line);padding-block:18px 40px;color:var(--ink2);font-size:13.5px}
 </style>
 </main>
-<footer class="wrap">Source of truth: each skill's SKILL.md, then <code>docs/system-map.md</code> and the CHANGELOG. This page lists version 0.34.6. Internal: no client names here, ever.</footer>
+<footer class="wrap">Source of truth: each skill's SKILL.md, then <code>docs/system-map.md</code> and the CHANGELOG. This page lists version 0.34.7. Internal: no client names here, ever.</footer>
 
 <script>
 {
 const M=[
 {id:"system",name:"The system",lede:"The core every chat runs on: rules, install, memory per topic, Rica's updates, and departments and projects as the way she organizes work.",flow:["install","system loads in every chat","context-hot keeps each history","update pulls Rica's notes"],skills:[
 ["system","sistema","Rules for every conversation","0.1.0",["how does the system work","what's pending","do the upkeep"],["Loaded once per chat when her folder is connected","Routing map: what goes where","Write-back: soft writes mentioned, hard ones batched for her yes","7-day upkeep and the health file","Mode: personal never offers business machines"]],
-["install","instalar","The guided install, steps 0 to 8","0.1.0",["start the install","continue the install","finish my install"],["Asks the mode first: personal, business or both","Folders, Instructions for Claude, who she is, her business, her writing, connections, first departments","Brings Rica's seed from her Drive on her yes","Questions left for later are asked only by \"finish my install\"","Ends with a two-demo tour and the first real test"]],
+["install","instalar","The guided install, steps 0 to 8","0.1.0",["start the install","continue the install","finish my install"],["Asks the mode first: personal, business or both","Folders, Instructions for Claude, who she is, her business, her writing, connections, first departments","Brings Rica's seed from her Drive on her yes","Questions left for later are asked only by \"finish my install\"","Ends with a two-demo tour and the first real test, then offers what's next: strategy and content, or her assistant in personal mode"]],
 ["context-hot","assunto","The history of any topic, so any chat picks up where the last left off","0.1.0",["where did we leave off on","this conversation is about","save this to the history"],["The only writer of context/","Capture mode: saves a whole conversation into the right history","One engine for topics, projects, departments and clients"]],
 ["update","atualizar","Pulls Rica's notes from the shared Google Doc","0.1",["update","any news from Rica"],["Reads \"MCM - Rica's Notes\" read-only","Each change shown for her yes before it's saved","The only way a comment word goes live","Each to-do offered for now or for her assistant's list"]],
 ["new-department","novo-departamento","Creates an ongoing area, with a short interview and a brief","0.1.0",["new department","this is ongoing, not a project"],["Always asks the area (a business or Personal)","Brief: purpose, standards, routines, current state, next step"]],
@@ -320,8 +320,8 @@ const M=[
 ["content-plan","conteudo-plano","Plans the next 4 weeks","0.4.0",["plan the next 4 weeks","what are we posting this month","shift the plan"],["One topic, post type and format per slot; saved ideas first","Flags templates to build before their day","Episode slots and anchor-led cycles","Photos to take for the month"]],
 ["content-template","conteudo-modelo","Builds a design: a Canva template or her look","0.4.0",["build another template","set up my look"],["Canva: layout first, then the design with native diagrams, then the fill guide","Without Canva: her look from 3-5 posts she likes","Keeps her references"]],
 ["content-post","conteudo-post","The front door: finds the next post and hands it to its maker","0.4.0",["next post","turn this into a post","post idea:"],["Saves ideas; turns an idea into the next slot","Moves a missed slot, never two posts on one day","Checks scheduled posts went live","Comment words: she asks, Rica sets them live","Warns 14 days before a social connection expires"]],
-["content-static","conteudo-estatico","Makes one image post, idea to scheduled","0.4.0",["make the carousel","next post"],["Carousel, illustrated carousel, text post, photo post, photo carousel, headline photo","Three gates: copy, design, schedule","Designed by Claude from her look (slide kit) or in Canva","Her own photos first, then free Adobe Stock, each used once","Dark and light alternate at the design step; guard against double scheduling"]],
-["content-video","conteudo-video","Beta: one talking-head reel, plan slot to scheduled","0.4.0",["next reel","I recorded the clips"],["Script with her, her clips from her computer, best takes picked","Branded captions, diagram cutaways, split hook, her photo as cover","Starts from the last approved reel's style","Say \"keeper\" after a good take","Four gates; review rounds as new versions"]],
+["content-static","conteudo-estatico","Makes one image post, idea to scheduled","0.4.0",["make the carousel","next post"],["Carousel, illustrated carousel, text post, photo post, photo carousel, headline photo","Three gates: copy, design, schedule","Designed by Claude from her look (slide kit) or in Canva","Her own photos first, then free Adobe Stock, each used once; never a generated photo","Dark and light alternate at the design step; guard against double scheduling"]],
+["content-video","conteudo-video","Beta: one talking-head reel, plan slot to scheduled","0.4.0",["next reel","I recorded the clips"],["Script with her, her clips from her computer, best takes picked","Branded captions, diagram cutaways, split hook, her photo as cover","Starts from the last approved reel's style","Say \"keeper\" after a good take","Clips go straight on her computer, never through Drive; 1080p, 30 fps","Four gates; review rounds as new versions"]],
 ["content-newsletter","conteudo-newsletter","One email newsletter issue, to scheduled in MCM","0.8.0",["write the newsletter","next newsletter"],["From her material or a suggestion","Subject lines and preview text","Two gates: draft, schedule","5 formats; one in four or five is an offer issue"]],
 ["content-substack","conteudo-substack","Her Substack, through the browser","0.10.0",["post on Substack"],["Each newsletter issue as a Substack article","2-3 Notes a week cut from her newsletter and posts","Schedules only, never posts on the spot"]],
 ["content-podcast","conteudo-podcast","One podcast episode, plan slot to ready to publish","0.19.0",["next episode","I recorded the episode"],["Talking points, never a script; 8 formats","Her recording from Drive, audio prepared to spec, transcript","The kit she pastes into her host: titles, description, chapters","The episode's post angles feed the plan"]],

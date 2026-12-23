@@ -2,6 +2,14 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.34.7 — 2026-12-23 [both]
+- **The docs catch up** (Rica, 2026-12-23). Docs only; no skill changed.
+  - **Manual** (EN/PT; it stood at 0.27.0): the install's first question (my life, my business, both) and what each one changes; the computer files tool, and finding and organizing files on the Assistant page; Claude designs the posts, Canva only if she asks; the podcast; reels from the clips on her computer (not Drive), "keeper", the cover; three openings per post; house rules, real photos only and no repeats under "It learns from you"; four more things to say. Footer 0.34.7.
+  - **Internal catalog:** version, known gaps redone, small additions to install, content-static and content-video.
+  - **READMEs** (root, MCM OS, MCM): the install's first question, organize my computer, Claude's designs, newsletter and podcast, Zoom, a brand kit from her own logo.
+  - **System map and glossary:** current to 0.34.7; `estilo-de-foto.md` marked retired, `regras-da-casa.md` added.
+- Known gap found on the way: install Step 8 (both editions) still tells her the content setup "connects Canva"; since 0.32.0 Claude designs by default.
+
 ## 0.34.6 — 2026-12-16 [both]
 - **Internal catalog at manual.myclientmachine.com/internal** (Rica, 2026-12-16: "we build too much too fast and I can't remember everything"). `manual/internal.html`: every skill of both editions grouped by machine (the system, CEO, content, courses, Client Book, files, brand and voice), each with its English and Portuguese command, what she says to start it and its key features; a map of how the machines connect, a pinned bar and pinned section headers so you always see which machine you are in (one colour per machine), a search box, her folder, the connections, the rules every skill keeps, planned work and known gaps. English only, for Rica, not for clients. The Manual site workflow builds it with the same wrapper (`noindex`). Docs only; no skill changed.
 

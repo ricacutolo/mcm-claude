@@ -11,14 +11,14 @@ O sistema de trabalho da MyClientMachine dentro do Claude: o Claude passa a sabe
 5. Se o Rica preparou seus arquivos, eles chegam no seu Drive (pasta **MCM - Deliverables**) e a instalação traz para a sua pasta com o seu sim. Se ele te mandou uma pasta `_semente` por outro caminho, coloque ela dentro da pasta do sistema.
 6. Abra uma conversa nova, adicione a pasta que você criou e diga: **começar a instalação**.
 
-A instalação vai em etapas curtas. Dá para parar a qualquer momento e voltar dizendo **continuar a instalação**.
+A instalação começa com uma pergunta: é para a sua vida, para o seu negócio, ou para os dois? Depois vai em etapas curtas. Dá para parar a qualquer momento e voltar dizendo **continuar a instalação**.
 
 ## No dia a dia
 
 Converse com a pasta conectada. Alguns jeitos de começar:
 
 - **abre o Conteúdo** — entra no departamento e diz onde parou e o próximo passo
-- **o que eu posto agora** · **configura o meu conteúdo** — a máquina de conteúdo: estratégia, plano de 4 semanas, carrosséis no Canva e reels (beta), agendados no MCM com o seu sim
+- **o que eu posto agora** · **configura o meu conteúdo** — a máquina de conteúdo: estratégia, plano de 4 semanas, posts que o Claude desenha nas suas cores e fontes (ou no Canva, se você preferir), reels (beta), newsletter e podcast, agendados no MCM com o seu sim
 - **escreve na minha voz…** — e-mails, mensagens, textos
 - **bom dia** · **como está meu dia** — o resumo da manhã, da sua assistente: agenda, quem está esperando você, o próximo passo de cada parte do seu negócio
 - **configura minha assistente** — a sua assistente, dentro do departamento CEO: a sua lista de afazeres, o que vem agora, a arrumação da semana, e um e-mail próprio pra você mandar coisas pra ela de qualquer lugar
@@ -26,11 +26,12 @@ Converse com a pasta conectada. Alguns jeitos de começar:
 - **novo projeto** · **novo departamento**
 - **novo cliente** · **abre a família…** · **o que eu sei sobre…** — uma ficha para cada cliente seu, com o histórico e uma pasta no Drive
 - **guarda no cliente…** — manda um arquivo no chat e ele vai para a pasta do cliente no Drive, e a ficha anota o que importa
-- **guarda a reunião com…** — lê a transcrição da reunião no Google Meet e guarda decisões, combinados e preferências na ficha do cliente, e o que os clientes acham do seu serviço numa página só, com o seu sim
+- **guarda a reunião com…** — lê a transcrição da reunião no Google Meet ou no Zoom, ou uma que você colar, e guarda decisões, combinados e preferências na ficha do cliente, e o que os clientes acham do seu serviço numa página só, com o seu sim
 - **essa conversa é sobre…** — guarda a conversa inteira no assunto, projeto ou cliente certo
 - **guarda isso** — a assistente guarda no lugar certo: o assunto em que vocês estão, a sua lista de afazeres ou a sua mesa
-- **faz minha marca** — cria seu logo do zero com você e entrega o kit completo: versões do logo, cores, fontes e arquivos prontos
+- **faz minha marca** — cria seu logo do zero com você, ou parte do que você já tem, e entrega o kit completo: versões do logo, cores, fontes e arquivos prontos
 - **organiza meu Drive** — cria as pastas do negócio no seu Google Drive e coloca os arquivos soltos no lugar, sempre com o seu sim
+- **organiza meu computador** · **acha o documento…** — pastas numeradas simples para os arquivos do seu computador, arquivos soltos no lugar com o seu sim, e qualquer documento achado quando você pede; nada é apagado
 - **atualizar** — busca as novidades que o Rica deixou no documento compartilhado e te mostra para aprovar
 
 Sem a pasta conectada, o Claude funciona normal, sem o sistema.

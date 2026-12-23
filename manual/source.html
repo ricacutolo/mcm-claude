@@ -85,7 +85,8 @@ h2{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.01
 .creation{position:relative;border:1.5px solid var(--accent);border-radius:14px;padding:26px 14px 14px;margin-top:6px}
 .creation > .tag{position:absolute;top:-11px;left:16px;background:var(--bg);padding:0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .makers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media (max-width:720px){.makers{grid-template-columns:minmax(0,1fr)}}
+.makers.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:720px){.makers,.makers.two{grid-template-columns:minmax(0,1fr)}}
 .side{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
 .gate{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .gate span{font-size:13px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 10px;color:var(--ink2)}
@@ -245,7 +246,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="node">
           <span class="cmd en">/content-install</span><span class="cmd pt">/conteudo-instalar</span>
           <div class="what"><span class="en">Connect everything</span><span class="pt">Conecta tudo</span></div>
-          <div class="why"><span class="en">Your Content department, Canva, your brand on the templates, MCM and its social accounts. About an hour, one step at a time, and you can stop and pick up later.</span><span class="pt">O seu departamento de Conteúdo, o Canva, a sua marca nos modelos, o MCM e as redes. Mais ou menos uma hora, um passo de cada vez, e dá pra parar e continuar depois.</span></div>
+          <div class="why"><span class="en">Your Content department, your look (colors, fonts and logo), MCM and its social accounts. Claude designs your posts right in the chat; Canva only if you ask for it. About an hour, one step at a time, and you can stop and pick up later.</span><span class="pt">O seu departamento de Conteúdo, o seu visual (cores, fontes e logo), o MCM e as redes. O Claude desenha os seus posts aqui mesmo no chat; o Canva só entra se você pedir. Mais ou menos uma hora, um passo de cada vez, e dá pra parar e continuar depois.</span></div>
         </div>
         <div class="arr" aria-hidden="true">→</div>
         <div class="node">
@@ -259,7 +260,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
           <p class="how"><span class="en">You don't figure this out alone. Claude drafts your strategy from what it already knows about your business, asks you at most 6 questions, each with a suggested answer, and saves nothing until you say yes. It's built around the hours you actually have each week.</span><span class="pt">Você não precisa descobrir isso sozinha. O Claude rascunha a sua estratégia a partir do que já sabe do seu negócio, faz no máximo 6 perguntas, cada uma com uma resposta sugerida, e não salva nada até você dizer sim. Tudo cabe nas horas que você realmente tem por semana.</span></p>
           <div>
             <h4><span class="en">Where you post: each one is a switch</span><span class="pt">Onde você posta: cada um é um interruptor</span></h4>
-            <div class="toggles"><span class="tg on"><i aria-hidden="true"></i>Instagram</span><span class="tg on"><i aria-hidden="true"></i>Facebook</span><span class="tg"><i aria-hidden="true"></i>LinkedIn</span><span class="tg on"><i aria-hidden="true"></i>Newsletter</span><span class="tg"><i aria-hidden="true"></i>Substack</span></div>
+            <div class="toggles"><span class="tg on"><i aria-hidden="true"></i>Instagram</span><span class="tg on"><i aria-hidden="true"></i>Facebook</span><span class="tg"><i aria-hidden="true"></i>LinkedIn</span><span class="tg on"><i aria-hidden="true"></i>Newsletter</span><span class="tg"><i aria-hidden="true"></i>Substack</span><span class="tg"><i aria-hidden="true"></i>Podcast</span></div>
             <p class="note"><span class="en">An example. Turn one on or off anytime by saying so; the plan follows.</span><span class="pt">Um exemplo. Liga ou desliga qualquer um a qualquer hora, é só dizer; o plano acompanha.</span></p>
           </div>
           <div>
@@ -269,7 +270,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
             <div class="d"><b><span class="en">Who you post for</span><span class="pt">Para quem você posta</span></b><span class="en">Your customers, and the topics they care about, in their own words: their pains, doubts and objections.</span><span class="pt">Os seus clientes, e os temas que importam pra eles, nas palavras deles: as dores, as dúvidas e as objeções.</span></div>
             <div class="d"><b><span class="en">On camera or not</span><span class="pt">Aparecer ou não</span></b><span class="en">Yes, no or sometimes. Reels come in only if you want to be on camera.</span><span class="pt">Sim, não ou às vezes. Reels só entram se você quiser aparecer.</span></div>
             <div class="d"><b><span class="en">Post types and formats</span><span class="pt">Tipos de post e formatos</span></b><span class="en">Which are on: tips, myth vs truth, before and after, carousels, photo posts, reels, and more.</span><span class="pt">Quais ficam ligados: dicas, mito vs verdade, antes e depois, carrosséis, posts com foto, reels e outros.</span></div>
-            <div class="d"><b><span class="en">When you post</span><span class="pt">Quando você posta</span></b><span class="en">Days, time and how often. With the newsletter on, how often it goes out and whether it sets each week's theme.</span><span class="pt">Dias, horário e frequência. Com a newsletter ligada, a frequência dela e se ela define o tema da semana.</span></div>
+            <div class="d"><b><span class="en">When you post</span><span class="pt">Quando você posta</span></b><span class="en">Days, time and how often. With a newsletter or a podcast on, how often it goes out and whether it sets the theme for the posts around it.</span><span class="pt">Dias, horário e frequência. Com a newsletter ou o podcast ligado, a frequência dele e se ele dá o tema dos posts ao redor.</span></div>
             <div class="d"><b><span class="en">The one ask</span><span class="pt">O único pedido</span></b><span class="en">The one thing every post asks people to do, matched to how you take bookings.</span><span class="pt">A única coisa que todo post pede pras pessoas fazerem, de acordo com o jeito que você agenda.</span></div>
             </div>
           </div>
@@ -278,7 +279,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="node">
           <span class="cmd en">/content-plan</span><span class="cmd pt">/conteudo-plano</span>
           <div class="what"><span class="en">Plan 4 weeks</span><span class="pt">Planeja 4 semanas</span></div>
-          <div class="why"><span class="en">One topic, post type and format for each posting day, using your saved ideas first. It flags any Canva template to build before its day.</span><span class="pt">Um tema, um tipo de post e um formato para cada dia de postar, usando primeiro as suas ideias salvas. Avisa se algum modelo do Canva precisa ser criado antes do dia.</span></div>
+          <div class="why"><span class="en">One topic, post type and format for each posting day, using your saved ideas first and mixing the subjects. It tells you ahead of time which photos to take and which designs to make.</span><span class="pt">Um tema, um tipo de post e um formato para cada dia de postar, usando primeiro as suas ideias salvas e misturando os assuntos. Avisa antes quais fotos tirar e quais designs criar.</span></div>
         </div>
       </div>
     </section>
@@ -298,33 +299,41 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="down" aria-hidden="true">↓</div>
         <div class="creation">
           <span class="tag"><span class="en">Creation</span><span class="pt">Criação</span></span>
-          <div class="makers">
+          <div class="makers two">
             <div class="node">
               <span class="cmd en">/content-static</span><span class="cmd pt">/conteudo-estatico</span>
               <div class="what"><span class="en">Image posts</span><span class="pt">Posts de imagem</span></div>
-              <ul class="en"><li>Carousel</li><li>Illustrated carousel</li><li>Text post</li><li>Photo and photo carousel</li><li>Headline photo</li></ul>
-              <ul class="pt"><li>Carrossel</li><li>Carrossel ilustrado</li><li>Post de texto</li><li>Foto e carrossel de fotos</li><li>Foto com título</li></ul>
-              <div class="side"><span class="en">Needs a new design? </span><span class="pt">Precisa de um design novo? </span><span class="cmd en">/content-template</span><span class="cmd pt">/conteudo-modelo</span><span class="en"> builds it in Canva first.</span><span class="pt"> cria no Canva antes.</span></div>
+              <ul class="en"><li>Carousel</li><li>Illustrated carousel</li><li>Text post</li><li>Photo and photo carousel</li><li>Headline photo</li><li>Designed by Claude in your colors and fonts, or in your Canva template</li></ul>
+              <ul class="pt"><li>Carrossel</li><li>Carrossel ilustrado</li><li>Post de texto</li><li>Foto e carrossel de fotos</li><li>Foto com título</li><li>Desenhados pelo Claude nas suas cores e fontes, ou no seu modelo do Canva</li></ul>
+              <div class="side"><span class="en">Want a different look? </span><span class="pt">Quer outro visual? </span><span class="cmd en">/content-template</span><span class="cmd pt">/conteudo-modelo</span><span class="en"> changes it, or builds a Canva template.</span><span class="pt"> muda, ou cria um modelo no Canva.</span></div>
             </div>
             <div class="node">
               <span class="cmd en">/content-video</span><span class="cmd pt">/conteudo-video</span>
               <div class="what"><span class="en">Reels <small>(beta)</small></span><span class="pt">Reels <small>(beta)</small></span></div>
-              <ul class="en"><li>Talking-head reels, script written with you</li><li>Your best takes picked and cut from your Drive clips</li><li>Branded captions, word for word</li><li>Animated diagrams that pop in on the key lines</li><li>Your logo on the end card</li></ul>
-              <ul class="pt"><li>Reels falando pra câmera, roteiro feito com você</li><li>Os melhores takes escolhidos e cortados dos seus vídeos no Drive</li><li>Legendas com a sua marca, palavra por palavra</li><li>Diagramas animados que entram nas frases-chave</li><li>A sua logo no final</li></ul>
-              <div class="side"><span class="en">Longer videos aren't made yet.</span><span class="pt">Vídeos longos ainda não.</span></div>
+              <ul class="en"><li>Talking-head reels, script written with you</li><li>Your best takes picked and cut from the clips on your computer</li><li>Branded captions, word for word</li><li>Your key phrases and diagrams on screen as you say them</li><li>A cover with your photo, and your logo at the end</li></ul>
+              <ul class="pt"><li>Reels falando pra câmera, roteiro feito com você</li><li>Os melhores takes escolhidos e cortados dos vídeos no seu computador</li><li>Legendas com a sua marca, palavra por palavra</li><li>As suas frases-chave e diagramas na tela enquanto você fala</li><li>Uma capa com a sua foto, e a sua logo no final</li></ul>
+              <div class="side"><span class="en">Recording? Say “keeper” right after a take you like, and the edit uses that one. Longer videos aren't made yet.</span><span class="pt">Gravando? Diga “fica esse” logo depois de um take que você gostou, e a edição usa ele. Vídeos longos ainda não.</span></div>
             </div>
             <div class="node">
               <span class="cmd en">/content-newsletter</span><span class="cmd pt">/conteudo-newsletter</span>
               <div class="what"><span class="en">Newsletter <small>(if on)</small></span><span class="pt">Newsletter <small>(se ligada)</small></span></div>
               <ul class="en"><li>One issue to your email list</li><li>Sets the theme for the posts around it</li></ul>
               <ul class="pt"><li>Uma edição para a sua lista</li><li>Dá o tema dos posts ao redor</li></ul>
-              <div class="side"><span class="en">Substack on? </span><span class="pt">Substack ligado? </span><span class="cmd">/content-substack</span><span class="en"> puts it there too.</span><span class="pt"> coloca lá também.</span></div>
+              <div class="side"><span class="en">Substack on? </span><span class="pt">Substack ligado? </span><span class="cmd en">/content-substack</span><span class="cmd pt">/conteudo-substack</span><span class="en"> puts it there too.</span><span class="pt"> coloca lá também.</span></div>
+            </div>
+            <div class="node">
+              <span class="cmd en">/content-podcast</span><span class="cmd pt">/conteudo-podcast</span>
+              <div class="what"><span class="en">Podcast <small>(if on)</small></span><span class="pt">Podcast <small>(se ligado)</small></span></div>
+              <ul class="en"><li>Talking points from your ideas, never a script to read</li><li>Your recording prepared, with the transcript</li><li>Titles, description and chapters ready to paste</li><li>Ideas for the posts around it</li></ul>
+              <ul class="pt"><li>Pauta a partir das suas ideias, nunca um texto pra ler</li><li>A sua gravação preparada, com a transcrição</li><li>Títulos, descrição e capítulos prontos pra colar</li><li>Ideias pros posts ao redor</li></ul>
+              <div class="side"><span class="en">You publish the episode where your show lives, with the steps in hand.</span><span class="pt">Quem publica o episódio é você, onde o seu programa fica, com o passo a passo na mão.</span></div>
             </div>
           </div>
         </div>
         <div class="down" aria-hidden="true">↓</div>
         <div class="node key center">
           <div class="what"><span class="en">Your approval, at every step</span><span class="pt">A sua aprovação, em cada etapa</span></div>
+          <div class="why"><span class="en">Every post comes with three openings to choose from, one of them recommended.</span><span class="pt">Todo post vem com três aberturas pra escolher, uma delas recomendada.</span></div>
           <div class="gate en"><span>the idea</span><span>the words</span><span>the design</span><span>the day and time</span></div>
           <div class="gate pt"><span>a ideia</span><span>o texto</span><span>o design</span><span>o dia e a hora</span></div>
         </div>
@@ -351,7 +360,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         </div>
         <div class="t">
           <div class="say"><span class="en">“I recorded the clips”</span><span class="pt">“Gravei os vídeos”</span></div>
-          <p><span class="en">Your clips from Drive become the reel: best takes, branded captions, animated diagrams, your end card.</span><span class="pt">Os seus vídeos do Drive viram o reel: melhores takes, legendas com a sua marca, diagramas animados e o seu final.</span></p>
+          <p><span class="en">Put the clips in the reel's folder on your computer (from an iPhone, AirDrop them to your Mac). They become the reel: best takes, branded captions, your cover and your end card.</span><span class="pt">Coloque os vídeos na pasta do reel no seu computador (do iPhone, use o AirDrop pro Mac). Eles viram o reel: melhores takes, legendas com a sua marca, a sua capa e o seu final.</span></p>
           <span class="cmd en">/content-video</span><span class="cmd pt">/conteudo-video</span>
         </div>
         <div class="t">
@@ -359,11 +368,37 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
           <p><span class="en">The monthly review: what worked, and what to change next.</span><span class="pt">A revisão do mês: o que funcionou, e o que mudar a seguir.</span></p>
           <span class="cmd en">/content-review</span><span class="cmd pt">/conteudo-revisao</span>
         </div>
+        <div class="t">
+          <div class="say"><span class="en">“I recorded the episode”</span><span class="pt">“Gravei o episódio”</span></div>
+          <p><span class="en">It becomes ready to publish: the audio prepared, the transcript, and everything you paste.</span><span class="pt">Ela fica pronta pra publicar: o áudio preparado, a transcrição e tudo que você cola.</span></p>
+          <span class="cmd en">/content-podcast</span><span class="cmd pt">/conteudo-podcast</span>
+        </div>
+        <div class="t">
+          <div class="say"><span class="en">“Post this photo”</span><span class="pt">“Posta essa foto”</span></div>
+          <p><span class="en">Drop a photo in the chat. It's prepared for the post and written up in your voice.</span><span class="pt">Mande uma foto no chat. Ela é preparada pro post, com o texto na sua voz.</span></p>
+          <span class="cmd en">/content-static</span><span class="cmd pt">/conteudo-estatico</span>
+        </div>
+        <div class="t">
+          <div class="say"><span class="en">“Update my look”</span><span class="pt">“Atualiza o meu visual”</span></div>
+          <p><span class="en">New colors, or a post you love and want yours to feel like: the designs follow.</span><span class="pt">Cores novas, ou um post que você ama e quer que os seus lembrem: os designs acompanham.</span></p>
+          <span class="cmd en">/content-template</span><span class="cmd pt">/conteudo-modelo</span>
+        </div>
+        <div class="t">
+          <div class="say"><span class="en">“I want a comment word for my guide”</span><span class="pt">“Quero uma palavra de comentário pro meu guia”</span></div>
+          <p><span class="en">People comment a word and get what you promised. Rica sets it up, and then your posts can use it.</span><span class="pt">A pessoa comenta uma palavra e recebe o que você prometeu. O Rica configura, e aí os seus posts podem usar.</span></p>
+          <span class="cmd en">/content-post</span><span class="cmd pt">/conteudo-post</span>
+        </div>
       </div>
       <div class="callout">
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="28" rx="6" fill="var(--ink)"/><path d="M14 23h16M22 15v16" stroke="var(--accent-soft)" stroke-width="3.5" stroke-linecap="round"/></svg>
         <p class="en"><b>Bring anything.</b> A note, a voice memo, a photo, a link, an old post: any raw material can go into the content machine at any point. Just say what you want to do with it.</p>
         <p class="pt"><b>Traga qualquer coisa.</b> Uma nota, um áudio, uma foto, um link, um post antigo: qualquer material pode entrar na máquina de conteúdo a qualquer hora. É só dizer o que você quer fazer com ele.</p>
+      </div>
+      <h3><span class="en">It learns from you</span><span class="pt">Ela aprende com você</span></h3>
+      <div class="decides">
+        <div class="d"><b><span class="en">Your edits become your rules</span><span class="pt">As suas mudanças viram as suas regras</span></b><span class="en">Change something that should hold for every post, and at the end it asks if you want to keep it as a rule. Say yes and you won't have to fix it again.</span><span class="pt">Mudou algo que vale pra todo post? No final ela pergunta se você quer guardar como regra. Com o seu sim, você não precisa corrigir de novo.</span></div>
+        <div class="d"><b><span class="en">Real photos only</span><span class="pt">Só fotos de verdade</span></b><span class="en">Yours first, from your photos folder or the chat. None that fits? Say “set up stock photos” once, and it finds real, free ones for you to pick. Claude never makes up a photo.</span><span class="pt">As suas primeiro, da sua pasta de fotos ou do chat. Nenhuma serve? Diga “configura as fotos de banco” uma vez, e ela acha fotos reais e gratuitas pra você escolher. O Claude nunca inventa uma foto.</span></div>
+        <div class="d"><b><span class="en">No repeats</span><span class="pt">Sem repetição</span></b><span class="en">A stock photo is used only once, and it checks what's already scheduled before adding a post, so the same one doesn't go out twice.</span><span class="pt">Uma foto de banco é usada uma vez só, e ela confere o que já está agendado antes de colocar um post, pra o mesmo não sair duas vezes.</span></div>
       </div>
     </section>
 
@@ -374,8 +409,8 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
       <div class="says four">
         <div class="node">
           <span class="cmd en">/content-template</span><span class="cmd pt">/conteudo-modelo</span>
-          <div class="what"><span class="en">Build a new design</span><span class="pt">Cria um design novo</span></div>
-          <div class="why"><span class="en">A Canva template in your brand for a new format: layout first, then the design, with your yes at each step.</span><span class="pt">Um modelo no Canva com a sua marca para um formato novo: primeiro o layout, depois o design, com o seu sim em cada etapa.</span></div>
+          <div class="what"><span class="en">Change your designs</span><span class="pt">Muda os seus designs</span></div>
+          <div class="why"><span class="en">Your look, built from posts you like, and kept up to date. Or a Canva template in your brand, if you use Canva. Your yes at each step.</span><span class="pt">O seu visual, criado a partir de posts que você gosta, e sempre atualizado. Ou um modelo no Canva com a sua marca, se você usa o Canva. O seu sim em cada etapa.</span></div>
         </div>
         <div class="node">
           <span class="cmd en">/content-plan</span><span class="cmd pt">/conteudo-plano</span>
@@ -385,7 +420,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="node">
           <span class="cmd en">/content-strategy</span><span class="cmd pt">/conteudo-estrategia</span>
           <div class="what"><span class="en">Revise the strategy</span><span class="pt">Revisa a estratégia</span></div>
-          <div class="why"><span class="en">A new offer, a new audience, a platform on or off (newsletter, Substack, LinkedIn): the strategy changes first, the plan follows.</span><span class="pt">Uma oferta nova, um público novo, uma rede ligada ou desligada (newsletter, Substack, LinkedIn): a estratégia muda primeiro, o plano segue.</span></div>
+          <div class="why"><span class="en">A new offer, a new audience, a platform on or off (newsletter, podcast, Substack, LinkedIn): the strategy changes first, the plan follows.</span><span class="pt">Uma oferta nova, um público novo, uma rede ligada ou desligada (newsletter, podcast, Substack, LinkedIn): a estratégia muda primeiro, o plano segue.</span></div>
         </div>
         <div class="node">
           <span class="cmd en">/content-install</span><span class="cmd pt">/conteudo-instalar</span>
@@ -413,7 +448,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
     <header>
       <p class="eyebrow"><span class="en">The base</span><span class="pt">A base</span></p>
       <h1><span class="en">The system</span><span class="pt">O sistema</span></h1>
-      <p class="intro"><span class="en">One Claude that knows you and your business. You talk normally; it sends each thing to the right place, saves what matters and does the work itself. Nothing is sent, posted or deleted without your yes.</span><span class="pt">Um Claude que conhece você e o seu negócio. Você fala normal; ele manda cada coisa pro lugar certo, guarda o que importa e faz o trabalho sozinho. Nada é enviado, postado ou apagado sem o seu sim.</span></p>
+      <p class="intro"><span class="en">One Claude that knows you, your life and your business. You talk normally; it sends each thing to the right place, saves what matters and does the work itself. Nothing is sent, posted or deleted without your yes.</span><span class="pt">Um Claude que conhece você, a sua vida e o seu negócio. Você fala normal; ele manda cada coisa pro lugar certo, guarda o que importa e faz o trabalho sozinho. Nada é enviado, postado ou apagado sem o seu sim.</span></p>
       <p class="intro"><span class="en">Why: you never explain everything again. Every chat starts from what's already known and picks up where the last one stopped.</span><span class="pt">Por quê: você nunca mais explica tudo de novo. Todo chat começa do que já se sabe e continua de onde o último parou.</span></p>
     </header>
 
@@ -444,21 +479,29 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="node">
           <span class="cmd en">/install</span><span class="cmd pt">/instalar</span>
           <div class="what"><span class="en">Set up your system</span><span class="pt">Instale o seu sistema</span></div>
-          <div class="why"><span class="en">Who you are, your business, how you write, your connections and your first departments. Short steps: stop anytime and pick up where you left off. When it's done, it also suggests organizing your Drive and making your brand, if you need one.</span><span class="pt">Quem você é, o seu negócio, como você escreve, as suas conexões e os seus primeiros departamentos. Etapas curtas: pare quando quiser e continue de onde parou. No final, sugere também organizar o seu Drive e criar a sua marca, se você precisar.</span></div>
+          <div class="why"><span class="en">For your life, your business, or both. Who you are, how you write, your connections and your first departments. Short steps: stop anytime and pick up where you left off. When it's done, it offers what comes next.</span><span class="pt">Pra sua vida, pro seu negócio, ou pros dois. Quem você é, como você escreve, as suas conexões e os seus primeiros departamentos. Etapas curtas: pare quando quiser e continue de onde parou. No final, oferece o que vem depois.</span></div>
           <button class="peek" type="button" aria-expanded="false" aria-controls="install-steps"><span class="en">See what's inside</span><span class="pt">Veja o que tem dentro</span><span class="chev" aria-hidden="true">↓</span></button>
         </div>
         <div class="strat" id="install-steps" hidden>
           <p class="how"><span class="en">One question at a time, each with a suggested answer, and “I don't know yet” is a fine answer. If Rica prepared your answers in advance, each step is just checking them.</span><span class="pt">Uma pergunta de cada vez, cada uma com uma resposta sugerida, e “ainda não sei” é uma ótima resposta. Se o Rica já preparou as suas respostas, cada etapa é só conferir.</span></p>
+          <div>
+            <h4><span class="en">First, one question: what do you want it for right now?</span><span class="pt">Primeiro, uma pergunta: pra que você quer usar agora?</span></h4>
+            <div class="decides">
+            <div class="d"><b><span class="en">Organize my life</span><span class="pt">Organizar a minha vida</span></b><span class="en">Files, finances, calendar, ideas. It skips the business questions, and ends by setting up your assistant.</span><span class="pt">Arquivos, finanças, agenda, ideias. Pula as perguntas do negócio, e termina configurando a sua assistente.</span></div>
+            <div class="d"><b><span class="en">Work on my business</span><span class="pt">Trabalhar no meu negócio</span></b><span class="en">Clients, content, strategy. It ends by offering your strategy session and your content setup.</span><span class="pt">Clientes, conteúdo, estratégia. Termina oferecendo a sua sessão de estratégia e a configuração do conteúdo.</span></div>
+            <div class="d"><b><span class="en">Both</span><span class="pt">Os dois</span></b><span class="en">Everything. Started with just your life? Say “use it for my business too” whenever you're ready.</span><span class="pt">Tudo. Começou só pela vida? Diga “quero usar pro meu negócio também” quando quiser.</span></div>
+            </div>
+          </div>
           <ol class="steps">
             <li><b><span class="en">Getting started</span><span class="pt">Começo</span><small>2 min</small></b><span class="en">Google Drive first, then your folders.</span><span class="pt">O Google Drive primeiro, depois as suas pastas.</span></li>
             <li><b><span class="en">Instructions for Claude</span><span class="pt">Instruções para o Claude</span><small>10 min</small></b><span class="en">Pasted once in Claude's settings. It's what makes every chat use your system.</span><span class="pt">Coladas uma vez nas configurações do Claude. É o que faz todo chat usar o seu sistema.</span></li>
             <li><b><span class="en">Who you are</span><span class="pt">Quem você é</span><small>5-10 min</small></b><span class="en">Your life, your schedule, how you like to work.</span><span class="pt">A sua vida, a sua rotina, como você gosta de trabalhar.</span></li>
-            <li><b><span class="en">Your business</span><span class="pt">Seu negócio</span><small>5-15 min</small></b><span class="en">What you sell, to whom, your prices and your goals.</span><span class="pt">O que você vende, pra quem, os seus preços e as suas metas.</span></li>
+            <li><b><span class="en">Your business</span><span class="pt">Seu negócio</span><small>5-15 min</small></b><span class="en">What you sell, to whom, your prices and your goals. Skipped if it's just for your life.</span><span class="pt">O que você vende, pra quem, os seus preços e as suas metas. Pulado se for só pra sua vida.</span></li>
             <li><b><span class="en">Your writing</span><span class="pt">Sua escrita</span><small>5-15 min</small></b><span class="en">Your voice, the words you use and the ones you never use.</span><span class="pt">A sua voz, as palavras que você usa e as que você nunca usa.</span></li>
             <li><b><span class="en">Connections</span><span class="pt">Conexões</span><small>10-15 min</small></b><span class="en">Gmail, Calendar, Drive, the folder you share with Rica, your meetings. Sending email stays blocked.</span><span class="pt">Gmail, Agenda, Drive, a pasta que você divide com o Rica, as suas reuniões. Enviar e-mail fica bloqueado.</span></li>
-            <li><b><span class="en">Departments</span><span class="pt">Departamentos</span><small>10-15 min</small></b><span class="en">Your ongoing areas, starting with Content.</span><span class="pt">As suas áreas contínuas, começando por Conteúdo.</span></li>
-            <li><b><span class="en">Quick tour</span><span class="pt">Tour rápido</span><small>10 min</small></b><span class="en">Two live demos: a department and your voice.</span><span class="pt">Duas demonstrações ao vivo: um departamento e a sua voz.</span></li>
-            <li><b><span class="en">First real test</span><span class="pt">Primeiro teste de verdade</span><small>10 min</small></b><span class="en">Checks that the writing sounds like you, then offers the strategy session and the content setup.</span><span class="pt">Confere se a escrita parece você, depois oferece a sessão de estratégia e a configuração do conteúdo.</span></li>
+            <li><b><span class="en">Departments</span><span class="pt">Departamentos</span><small>10-15 min</small></b><span class="en">Your ongoing areas, starting with Content. For your life, you create them when you want: finances, the house, a trip.</span><span class="pt">As suas áreas contínuas, começando por Conteúdo. Pra sua vida, você cria quando quiser: finanças, a casa, uma viagem.</span></li>
+            <li><b><span class="en">Quick tour</span><span class="pt">Tour rápido</span><small>10 min</small></b><span class="en">Two live demos: a department and your voice. For your life, your calendar and a topic.</span><span class="pt">Duas demonstrações ao vivo: um departamento e a sua voz. Pra sua vida, a sua agenda e um assunto.</span></li>
+            <li><b><span class="en">First real test</span><span class="pt">Primeiro teste de verdade</span><small>10 min</small></b><span class="en">Checks that the writing sounds like you, then offers what's next: your strategy session and content setup, or your assistant.</span><span class="pt">Confere se a escrita parece você, depois oferece o que vem agora: a sessão de estratégia e o conteúdo, ou a sua assistente.</span></li>
           </ol>
         </div>
       </div>
@@ -536,7 +579,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
     <section class="sec" aria-labelledby="hs-tools">
       <div class="sec-head"><h2 id="hs-tools"><span class="en">Tools in your system</span><span class="pt">Ferramentas do seu sistema</span></h2><span class="when"><span class="en">Anytime</span><span class="pt">A qualquer hora</span></span></div>
       <p class="lede"><span class="en">Small helpers for the work, whenever you need them.</span><span class="pt">Ajudantes pro trabalho, sempre que você precisar.</span></p>
-      <div class="says four">
+      <div class="says">
         <div class="node tool">
           <div class="what"><span class="en">Voice writer</span><span class="pt">Escrita na sua voz</span></div>
           <div class="why"><span class="en">Emails, texts, replies and invitations that sound like you, not like AI. You send them.</span><span class="pt">E-mails, mensagens, respostas e convites que parecem você, não uma IA. Quem envia é você.</span></div>
@@ -545,9 +588,15 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         </div>
         <div class="node tool">
           <div class="what"><span class="en">Drive organization</span><span class="pt">Organização do Drive</span></div>
-          <div class="why"><span class="en">Numbered folders for each part of the business, and loose files put where they belong. The plan first; it never deletes.</span><span class="pt">Pastas numeradas pra cada parte do negócio, e arquivos soltos no lugar certo. O plano antes; nunca apaga nada.</span></div>
+          <div class="why"><span class="en">Numbered folders for each part of the business, or your own way of organizing if you have one, and loose files put where they belong. The plan first; it never deletes.</span><span class="pt">Pastas numeradas pra cada parte do negócio, ou o seu jeito de organizar, se você já tem um, e arquivos soltos no lugar certo. O plano antes; nunca apaga nada.</span></div>
           <div class="q"><span class="en">“Organize my Drive”</span><span class="pt">“Organiza o meu Drive”</span></div>
           <span class="cmd en">/organize-drive</span><span class="cmd pt">/organizar-drive</span>
+        </div>
+        <div class="node tool">
+          <div class="what"><span class="en">Computer files</span><span class="pt">Arquivos do computador</span></div>
+          <div class="why"><span class="en">It asks what bothers you first, then makes simple numbered folders, sorts your loose files and finds any document you ask for. Nothing moves without your yes, and nothing is deleted.</span><span class="pt">Primeiro pergunta o que te incomoda, depois cria pastas numeradas simples, organiza os arquivos soltos e acha qualquer documento que você pedir. Nada sai do lugar sem o seu sim, e nada é apagado.</span></div>
+          <div class="q"><span class="en">“Organize my computer”</span><span class="pt">“Organiza meu computador”</span></div>
+          <span class="cmd en">/organize-computer</span><span class="cmd pt">/organizar-computador</span>
         </div>
         <div class="node tool">
           <div class="what"><span class="en">Brand kit designer</span><span class="pt">Kit de marca</span></div>
@@ -648,6 +697,13 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
         <div class="d"><b><span class="en">Something personal</span><span class="pt">Algo pessoal</span></b><span class="en">An idea, a link, the school calendar: your desk, sorted the next morning.</span><span class="pt">Uma ideia, um link, o calendário da escola: a sua mesa, organizada na manhã seguinte.</span></div>
       </div>
       <p class="lede"><span class="en">Not sure? It asks in one line, with a suggestion.</span><span class="pt">Na dúvida, ela pergunta numa linha, com uma sugestão.</span></p>
+      <h3><span class="en">Your files, found and in order</span><span class="pt">Os seus arquivos, achados e em ordem</span></h3>
+      <p class="lede"><span class="en">Add the folder where your files are (usually Documents) to the chat, next to your Claude folder.</span><span class="pt">Adicione ao chat a pasta onde ficam os seus arquivos (geralmente Documentos), junto com a sua pasta do Claude.</span></p>
+      <div class="mini">
+        <div><div class="q"><span class="en">“Find the apartment contract”</span><span class="pt">“Acha o contrato do apartamento”</span></div><span class="cmd en">/organize-computer</span><span class="cmd pt">/organizar-computador</span><p><span class="en">What it is and which folder it's in, even in the middle of a meeting.</span><span class="pt">O que é e em que pasta está, até no meio de uma reunião.</span></p></div>
+        <div><div class="q"><span class="en">“Organize my files”</span><span class="pt">“Organiza meus arquivos”</span></div><span class="cmd en">/organize-computer</span><span class="cmd pt">/organizar-computador</span><p><span class="en">A plan first, up to 50 files at a time. You say yes to all, or to just some.</span><span class="pt">Primeiro um plano, até 50 arquivos por vez. Você diz sim pra tudo, ou só pra alguns.</span></p></div>
+        <div><div class="q"><span class="en">“This one goes in Home”</span><span class="pt">“Esse vai em Casa”</span></div><p><span class="en">Correct it once and it offers to remember. Duplicates are set aside for you to check, never deleted.</span><span class="pt">Corrija uma vez e ela oferece lembrar. Duplicados ficam separados pra você conferir, nunca apagados.</span></p></div>
+      </div>
       <h3><span class="en">From anywhere, without opening Claude</span><span class="pt">De qualquer lugar, sem abrir o Claude</span></h3>
       <div class="mini">
         <div><div class="q"><span class="en">Email your assistant</span><span class="pt">Mande um e-mail pra sua assistente</span></div><p><span class="en">Your own Gmail with its name added, like you+nina@gmail.com (you+assistant@gmail.com works too). From your phone, a forward, a note to yourself.</span><span class="pt">O seu próprio Gmail com o nome dela, tipo voce+nina@gmail.com (voce+assistente@gmail.com também funciona). Do celular, um encaminhamento, um lembrete pra você mesma.</span></p></div>
@@ -995,7 +1051,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-co
     </section>
   </article>
     <footer>
-      <span><span class="en">MCM OS 0.27.0 · updated 2026-11-20</span><span class="pt">MCM 0.27.0 · atualizado em 2026-11-20</span></span>
+      <span><span class="en">MCM OS 0.34.7 · updated 2026-12-23</span><span class="pt">MCM 0.34.7 · atualizado em 2026-12-23</span></span>
       <span>MyClientMachine</span>
     </footer>
   </main>
