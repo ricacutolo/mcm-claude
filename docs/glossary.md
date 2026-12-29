@@ -19,6 +19,7 @@ The two plugins are the same system in two languages. English (`mcm-os`) is the 
 | minha-voz | my-voice |
 | morning-brief | morning-brief |
 | atualizar | update |
+| recado-pro-rica | note-to-rica |
 | organizar-drive | organize-drive |
 | organizar-computador | organize-computer |
 | brand-kit-designer | brand-kit-designer |
@@ -194,6 +195,7 @@ The two plugins are the same system in two languages. English (`mcm-os`) is the 
 |---|---|
 | MCM - Deliverables / Semente | MCM - Deliverables / Seed |
 | MCM - Notas do Rica | MCM - Rica's Notes |
+| MCM - Recado pro Rica - AAAA-MM-DD - <assunto> | MCM - Note to Rica - YYYY-MM-DD - <subject> |
 | MCM - System Health Report | MCM - System Health Report |
 | 01. Documentos da Empresa | 01. Company Documents |
 | 02. Clientes | 02. Clients |

@@ -1,6 +1,6 @@
 ---
 last-verified: 2026-12-23
-version: 0.34.7
+version: 0.35.0
 owner: Rica (maintainer). Every skill change updates this file in the same commit.
 ---
 
@@ -10,11 +10,11 @@ For the maintainer, not the user. This is convention #8's replacement in the cli
 every skill in the plugin has a row here. If this file and a SKILL.md disagree, the SKILL.md
 is what runs, and this file is stale. Each skill row names both editions (PT · EN, as in `docs/glossary.md`); paths are the PT edition's.
 
-## The machines (as of 0.34.7)
+## The machines (as of 0.35.0)
 
 | Machine | What it does for her | Skills (PT · EN) | Since |
 |---|---|---|---|
-| The system | Rules for every conversation, routing, write-back, upkeep; does the work itself, uses the browser when a connection can't, asks like a guide, not a form | sistema · system, instalar · install, contexto · context-hot, atualizar · update | 0.1.0; browser fallback 0.10.0; guide-not-form 0.11.0 |
+| The system | Rules for every conversation, routing, write-back, upkeep; does the work itself, uses the browser when a connection can't, asks like a guide, not a form | sistema · system, instalar · install, contexto · context-hot, atualizar · update, recado-pro-rica · note-to-rica | 0.1.0; browser fallback 0.10.0; guide-not-form 0.11.0; notes to Rica 0.35.0 |
 | Departments and projects | Ongoing areas and finite work, each with a brief and a log, grouped by área | novo-/abrir-departamento, novo-/abrir-projeto | 0.1.0; áreas 0.3.1 |
 | CEO | The business strategy at the top: research, then a conversation; departments carry it out | estrategia-do-negocio · business-strategy | 0.11.0 (playbook researched 0.11.1) |
 | Course machine | Builds what she sells: program design, one lesson at a time, closes each live lesson from its transcript, reviews per module and round; a progress file per program | curso-instalar, curso-desenho, curso-aula, curso-fechar-aula, curso-revisao | 0.13.0 |
@@ -47,6 +47,7 @@ Settings > General > Instructions for Claude   (pasted once, never changes)
         ├── CEO (above the departments): estrategia-do-negocio (research → conversation → estrategia.md, settled facts to the business brain)
         ├── course machine: curso-instalar → curso-desenho → curso-aula → curso-fechar-aula → curso-revisao
         ├── atualizar ── reads Rica's shared Google Doc, her sim per item
+        ├── recado-pro-rica ── the way back: a note to Rica, with its files, in the shared Drive folder; her sim
         ├── brand-kit-designer ── MCM Brand Kit: original logos, feedback rounds, final kit + files; her sim to save
         ├── organizar-drive ── numbered folders in her Google Drive, then sorts loose files; her sim per plan
         ├── organizar-computador ── talk first, then numbered folders in the folder of her files she connects; sorts, sets duplicates aside, finds documents; her sim per plan
@@ -175,6 +176,7 @@ Drive folder recorded as `pasta_drive`. A stale `saude.md` (10+ days) means she 
 | conteudo-revisao · content-review | Rica's /content-review | `desempenho.md`, `notas-da-biblioteca.md`, `swipe.md`, `pendentes.md` items, reports up to `ceo/relatorios.md` (Abertos, add only), brief; recommends, never edits strategy or plan | `_sistema/log.md` |
 | conteudo-instalar · content-install | Rica's content-machine-onboarding | `configuracao.md`, `estilo-da-marca.md`, `modelos.md` (her own templates and MCM's) and `ghl.md` written without asking (newsletter details confirmed first), `.env` (empty key line only), `scripts/`, brief; copies MCM's shared templates into her Canva and rebrands them on her sim, places her logo; Canva optional from 0.20.0 (skip it and Claude designs from her look); templates quickest first (hers, one from Canva's library, one built together, MCM's five); the first post offered right away and the rest under "polish later"; no Canva Brand Kit step; MCM connection shipped with the plugin (`.mcp.json`); ships `guides.md` (PT) and `scripts/`; hands /sistema "atualizar o bloco Configuração" when a step finishes | `_sistema/log.md` |
 | atualizar · update | new | `sobre-mim/*`, brief sections, `ghl.md` § Palavras de comentário (the only place a word goes `no ar`, from 0.21.0), `pendentes.md`, `estado.md` → `notas_rica_lidas`; histórico via contexto; reads the Drive doc "MCM - Notas do Rica" (read-only); no `pasta_drive` → finds the folder through that doc and records it on her sim; each Para fazer item offered to start now or, with the assistente, to add to `afazeres.md` (0.26.0) | `_sistema/log.md` |
+| recado-pro-rica · note-to-rica | new (the way back of atualizar) | one new Google Doc per note in `pasta_drive`, "MCM - Recado pro Rica - AAAA-MM-DD - <assunto>", plus any file that goes with it, on her sim; `estado.md` → `pasta_drive` only when missing; histórico via assunto; a new comment word handed to conteudo-post as `pedida` | `_sistema/log.md` |
 | organizar-drive · organize-drive | new (pattern: Nuno tidy-downloads) | folders and moves in her Google Drive (top level only, her sim per plan, never deletes); `sobre-mim/drive.md`; `_sistema/drive/` plans. Base: 01 Documentos da Empresa · 02 Clientes · 03 Vendas e Marketing · 04 Brand · 05 Processos (SOPs) · 06 Financeiro e Impostos · 07 Referências · 08+ uncovered departments | `_sistema/log.md` |
 | organizar-computador · organize-computer | new (pattern: organizar-drive) | folders and moves in the folder of her files she connects (top level only, never her system folder, apps, Library or photo libraries; her sim per plan; never deletes; duplicates to `z - duplicados`); `sobre-mim/computador.md`; `_sistema/computador/` plans; finding is read-only | `_sistema/log.md` |
 | brand-kit-designer | new ("MCM Brand Kit Designer") | from scratch or from her own logo and colors (never redesigned); `entregas/marca/` (round pages, logos, brand page, PNG pack), `04. Brand` in her Drive (Logos/ + brand page, versioned names), `sobre-mim/marca.md`; all on her sim. Logos drawn as original SVG by Claude, PNGs rendered by her Claude; no Illustrator, no Design canvas | `_sistema/log.md` |
