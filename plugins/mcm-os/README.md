@@ -33,6 +33,7 @@ Chat with the folder connected. A few ways to start:
 - **organize my Drive** — creates your business folders in Google Drive and puts loose files where they belong, always with your yes
 - **organize my computer** · **find the document…** — simple numbered folders for the files on your computer, loose files sorted with your yes, and any document found when you ask; nothing is ever deleted
 - **update** — pulls in the latest notes Rica left in the shared document and shows them to you to approve
+- **send this to Rica** — writes the note with everything he needs to know, shows it to you, and on your yes leaves it in the folder you share, with any files
 
 Without the folder connected, Claude works as usual, without the system.
 

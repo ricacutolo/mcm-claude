@@ -2,6 +2,11 @@
 
 Entries are tagged by edition: **[mcm-os]** English, **[mcm]** Portuguese, **[both]**. English is the source of truth; each change lands in mcm-os first and is translated into mcm (`docs/glossary.md`, `scripts/check-sync.py`).
 
+## 0.35.0 — 2026-12-29 [both]
+- **New: note-to-rica** (PT recado-pro-rica), the way back to Rica (Rica, 2026-12-29: update brings his notes to her, but she had no way to send him anything; a client worked out a comment word with a PDF and Rica couldn't know). She says "send this to Rica" in any conversation. It writes the note from what was worked out, with what Rica needs for that kind (a comment word with something to send, something to set up in MCM, something not working, an idea or a question), shows it with the list of files, and on her yes leaves both in the Drive folder they already share. One new Google Doc per note, `MCM - Note to Rica - YYYY-MM-DD - <subject>` (PT `MCM - Recado pro Rica - ...`), so nothing earlier is ever edited. Never her clients' information unless she asks, never passwords or keys. Rica answers through his notes, and she says "update".
+- system (PT sistema) routes "send this to Rica" to it, and its safety rules get one exception: a note to Rica she approved, with its files, may go to the shared folder. READMEs, manual, internal catalog, system map and glossary updated.
+- Not yet run in a client's install: uploading a file from her computer to the shared folder depends on her Drive connection; a file too big gets one action for her instead.
+
 ## 0.34.7 — 2026-12-23 [both]
 - **The docs catch up** (Rica, 2026-12-23). Docs only; no skill changed.
   - **Manual** (EN/PT; it stood at 0.27.0): the install's first question (my life, my business, both) and what each one changes; the computer files tool, and finding and organizing files on the Assistant page; Claude designs the posts, Canva only if she asks; the podcast; reels from the clips on her computer (not Drive), "keeper", the cover; three openings per post; house rules, real photos only and no repeats under "It learns from you"; four more things to say. Footer 0.34.7.

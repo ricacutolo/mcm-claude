@@ -33,6 +33,7 @@ Converse com a pasta conectada. Alguns jeitos de começar:
 - **organiza meu Drive** — cria as pastas do negócio no seu Google Drive e coloca os arquivos soltos no lugar, sempre com o seu sim
 - **organiza meu computador** · **acha o documento…** — pastas numeradas simples para os arquivos do seu computador, arquivos soltos no lugar com o seu sim, e qualquer documento achado quando você pede; nada é apagado
 - **atualizar** — busca as novidades que o Rica deixou no documento compartilhado e te mostra para aprovar
+- **manda isso pro Rica** — escreve o recado com tudo que ele precisa saber, te mostra e, com o seu sim, deixa na pasta que vocês dividem, junto com os arquivos
 
 Sem a pasta conectada, o Claude funciona normal, sem o sistema.
 
